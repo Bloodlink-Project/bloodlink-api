@@ -1,28 +1,27 @@
 import os
 from typing import List
-
 from dotenv import load_dotenv
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
 
 load_dotenv()
 
-ENV: str = ""
+ENV: str = os.getenv("ENV", "dev")
 
 
 class Configs(BaseSettings):
     # base
-    ENV: str = os.getenv("ENV", "dev")
+    ENV: str = ENV
     API: str = "/api"
     API_V1_STR: str = "/api/v1"
     API_V2_STR: str = "/api/v2"
-    PROJECT_NAME: str = "fca-api"
-    ENV_DATABASE_MAPPER: dict = {
+    PROJECT_NAME: str = "bloodlink-api"
+    ENV_DATABASE_MAPPER: dict[str, str] = {
         "prod": "fca",
         "stage": "stage-fca",
         "dev": "dev-fca",
         "test": "test-fca",
     }
-    DB_ENGINE_MAPPER: dict = {
+    DB_ENGINE_MAPPER: dict[str, str] = {
         "postgresql": "postgresql",
         "mysql": "mysql+pymysql",
     }
@@ -42,27 +41,27 @@ class Configs(BaseSettings):
 
     # database
     DB: str = os.getenv("DB", "postgresql")
-    DB_USER: str = os.getenv("DB_USER")
-    DB_PASSWORD: str = os.getenv("DB_PASSWORD")
-    DB_HOST: str = os.getenv("DB_HOST")
+    DB_USER: str = os.getenv("DB_USER", "")
+    DB_PASSWORD: str = os.getenv("DB_PASSWORD", "")
+    DB_HOST: str = os.getenv("DB_HOST", "")
     DB_PORT: str = os.getenv("DB_PORT", "3306")
     DB_ENGINE: str = DB_ENGINE_MAPPER.get(DB, "postgresql")
 
     DATABASE_URI_FORMAT: str = "{db_engine}://{user}:{password}@{host}:{port}/{database}"
 
-    DATABASE_URI = "{db_engine}://{user}:{password}@{host}:{port}/{database}".format(
+    DATABASE_URI: str = DATABASE_URI_FORMAT.format(
         db_engine=DB_ENGINE,
         user=DB_USER,
         password=DB_PASSWORD,
         host=DB_HOST,
         port=DB_PORT,
-        database=ENV_DATABASE_MAPPER[ENV],
+        database=ENV_DATABASE_MAPPER.get(ENV, "dev-fca"),
     )
 
     # find query
-    PAGE = 1
-    PAGE_SIZE = 20
-    ORDERING = "-id"
+    PAGE: int = 1
+    PAGE_SIZE: int = 20
+    ORDERING: str = "-id"
 
     class Config:
         case_sensitive = True
@@ -73,10 +72,3 @@ class TestConfigs(Configs):
 
 
 configs = Configs()
-
-if ENV == "prod":
-    pass
-elif ENV == "stage":
-    pass
-elif ENV == "test":
-    setting = TestConfigs()

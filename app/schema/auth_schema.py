@@ -1,20 +1,16 @@
 from datetime import datetime
-
-from pydantic import BaseModel
-
+from typing import Optional
+from pydantic import BaseModel, ConfigDict
 from app.schema.user_schema import User
-
 
 class SignIn(BaseModel):
     email__eq: str
     password: str
 
-
 class SignUp(BaseModel):
     email: str
     password: str
     name: str
-
 
 class Payload(BaseModel):
     id: int
@@ -22,8 +18,9 @@ class Payload(BaseModel):
     name: str
     is_superuser: bool
 
-
 class SignInResponse(BaseModel):
     access_token: str
     expiration: datetime
     user_info: User
+
+    model_config = ConfigDict(from_attributes=True)  

@@ -1,15 +1,8 @@
-from typing import Optional
+from typing import Type, Optional
+from pydantic import BaseModel
 
-from pydantic.main import ModelMetaclass
+def make_optional(model: Type[BaseModel]) -> Type[BaseModel]:
+    """Convert all fields in a Pydantic model to optional."""
+    annotations = {field: Optional[typ] for field, typ in model.__annotations__.items()}
+    return type(f"Optional{model.__name__}", (model,), {"__annotations__": annotations})
 
-
-class AllOptional(ModelMetaclass):
-    def __new__(self, name, bases, namespaces, **kwargs):
-        annotations = namespaces.get("__annotations__", {})
-        for base in bases:
-            annotations.update(base.__annotations__)
-        for field in annotations:
-            if not field.startswith("__"):
-                annotations[field] = Optional[annotations[field]]
-        namespaces["__annotations__"] = annotations
-        return super().__new__(self, name, bases, namespaces, **kwargs)

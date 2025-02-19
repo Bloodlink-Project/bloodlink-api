@@ -1,36 +1,42 @@
 from datetime import datetime
-from typing import List, Optional, Union
+from typing import List, Optional, Union, Type
+from pydantic import BaseModel, ConfigDict
 
-from pydantic import BaseModel
-
+def make_optional(model: Type[BaseModel]) -> Type[BaseModel]:
+    """Dynamically make all fields in a Pydantic model optional."""
+    annotations = {field: Optional[typ] for field, typ in model.__annotations__.items()}
+    return type(f"Optional{model.__name__}", (model,), {"__annotations__": annotations})
 
 class ModelBaseInfo(BaseModel):
     id: int
     created_at: datetime
     updated_at: datetime
 
+    model_config = ConfigDict(from_attributes=True)  # Replace `orm_mode=True` with `from_attributes`
+
 
 class FindBase(BaseModel):
-    ordering: Optional[str]
-    page: Optional[int]
-    page_size: Optional[Union[int, str]]
+    ordering: Optional[str] = None
+    page: Optional[int] = None
+    page_size: Optional[Union[int, str]] = None
 
 
 class SearchOptions(FindBase):
-    total_count: Optional[int]
+    total_count: Optional[int] = None
 
 
 class FindResult(BaseModel):
-    founds: Optional[List]
-    search_options: Optional[SearchOptions]
+    founds: Optional[List] = None
+    search_options: Optional[SearchOptions] = None
 
 
 class FindDateRange(BaseModel):
-    created_at__lt: str
-    created_at__lte: str
-    created_at__gt: str
-    created_at__gte: str
+    created_at__lt: Optional[str] = None
+    created_at__lte: Optional[str] = None
+    created_at__gt: Optional[str] = None
+    created_at__gte: Optional[str] = None
 
 
 class Blank(BaseModel):
     pass
+

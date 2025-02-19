@@ -1,41 +1,46 @@
-"""Bloodlink API server module."""
-
-from dotenv import load_dotenv, find_dotenv
-
-dotenv_path = find_dotenv()
-load_dotenv(dotenv_path=dotenv_path)
-
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from app.user.routers.user_router import user_router
-from app.auth.routers.auth_router import auth_router
-from app.donation.routers.donation_router import donation_router
+from starlette.middleware.cors import CORSMiddleware
 
-app = FastAPI()
-
-origins = ["*"]
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+from app.api.v1.routes import routers as v1_routers
+from app.core.config import configs
+from app.core.container import Container
+from app.util.class_object import singleton
 
 
-app.include_router(auth_router)
-app.include_router(donation_router)
-app.include_router(user_router)
+@singleton
+class AppCreator:
+    def __init__(self):
+        # set app default
+        self.app = FastAPI(
+            title=configs.PROJECT_NAME,
+            openapi_url=f"{configs.API}/openapi.json",
+            version="0.0.1",
+        )
+
+        # set db and container
+        self.container = Container()
+        self.db = self.container.db()
+        # self.db.create_database()
+
+        # set cors
+        if configs.BACKEND_CORS_ORIGINS:
+            self.app.add_middleware(
+                CORSMiddleware,
+                allow_origins=[str(origin) for origin in configs.BACKEND_CORS_ORIGINS],
+                allow_credentials=True,
+                allow_methods=["*"],
+                allow_headers=["*"],
+            )
+
+        # set routes
+        @self.app.get("/")
+        def root():
+            return "service is working"
+
+        self.app.include_router(v1_routers, prefix=configs.API_V1_STR)
 
 
-@app.get("/")
-async def health():
-    """
-    Health check endpoint.
-
-    Returns:
-        str: A string indicating the health status of the server.
-    """
-
-    return "Ok"
+app_creator = AppCreator()
+app = app_creator.app
+db = app_creator.db
+container = app_creator.container
