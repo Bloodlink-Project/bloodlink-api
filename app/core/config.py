@@ -18,11 +18,11 @@ class Configs(BaseSettings):
     ENV_DATABASE_MAPPER: dict[str, str] = {
         "prod": "fca",
         "stage": "stage-fca",
-        "dev": "dev-fca",
+        "dev": "bloodlink",
         "test": "test-fca",
     }
     DB_ENGINE_MAPPER: dict[str, str] = {
-        "postgresql": "postgresql",
+        "postgresql": "postgresql+psycopg2",
         "mysql": "mysql+pymysql",
     }
 
