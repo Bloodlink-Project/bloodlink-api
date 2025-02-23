@@ -16,10 +16,10 @@ class Configs(BaseSettings):
     API_V2_STR: str = "/api/v2"
     PROJECT_NAME: str = "bloodlink-api"
     ENV_DATABASE_MAPPER: dict[str, str] = {
-        "prod": "fca",
-        "stage": "stage-fca",
+        "prod": "bloodlink",
+        "stage": "bloodlink",
         "dev": "bloodlink",
-        "test": "test-fca",
+        "test": "bloodlink",
     }
     DB_ENGINE_MAPPER: dict[str, str] = {
         "postgresql": "postgresql+psycopg2",
