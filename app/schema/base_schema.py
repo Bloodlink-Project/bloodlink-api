@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime
 from typing import List, Optional, Union, Type
 from pydantic import BaseModel, ConfigDict
@@ -8,7 +9,7 @@ def make_optional(model: Type[BaseModel]) -> Type[BaseModel]:
     return type(f"Optional{model.__name__}", (model,), {"__annotations__": annotations})
 
 class ModelBaseInfo(BaseModel):
-    id: int
+    id: uuid.UUID
     created_at: datetime
     updated_at: datetime
 
