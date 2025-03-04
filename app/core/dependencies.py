@@ -9,6 +9,8 @@ from app.core.exceptions import AuthError
 from app.core.security import ALGORITHM, JWTBearer
 from app.model.user import User
 from app.schema.auth_schema import Payload
+from app.schema.hospital_schema import Hospital
+from app.services.hospital_auth_service import HospitalAuthService
 from app.services.user_service import UserService
 
 
@@ -55,3 +57,20 @@ def get_current_super_user(current_user: User = Depends(get_current_user)) -> Us
     if not current_user.is_superuser:
         raise AuthError("It's not a super user")
     return current_user
+
+@inject
+def get_current_hospital(
+    token: str = Depends(JWTBearer()),
+    service: HospitalAuthService = Depends(Provide[Container.hospital_auth_service]),
+) -> Hospital:
+    try:
+        payload = jwt.decode(token, configs.SECRET_KEY, algorithms=[ALGORITHM])
+        hospital_id = payload.get("id")
+        if not hospital_id:
+            raise AuthError(detail="Invalid token")
+    except (jwt.JWTError, ValidationError):
+        raise AuthError(detail="Could not validate credentials")
+    current_hospital: Hospital = service.get_by_id(hospital_id)
+    if not current_hospital:
+        raise AuthError(detail="Hospital not found")
+    return current_hospital
