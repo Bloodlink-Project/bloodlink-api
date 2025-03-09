@@ -7,12 +7,14 @@ from sqlmodel import SQLModel
 
 from app.core.config import configs
 
+from app.model.transfusion import Transfusion
+from app.model.blood_request import (
+    BloodRequestGroup,
+    BloodRequestItem,
+)
 from app.model.hospital import (
     Hospital,
     HospitalInventory,
-    Transfusion,
-    BloodRequestGroup,
-    BloodRequestItem,
 )
 
 cmd_kwargs = context.get_x_argument(as_dictionary=True)
@@ -99,6 +101,7 @@ def run_migrations_online():
             include_schemas=True,
             dialect_opts={"paramstyle": "named"},
             include_name=include_name,
+            compare_type=True
         )
 
         with context.begin_transaction():
@@ -106,6 +109,7 @@ def run_migrations_online():
 
 
 if context.is_offline_mode():
+    print("Running offline")
     pass
     # run_migrations_offline()
 else:
