@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Optional
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from app.model.enums import HospitalStatus
 from app.schema.base_schema import FindBase, ModelBaseInfo
@@ -37,11 +38,13 @@ class HospitalAuthResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class HospitalUpdate(BaseModel):
-    license_document: str | None = Field(default=None, max_length=500)
-    address: str | None = Field(default=None)
-    location: str | None = Field(default=None, max_length=255)
-
 
 class FindHospital(FindBase, BaseHospital):
     pass
+
+
+class HospitalProfileUpdate(BaseModel):
+    password: Optional[str] = Field(default=None, min_length=8, max_length=255)
+    location: Optional[str] = Field(default=None, max_length=255)
+    
+    model_config = ConfigDict(from_attributes=True)
