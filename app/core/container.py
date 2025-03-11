@@ -3,9 +3,7 @@ from dependency_injector import containers, providers
 from app.core.config import configs
 from app.core.database import Database
 from app.repository import *
-from app.repository.hospital_repository import HospitalRepository
 from app.services import *
-from app.services.hospital_auth_service import HospitalAuthService
 
 
 class Container(containers.DeclarativeContainer):
@@ -14,6 +12,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.auth",
             "app.api.v1.endpoints.user",
             "app.api.v1.endpoints.hospital_auth_route",
+            "app.api.v1.endpoints.hospital",
             "app.core.dependencies",
         ]
     )
@@ -32,5 +31,9 @@ class Container(containers.DeclarativeContainer):
 
     hospital_auth_service = providers.Factory(
         HospitalAuthService,
+        hospital_repository=hospital_repository,
+    )
+    hospital_service = providers.Factory(
+        HospitalService,
         hospital_repository=hospital_repository,
     )

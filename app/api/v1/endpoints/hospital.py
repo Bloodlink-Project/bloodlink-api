@@ -1,63 +1,43 @@
+from typing import Optional
+from uuid import UUID
 from dependency_injector.wiring import Provide
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Form, UploadFile, File, HTTPException
 
 from app.core.container import Container
-from app.core.dependencies import get_current_super_user
+from app.core.dependencies import get_current_hospital
 from app.core.middleware import inject
 from app.core.security import JWTBearer
-from app.schema.base_schema import Blank
-from app.schema.user_schema import FindUser, FindUserResult, UpsertUser, User
-from app.services.user_service import UserService
+from app.schema.hospital_schema import Hospital, HospitalProfileUpdate
+from app.services.hospital_service import HospitalService
 
 router = APIRouter(prefix="/hospital", tags=["hospital"], dependencies=[Depends(JWTBearer())])
 
 
-@router.get("", response_model=FindUserResult)
+@router.patch("/profile/{id}", response_model=Hospital)
 @inject
-def get_user_list(
-    find_query: FindUser = Depends(),
-    service: UserService = Depends(Provide[Container.user_service]),
-    current_user: User = Depends(get_current_super_user),
+def update_hospital_profile(
+    id: UUID,
+    password: Optional[str] = Form(None),
+    location: Optional[str] = Form(None),
+    license_document: Optional[UploadFile] = File(None),
+    service: HospitalService = Depends(Provide[Container.hospital_service]),
+    current_user: Hospital = Depends(get_current_hospital),
 ):
-    return service.get_list(find_query)
+    print("id", id)
+    print("password", password)
+    print("location", location)
+    print("license_document", license_document)
 
+    profile_update = HospitalProfileUpdate(password=password, location=location)
+    if current_user.id != id:
+        raise HTTPException(status_code=403, detail="You can only update your own profile")
+    
+    updated_hospital =  service.update_hospital_profile(
+        id=id,
+        profile_update=profile_update,
+        license_document=license_document,
+    )
 
-@router.get("/{user_id}", response_model=User)
-@inject
-def get_user(
-    user_id: int,
-    service: UserService = Depends(Provide[Container.user_service]),
-    current_user: User = Depends(get_current_super_user),
-):
-    return service.get_by_id(user_id)
+    print(updated_hospital)
+    return updated_hospital
 
-
-@router.post("", response_model=User)
-@inject
-def create_user(
-    user: UpsertUser,
-    service: UserService = Depends(Provide[Container.user_service]),
-    current_user: User = Depends(get_current_super_user),
-):
-    return service.add(user)
-
-
-@router.patch("/{user_id}", response_model=User)
-@inject
-def update_user(
-    user_id: int,
-    user: UpsertUser,
-    service: UserService = Depends(Provide[Container.user_service]),
-    current_user: User = Depends(get_current_super_user),
-):
-    return service.patch(user_id, user)
-
-
-@router.delete("/{user_id}", response_model=Blank)
-@inject
-def delete_user(
-    user_id: int,
-    service: UserService = Depends(Provide[Container.user_service]),
-    current_user: User = Depends(get_current_super_user),
-):
-    return service.remove_by_id(user_id)
