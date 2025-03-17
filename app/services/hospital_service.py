@@ -3,13 +3,27 @@ from uuid import UUID
 from fastapi import UploadFile
 from app.core.security import get_password_hash
 from app.repository.hospital_repository import HospitalRepository
+from app.repository.blood_request_repository import (
+    BloodRequestItemRepository,
+    BloodRequestRepository,
+)
 from app.services.base_service import BaseService
 from app.schema.hospital_schema import HospitalProfileUpdate
+from app.model.blood_request import BloodRequestGroup, BloodRequestItem
 
 
 class HospitalService(BaseService):
-    def __init__(self, hospital_repository: HospitalRepository):
+    def __init__(
+        self,
+        hospital_repository: HospitalRepository,
+        blood_request_repository: BloodRequestRepository,
+        blood_request_item_repository: BloodRequestItemRepository,
+    ):
         self.hospital_repository = hospital_repository
+        self.blood_request_repository = blood_request_repository
+        self.blood_request_item_repository = blood_request_item_repository
+
+        # Use hospital repository as default for base service methods
         super().__init__(hospital_repository)
 
     def update_hospital_profile(
@@ -18,9 +32,8 @@ class HospitalService(BaseService):
         profile_update: HospitalProfileUpdate,
         license_document: Optional[UploadFile] = None,
     ):
-
         hospital = self.hospital_repository.read_by_id(id)
-    
+
         # Update password if provided
         if profile_update.password:
             hospital.password = get_password_hash(profile_update.password)
@@ -32,15 +45,70 @@ class HospitalService(BaseService):
         # Handle license document upload if provided
         if license_document:
             # Save the file and update the path
-            file_location = (
-                f"uploads/licenses/{id}_{license_document.filename}"
-            )
+            file_location = f"uploads/licenses/{id}_{license_document.filename}"
             with open(file_location, "wb+") as file_object:
-                file_content =  license_document.file.read()
+                file_content = license_document.file.read()
                 file_object.write(file_content)
             hospital.license_document = file_location
- 
-        updated_hospital =  self.hospital_repository.update(id, hospital)
-        return updated_hospital 
-  
 
+        updated_hospital = self.hospital_repository.update(id, hospital)
+        return updated_hospital
+
+    # Override base service methods to use blood_request_repository for blood request operations
+    def get_list(self, schema):
+        """Override to use blood request repository for blood request schemas"""
+        if hasattr(schema, "items"):  # Check if it's a blood request schema
+            return self.blood_request_repository.read_by_options(schema)
+        return super().get_list(schema)
+
+    def get_by_id(self, id: UUID):
+        """Override to use blood request repository for blood request operations"""
+        try:
+            return self.blood_request_repository.read_by_id(id)
+        except:
+            return super().get_by_id(id)
+
+    def add(self, schema):
+        if hasattr(schema, "items"):
+            # Create the parent record (BloodRequestGroup) first
+            blood_request_group = BloodRequestGroup(
+                hospital_id=schema.hospital_id,
+                notes=schema.notes,
+                status=schema.status.value,  # Use `.value` to get 'pending'
+                request_date=schema.request_date,
+            )
+
+            # Save the parent record to the database to generate an `id`
+            blood_request_group = self.blood_request_repository.create(
+                blood_request_group
+            )
+
+            # Now create the child records (BloodRequestItem) with the parent's `id`
+            items = [
+                BloodRequestItem(
+                    group_id=blood_request_group.id,  # Use the parent's `id`
+                    blood_group=item.blood_group.value,
+                    quantity=item.quantity,
+                )
+                for item in schema.items
+            ]
+
+            for item in items:
+                self.blood_request_item_repository.create(item)
+
+            blood_request_group.items = items
+            return blood_request_group
+
+    def patch(self, id: UUID, schema):
+        """Override to use blood request repository for blood request schemas"""
+        try:
+            return self.blood_request_repository.update(id, schema)
+        except:
+            return super().patch(id, schema)
+
+    def patch_attr(self, id: UUID, attr: str, value):
+        """Override to use blood request repository for blood request operations"""
+        try:
+            return self.blood_request_repository.update_attr(id, attr, value)
+        except:
+            return super().patch_attr(id, attr, value)

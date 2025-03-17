@@ -1,2 +1,3 @@
 from app.repository.user_repository import UserRepository
 from app.repository.hospital_repository import HospitalRepository
+from app.repository.blood_request_repository import BloodRequestRepository
