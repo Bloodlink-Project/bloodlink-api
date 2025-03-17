@@ -3,6 +3,7 @@ from dependency_injector import containers, providers
 from app.core.config import configs
 from app.core.database import Database
 from app.repository import *
+from app.repository.blood_request_repository import BloodRequestItemRepository
 from app.services import *
 
 
@@ -29,6 +30,13 @@ class Container(containers.DeclarativeContainer):
         HospitalRepository, session_factory=db.provided.session
     )
 
+    blood_request_repository = providers.Factory(
+        BloodRequestRepository, session_factory=db.provided.session
+    )
+    blood_request_item_repository = providers.Factory(
+        BloodRequestItemRepository, session_factory=db.provided.session
+    )
+
     hospital_auth_service = providers.Factory(
         HospitalAuthService,
         hospital_repository=hospital_repository,
@@ -36,4 +44,6 @@ class Container(containers.DeclarativeContainer):
     hospital_service = providers.Factory(
         HospitalService,
         hospital_repository=hospital_repository,
+        blood_request_repository=blood_request_repository,
+        blood_request_item_repository=blood_request_item_repository,
     )

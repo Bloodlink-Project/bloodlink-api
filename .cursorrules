@@ -1,0 +1,145 @@
+This is Blood donation project which has 3 entities(Donor, Hospital, Blood bank(one user kind of an admin to the platforms since the project is for blood bank))
+
+{
+    "rules": [
+      {
+        "name": "User Registration",
+        "conditions": [
+          "Email must be unique",
+          "Phone number must be unique",
+          "User must be at least 18 years old",
+          "Password must be at least 8 characters, include upper & lower case letters, one number, and one special character"
+        ],
+        "actions": ["Store validated user details in the database", "Send confirmation email"]
+      },
+      {
+        "name": "User Login",
+        "conditions": [
+          "User must have a registered and verified account",
+          "Provided credentials must match stored records"
+        ],
+        "actions": ["Create session", "Redirect to dashboard"]
+      },
+      {
+        "name": "OAuth2 Authentication",
+        "conditions": [
+          "User must authenticate via supported OAuth2 provider",
+          "OAuth2 token must be valid"
+        ],
+        "actions": ["Retrieve user details from provider", "Create new account if first login"]
+      },
+      {
+        "name": "Edit User Profile",
+        "conditions": [
+          "User must be authenticated",
+          "Email must be unique and valid",
+          "Password must meet security requirements"
+        ],
+        "actions": ["Update profile details", "Store changes in database"]
+      },
+      {
+        "name": "View Nearby Donation Locations",
+        "conditions": [
+          "User must allow location access or provide a valid address"
+        ],
+        "actions": ["Retrieve nearest donation centers", "Display available locations"]
+      },
+      {
+        "name": "Blood Donation Appointment",
+        "conditions": [
+          "User must meet donation eligibility criteria",
+          "Selected time slot must be available"
+        ],
+        "actions": ["Confirm appointment", "Send confirmation notification"]
+      },
+      {
+        "name": "Eligibility Screening for Donation",
+        "conditions": [
+          "User must complete eligibility questionnaire",
+          "User must pass health, travel, and risk assessments"
+        ],
+        "actions": ["Determine eligibility", "Allow or deny appointment scheduling"]
+      },
+      {
+        "name": "View Donation History",
+        "conditions": ["User must be authenticated"],
+        "actions": ["Fetch and display past donations"]
+      },
+      {
+        "name": "Notify Donors When Blood is Used",
+        "conditions": ["Donation status must be marked as 'used'"],
+        "actions": ["Send notification to donor", "Update donation history"]
+      },
+      {
+        "name": "Donation Cycle Reminder",
+        "conditions": ["User has previously donated", "Next donation date has arrived"],
+        "actions": ["Send reminder notification"]
+      },
+      {
+        "name": "Leaderboard and Streak Tracking",
+        "conditions": ["User has made multiple donations", "System calculates streak points"],
+        "actions": ["Update leaderboard", "Display user streak and ranking"]
+      },
+      {
+        "name": "Campaign Notifications",
+        "conditions": ["Active campaign exists", "User has opted in for notifications"],
+        "actions": ["Send campaign notification"]
+      },
+      {
+        "name": "Hospital Registration",
+        "conditions": [
+          "Hospital must provide valid registration details",
+          "Licence document must be uploaded",
+          "Admin must verify and approve registration"
+        ],
+        "actions": ["Store hospital details", "Send verification email"]
+      },
+      {
+        "name": "Hospital Login",
+        "conditions": ["Email and password must match registered credentials"],
+        "actions": ["Authenticate user", "Grant dashboard access"]
+      },
+      {
+        "name": "View Blood Supply Levels",
+        "conditions": ["Hospital must be logged in"],
+        "actions": ["Fetch current blood inventory data", "Display supply levels"]
+      },
+      {
+        "name": "Hospital Blood Supply Request",
+        "conditions": [
+          "Request must specify blood type and quantity",
+          "Request should be made only when levels are low"
+        ],
+        "actions": ["Notify blood bank", "Log request"]
+      },
+      {
+        "name": "Hospital Record Blood Usage",
+        "conditions": ["Hospital must specify date, blood type, and units used"],
+        "actions": ["Log usage data", "Update blood inventory"]
+      },
+      {
+        "name": "Search and View Donors (Hospital)",
+        "conditions": ["Search query must match existing donor records"],
+        "actions": ["Retrieve and display donor details"]
+      },
+      {
+        "name": "Blood Bank View Blood Requests",
+        "conditions": ["Hospital requests must exist"],
+        "actions": ["Display pending requests"]
+      },
+      {
+        "name": "Notify Donors in Emergency",
+        "conditions": [
+          "Emergency request must specify blood type and location",
+          "Eligible donors must be available"
+        ],
+        "actions": ["Send notifications to nearby eligible donors"]
+      },
+      {
+        "name": "Blood Bank Predict Blood Demand",
+        "conditions": ["User must be logged in", "Prediction period must be valid"],
+        "actions": ["Generate blood demand forecast", "Display prediction results"]
+      }
+    ]
+  }
+  

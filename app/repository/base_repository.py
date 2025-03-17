@@ -64,13 +64,20 @@ class BaseRepository:
 
     def create(self, schema: T):
         with self.session_factory() as session:
+            print("schema", schema)
             query = self.model(**schema.dict())
+            print("after query")
             try:
+                print("before add")
                 session.add(query)
+                print("after add")
                 session.commit()
+                print("after commit")
                 session.refresh(query)
+                print("after refresh")
             except IntegrityError as e:
                 raise DuplicatedError(detail=str(e.orig))
+            print("query========", query)
             return query
 
     def update(self, id: UUID, schema: T):
