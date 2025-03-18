@@ -17,7 +17,7 @@ from app.schema.blood_request_schema import (
     BloodRequestCreate,
 )
 from app.services.hospital_service import HospitalService
-from app.model.enums import BloodGroup, BloodRequestStatus
+from app.model.enums import BloodRequestStatus
 
 router = APIRouter(
     prefix="/hospital", tags=["hospital"], dependencies=[Depends(JWTBearer())]
@@ -93,24 +93,36 @@ def get_blood_request(
     return request
 
 
-@router.patch("/blood-request/{request_id}/cancel", response_model=BloodRequestGroup)
+@router.patch("/blood-request/{id}/cancel", response_model=BloodRequestGroup)
 @inject
 def cancel_blood_request(
-    request_id: UUID,
+    id: UUID,
     service: HospitalService = Depends(Provide[Container.hospital_service]),
     current_hospital: Hospital = Depends(get_current_hospital),
 ):
     """Cancel a blood request"""
-    request = service.get_by_id(request_id)
+    request = service.get_by_id(id)
+    print("hereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee")
+    print("request",
+          request)
+    
     if request.hospital_id != current_hospital.id:
         raise HTTPException(
             status_code=403, detail="You can only cancel your own blood requests"
         )
+
+    if request.status == BloodRequestStatus.CANCELLED:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Request with ID {id} is already cancelled",
+        )
+    
 
     if request.status != BloodRequestStatus.PENDING:
         raise HTTPException(
             status_code=400,
             detail=f"Cannot cancel request with status: {request.status}",
         )
+    
 
-    return service.patch_attr(request_id, "status", BloodRequestStatus.CANCELLED)
+    return service.patch_attr(id, "status", BloodRequestStatus.CANCELLED)
