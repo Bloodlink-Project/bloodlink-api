@@ -20,7 +20,7 @@ class User(ModelBaseInfo, BaseUser):
     pass
 
 
-class FindUser(FindBase, BaseUser):
+class FindUser(FindBase):
     email__eq: str
 
 

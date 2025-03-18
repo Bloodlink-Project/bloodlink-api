@@ -56,7 +56,6 @@ def create_blood_request(
     current_hospital: Hospital = Depends(get_current_hospital),
 ):
     """Create a new blood request with multiple blood types and quantities"""
-    print("current_hospital", current_hospital)
     request_data = BloodRequestGroupBase(
         hospital_id=current_hospital.id,
         notes=request.notes,
