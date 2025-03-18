@@ -63,8 +63,13 @@ class Configs(BaseSettings):
     PAGE_SIZE: int = 20
     ORDERING: str = "-id"
 
+    CLOUDINARY_CLOUD_NAME: str =  os.getenv("CLOUDINARY_CLOUD_NAME")
+    CLOUDINARY_API_KEY: str =  os.getenv("CLOUDINARY_API_KEY")
+    CLOUDINARY_API_SECRET: str =  os.getenv("CLOUDINARY_API_SECRET")
+
     class Config:
         case_sensitive = True
+
 
 
 class TestConfigs(Configs):

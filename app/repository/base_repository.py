@@ -87,13 +87,23 @@ class BaseRepository:
             session.commit()
             return self.read_by_id(id)
 
-    def update_attr(self, id: UUID, column: str, value: Any):
+    def update_attr(self, id: UUID, column: str, value: Any, eager: bool = True):
         with self.session_factory() as session:
             session.query(self.model).filter(self.model.id == id).update(
                 {column: value}
             )
             session.commit()
-            return self.read_by_id(id)
+
+            # Fetch the updated record
+            query = session.query(self.model).filter(self.model.id == id)
+
+            # Apply eager loading if requested
+            if eager:
+                # Example: Eagerly load a relationship named `related_objects`
+                query = query.options(joinedload(self.model.items))
+
+            updated_record = query.one()
+            return updated_record
 
     def whole_update(self, id: UUID, schema: T):
         with self.session_factory() as session:

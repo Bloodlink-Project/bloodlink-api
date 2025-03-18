@@ -42,12 +42,14 @@ class BloodRequestGroup(ModelBaseInfo, BloodRequestGroupBase):
     items: List[BloodRequestItem]
 
 
-class FindBloodRequest(FindBase, BloodRequestGroupBase):
+class FindBloodRequest(FindBase):
     hospital_id: UUID | None = None
     status: BloodRequestStatus | None = None
+    from_date: datetime | None = None
+    to_date: datetime | None = None
     ordering: str = "-created_at"
 
 
 class FindBloodRequestResult(BaseModel):
-    founds: Optional[List[BloodRequestGroup]]
-    search_options: Optional[SearchOptions]
+    founds: List[BloodRequestGroup]
+    search_options: SearchOptions
