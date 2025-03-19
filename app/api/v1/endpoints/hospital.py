@@ -101,10 +101,7 @@ def cancel_blood_request(
 ):
     """Cancel a blood request"""
     request = service.get_by_id(id)
-    print("hereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee")
-    print("request",
-          request)
-    
+
     if request.hospital_id != current_hospital.id:
         raise HTTPException(
             status_code=403, detail="You can only cancel your own blood requests"
@@ -115,13 +112,11 @@ def cancel_blood_request(
             status_code=400,
             detail=f"Request with ID {id} is already cancelled",
         )
-    
 
     if request.status != BloodRequestStatus.PENDING:
         raise HTTPException(
             status_code=400,
             detail=f"Cannot cancel request with status: {request.status}",
         )
-    
 
     return service.patch_attr(id, "status", BloodRequestStatus.CANCELLED)

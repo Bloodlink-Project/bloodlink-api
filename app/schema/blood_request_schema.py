@@ -51,5 +51,5 @@ class FindBloodRequest(FindBase):
 
 
 class FindBloodRequestResult(BaseModel):
-    founds: List[BloodRequestGroup]
+    items: List[BloodRequestGroup]
     search_options: SearchOptions

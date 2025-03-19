@@ -55,8 +55,9 @@ def get_current_super_user(current_user: User = Depends(get_current_user)) -> Us
     if not current_user.is_active:
         raise AuthError("Inactive user")
     if not current_user.is_superuser:
-        raise AuthError("It's not a super user")
+        raise AuthError("Permission denied")
     return current_user
+
 
 @inject
 def get_current_hospital(

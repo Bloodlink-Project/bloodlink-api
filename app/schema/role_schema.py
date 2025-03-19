@@ -1,0 +1,32 @@
+from typing import List, Optional
+from pydantic import ConfigDict, Field
+from app.model.base_model import BaseModel
+from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
+
+
+class BaseRole(BaseModel):
+    name: str
+    permissions: Optional[dict] = {}
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class Role(ModelBaseInfo, BaseRole):
+    pass
+
+
+class FindRole(FindBase):
+    name__eq: Optional[str] = None
+    name__like: Optional[str] = None
+
+
+class FindRoleResult(BaseModel):
+    items: Optional[List[Role]]
+    search_options: Optional[SearchOptions]
+
+
+class RoleUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=3, max_length=255)
+    permissions: Optional[dict] = {}
+
+    model_config = ConfigDict(from_attributes=True)

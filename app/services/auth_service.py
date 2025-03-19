@@ -19,7 +19,7 @@ class AuthService(BaseService):
 
     def sign_in(self, sign_in_info: SignIn):
         find_user = FindUser(email__eq=sign_in_info.email)
-        user: List[User] = self.user_repository.read_by_options(find_user)["founds"]
+        user: List[User] = self.user_repository.read_by_options(find_user)["items"]
         if len(user) < 1:
             raise AuthError(detail="Incorrect email or password")
         found_user = user[0]

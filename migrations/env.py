@@ -17,6 +17,8 @@ from app.model.hospital import (
     HospitalInventory,
 )
 
+from app.model.role import Role
+
 cmd_kwargs = context.get_x_argument(as_dictionary=True)
 if "ENV" in cmd_kwargs:
     os.environ["ENV"] = cmd_kwargs["ENV"]
@@ -101,7 +103,7 @@ def run_migrations_online():
             include_schemas=True,
             dialect_opts={"paramstyle": "named"},
             include_name=include_name,
-            compare_type=True
+            compare_type=True,
         )
 
         with context.begin_transaction():

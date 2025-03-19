@@ -1,6 +1,7 @@
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict
 
+from app.model.role import Role
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 
@@ -10,6 +11,7 @@ class BaseUser(BaseModel):
     name: str
     is_active: bool
     is_superuser: bool
+    role: Optional[Role]
 
     model_config = ConfigDict(
         from_attributes=True
@@ -21,7 +23,7 @@ class User(ModelBaseInfo, BaseUser):
 
 
 class FindUser(FindBase):
-    email__eq: str
+    email__eq: Optional[str] = None
 
 
 class UpsertUser(BaseUser):
@@ -29,5 +31,5 @@ class UpsertUser(BaseUser):
 
 
 class FindUserResult(BaseModel):
-    founds: Optional[List[User]]
+    items: Optional[List[User]]
     search_options: Optional[SearchOptions]
