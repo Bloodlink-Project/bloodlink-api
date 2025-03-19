@@ -4,7 +4,9 @@ from app.core.config import configs
 from app.core.database import Database
 from app.repository import *
 from app.repository.blood_request_repository import BloodRequestItemRepository
+from app.repository.role_repository import RoleRepository
 from app.services import *
+from app.services.role_service import RoleService
 
 
 class Container(containers.DeclarativeContainer):
@@ -14,6 +16,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.user",
             "app.api.v1.endpoints.hospital_auth_route",
             "app.api.v1.endpoints.hospital",
+            "app.api.v1.endpoints.role",
             "app.core.dependencies",
         ]
     )
@@ -47,3 +50,8 @@ class Container(containers.DeclarativeContainer):
         blood_request_repository=blood_request_repository,
         blood_request_item_repository=blood_request_item_repository,
     )
+
+    role_repository = providers.Factory(
+        RoleRepository, session_factory=db.provided.session
+    )
+    role_service = providers.Factory(RoleService, role_repository=role_repository)

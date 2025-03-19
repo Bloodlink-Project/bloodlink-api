@@ -14,6 +14,7 @@ from app.schema.hospital_schema import HospitalProfileUpdate
 from app.model.blood_request import BloodRequestGroup, BloodRequestItem
 from app.schema.blood_request_schema import FindBloodRequest
 
+
 class HospitalService(BaseService):
     def __init__(
         self,
@@ -51,9 +52,9 @@ class HospitalService(BaseService):
                 file_location = upload_result["secure_url"]
             except Exception as e:
                 raise HTTPException(
-                    status_code=500, detail=f"Failed to upload license document: {str(e)}"
-            )
-
+                    status_code=500,
+                    detail=f"Failed to upload license document: {str(e)}",
+                )
 
             hospital.license_document = file_location
 
@@ -125,7 +126,6 @@ class HospitalService(BaseService):
     def patch_attr(self, id: UUID, attr: str, value):
         """Override to use blood request repository for blood request operations"""
         try:
-            print('value====================', value)
             return self.blood_request_repository.update_attr(id, attr, value)
         except:
             return super().patch_attr(id, attr, value)

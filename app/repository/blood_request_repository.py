@@ -76,7 +76,7 @@ class BloodRequestRepository(BaseRepository):
             total_count = filtered_query.count()
 
             return {
-                "founds": results,
+                "items": results,
                 "search_options": {
                     "page": page,
                     "page_size": page_size,

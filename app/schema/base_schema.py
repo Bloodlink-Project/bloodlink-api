@@ -3,17 +3,21 @@ from datetime import datetime
 from typing import List, Optional, Union, Type
 from pydantic import BaseModel, ConfigDict
 
+
 def make_optional(model: Type[BaseModel]) -> Type[BaseModel]:
     """Dynamically make all fields in a Pydantic model optional."""
     annotations = {field: Optional[typ] for field, typ in model.__annotations__.items()}
     return type(f"Optional{model.__name__}", (model,), {"__annotations__": annotations})
+
 
 class ModelBaseInfo(BaseModel):
     id: uuid.UUID
     created_at: datetime
     updated_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)  # Replace `orm_mode=True` with `from_attributes`
+    model_config = ConfigDict(
+        from_attributes=True
+    )  # Replace `orm_mode=True` with `from_attributes`
 
 
 class FindBase(BaseModel):
@@ -27,7 +31,7 @@ class SearchOptions(FindBase):
 
 
 class FindResult(BaseModel):
-    founds: Optional[List] = None
+    items: Optional[List] = None
     search_options: Optional[SearchOptions] = None
 
 
@@ -40,5 +44,3 @@ class FindDateRange(BaseModel):
 
 class Blank(BaseModel):
     pass
-
-
