@@ -31,5 +31,6 @@ poetry.lock
 .DS_Store
 
 .env
+.env.local
 
 temp

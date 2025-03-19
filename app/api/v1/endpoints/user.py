@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from dependency_injector.wiring import Provide
 from fastapi import APIRouter, Depends
 
@@ -25,7 +27,7 @@ def get_user_list(
 @router.get("/{user_id}", response_model=User)
 @inject
 def get_user(
-    user_id: int,
+    user_id: UUID,
     service: UserService = Depends(Provide[Container.user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
@@ -45,7 +47,7 @@ def create_user(
 @router.patch("/{user_id}", response_model=User)
 @inject
 def update_user(
-    user_id: int,
+    user_id: UUID,
     user: UpsertUser,
     service: UserService = Depends(Provide[Container.user_service]),
     current_user: User = Depends(get_current_super_user),
@@ -56,7 +58,7 @@ def update_user(
 @router.delete("/{user_id}", response_model=Blank)
 @inject
 def delete_user(
-    user_id: int,
+    user_id: UUID,
     service: UserService = Depends(Provide[Container.user_service]),
     current_user: User = Depends(get_current_super_user),
 ):

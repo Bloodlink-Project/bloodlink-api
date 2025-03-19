@@ -14,7 +14,11 @@ T = TypeVar("T", bound=BaseModel)
 
 
 class BaseRepository:
-    def __init__(self, session_factory: Callable[..., AbstractContextManager[Session]], model: Type[T]) -> None:
+    def __init__(
+        self,
+        session_factory: Callable[..., AbstractContextManager[Session]],
+        model: Type[T],
+    ) -> None:
         self.session_factory = session_factory
         self.model = model
 
@@ -29,7 +33,9 @@ class BaseRepository:
             )
             page = schema_as_dict.get("page", configs.PAGE)
             page_size = schema_as_dict.get("page_size", configs.PAGE_SIZE)
-            filter_options = dict_to_sqlalchemy_filter_options(self.model, schema.dict(exclude_none=True))
+            filter_options = dict_to_sqlalchemy_filter_options(
+                self.model, schema.dict(exclude_none=True)
+            )
             query = session.query(self.model)
             if eager:
                 for eager in getattr(self.model, "eagers", []):
@@ -64,32 +70,28 @@ class BaseRepository:
 
     def create(self, schema: T):
         with self.session_factory() as session:
-            print("schema", schema)
             query = self.model(**schema.dict())
-            print("after query")
             try:
-                print("before add")
                 session.add(query)
-                print("after add")
                 session.commit()
-                print("after commit")
                 session.refresh(query)
-                print("after refresh")
             except IntegrityError as e:
                 raise DuplicatedError(detail=str(e.orig))
-            print("query========", query)
             return query
 
     def update(self, id: UUID, schema: T):
         with self.session_factory() as session:
-            session.query(self.model).filter(self.model.id == id).update(schema.dict(exclude_none=True))
+            session.query(self.model).filter(self.model.id == id).update(
+                schema.dict(exclude_none=True)
+            )
             session.commit()
             return self.read_by_id(id)
 
     def update_attr(self, id: UUID, column: str, value: Any, eager: bool = True):
         with self.session_factory() as session:
-            # Update the specified column
-            session.query(self.model).filter(self.model.id == id).update({column: value})
+            session.query(self.model).filter(self.model.id == id).update(
+                {column: value}
+            )
             session.commit()
 
             # Fetch the updated record
