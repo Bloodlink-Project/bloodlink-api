@@ -7,7 +7,7 @@ from app.core.container import Container
 from app.core.dependencies import get_current_super_user
 from app.core.middleware import inject
 from app.core.security import JWTBearer
-from app.model.role import Role
+from app.model.role import BloodbankRole
 from app.schema.role_schema import FindRole, FindRoleResult, RoleUpdate
 from app.schema.user_schema import User
 from app.services.role_service import RoleService
@@ -27,7 +27,7 @@ def get_roles(
     return service.get_list(find_query)
 
 
-@router.post("", response_model=Role)
+@router.post("", response_model=BloodbankRole)
 @inject
 def create_role(
     role: RoleUpdate,
@@ -37,7 +37,7 @@ def create_role(
     return service.add(role)
 
 
-@router.patch("/{id}", response_model=Role)
+@router.patch("/{id}", response_model=BloodbankRole)
 @inject
 def update_role(
     id: UUID,

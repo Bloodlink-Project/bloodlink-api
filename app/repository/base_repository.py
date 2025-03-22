@@ -4,6 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
+from sqlmodel import select
 
 from app.core.config import configs
 from app.core.exceptions import DuplicatedError, NotFoundError
@@ -80,10 +81,22 @@ class BaseRepository:
             try:
                 session.add(query)
                 session.commit()
-                session.refresh(query)
+
+                stmt = select(self.model).where(self.model.id == query.id)
+
+                if hasattr(self.model, "eagers"):
+                    for relationship in self.model.eagers:
+                        stmt = stmt.options(
+                            joinedload(getattr(self.model, relationship))
+                        )
+
+                result = session.execute(
+                    stmt.execution_options(populate_existing=True)
+                ).scalar_one()
+                session.refresh(result)
+                return result
             except IntegrityError as e:
                 raise DuplicatedError(detail=str(e.orig))
-            return query
 
     def update(self, id: UUID, schema: T):
         with self.session_factory() as session:

@@ -1,6 +1,11 @@
 from enum import Enum
 
 
+class Gender(str, Enum):
+    MALE = "Male"
+    FEMALE = "Female"
+
+
 class BloodGroup(str, Enum):
     A_POSITIVE = "A+"
     A_NEGATIVE = "A-"
@@ -12,15 +17,38 @@ class BloodGroup(str, Enum):
     O_NEGATIVE = "O-"
 
 
-class HospitalStatus(str, Enum):
-    pending = "pending"
-    verified = "verified"
-    rejected = "rejected"
+class ComponentType(str, Enum):
+    WHOLE_BLOOD = "Whole Blood"
+    RBCs = "Packed Red Cells (RBCs)"
+    FFP = "Plasma (FFP)"
+    PLATELETS = "Platelets"
+    CRYOPRECIPITATE = "Cryoprecipitate"
+    WBCs = "Granulocytes (WBCs)"
+
+
+class BloodRequestPriority(str, Enum):
+    CRITICAL = "Critical"
+    HIGH = "High"
+    MEDIUM = "Medium"
+    LOW = "Low"
+
+
+class HospitalAccountStatus(str, Enum):
+    PENDING = "Pending"
+    VERIFIED = "Verified"
+    REJECTED = "Rejected"
+
+
+class BloodUnitStatus(str, Enum):
+    AVAILABLE = "Available"
+    USED = "Used"
+    DISCARDED = "Expired"
 
 
 class BloodRequestStatus(str, Enum):
-    PENDING = "pending"
-    APPROVED = "approved"
-    REJECTED = "rejected"
-    CANCELLED = "cancelled"
-    FULFILLED = "fulfilled"
+    PENDING = "Pending"
+    APPROVED = "Approved"
+    REJECTED = "Rejected"
+    CANCELLED = "Cancelled"
+    DISPATCHED = "Dispatched"
+    FULFILLED = "Fulfilled"

@@ -1,48 +1,38 @@
-import uuid
-from typing import Optional
-from sqlalchemy import Column, String, Enum as SQLAlchemyEnum
+"""Hospital model module."""
+
+from typing import Optional, TYPE_CHECKING
+
+from sqlalchemy import Column, Enum as SQLAlchemyEnum
 from sqlmodel import Field, Relationship
 from app.model.base_model import BaseModel
-from app.model.blood_request import BloodRequestGroup
-from app.model.enums import BloodGroup, HospitalStatus
+from app.model.blood_request import BloodRequest
+from app.model.enums import HospitalAccountStatus
 from app.model.transfusion import Transfusion
+
+if TYPE_CHECKING:
+    from app.model.user import HospitalUser
+    from app.model.blood_unit import BloodUnit
 
 
 class Hospital(BaseModel, table=True):
+    """
+    Hospital represents an organization that can request blood from the blood bank.
+
+    Hospital users and roles are associated with this model. Admin users can manage
+    hospital users and roles.
+    """
+
     __tablename__ = "hospitals"
 
     name: str = Field(..., max_length=255)
-    email: str = Field(..., sa_column=Column(String(255), unique=True, index=True))
-    password: str = Field(..., max_length=255)
-    license_document: Optional[str] = Field(
-        default=None, max_length=500, sa_column=Column(String(500), nullable=True)
-    )
-    location: Optional[str] = Field(
-        default=None, max_length=255, sa_column=Column(String(255), nullable=True)
-    )
-    status: HospitalStatus = Field(
-        default=HospitalStatus.pending,
-        sa_column=Column(SQLAlchemyEnum(HospitalStatus), nullable=False),
+    license_document: Optional[str] = Field(default=None, max_length=500, nullable=True)
+    location: Optional[str] = Field(default=None, max_length=255, nullable=True)
+    status: HospitalAccountStatus = Field(
+        default=HospitalAccountStatus.PENDING,
+        sa_column=Column(SQLAlchemyEnum(HospitalAccountStatus), nullable=False),
     )
 
-    inventories: list["HospitalInventory"] = Relationship(back_populates="hospital")
-    blood_request_groups: list["BloodRequestGroup"] = Relationship(
-        back_populates="hospital"
-    )
+    units: list["BloodUnit"] = Relationship(back_populates="hospital")
+    blood_requests: list["BloodRequest"] = Relationship(back_populates="hospital")
     transfusions: list["Transfusion"] = Relationship(back_populates="hospital")
-
-
-class HospitalInventory(BaseModel, table=True):
-    __tablename__ = "hospital_inventories"
-
-    hospital_id: uuid.UUID = Field(..., foreign_key="hospitals.id")
-    blood_group: BloodGroup = Field(..., sa_column=Column(SQLAlchemyEnum(BloodGroup)))
-    quantity: int = Field(default=0)
-
-    hospital: Hospital = Relationship(back_populates="inventories")
-
-
-
-
-
-
+    staff: list["HospitalUser"] = Relationship(back_populates="hospital")

@@ -1,13 +1,13 @@
-from typing import TYPE_CHECKING
-from sqlmodel import Column, Field, JSON, Relationship
+from sqlmodel import JSON, Field, Relationship
 from app.model.base_model import BaseModel
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from app.model.user import User
+    from app.model.user import BloodbankUser, HospitalUser
 
 
-class Role(BaseModel, table=True):
-    __tablename__ = "roles"
+class BaseRole(BaseModel):
+    """Base Role model."""
 
     name: str = Field(..., max_length=255)
 
@@ -19,5 +19,20 @@ class Role(BaseModel, table=True):
         "resource_2": ["read"]
     }
     """
-    permissions: dict = Field(default={}, sa_column=Column(JSON))
-    users: list["User"] = Relationship(back_populates="role")
+    permissions: dict = Field(default_factory=dict, sa_type=JSON)
+
+
+class BloodbankRole(BaseRole, table=True):
+    """Bloodbank roles model."""
+
+    __tablename__ = "bloodbank_roles"
+
+    users: list["BloodbankUser"] = Relationship(back_populates="role")
+
+
+class HospitalRole(BaseRole, table=True):
+    """Hospital roles model."""
+
+    __tablename__ = "hospital_roles"
+
+    users: list["HospitalUser"] = Relationship(back_populates="role")

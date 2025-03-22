@@ -13,13 +13,15 @@ class SignIn(BaseModel):
 class SignUp(BaseModel):
     email: str
     password: str
-    name: str
+    first_name: str
+    last_name: str
 
 
 class Payload(BaseModel):
     id: str
     email: str
-    name: str
+    first_name: str
+    last_name: str
     is_superuser: bool
 
 

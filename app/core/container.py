@@ -4,7 +4,7 @@ from app.core.config import configs
 from app.core.database import Database
 from app.repository import *
 from app.repository.blood_request_repository import BloodRequestItemRepository
-from app.repository.role_repository import RoleRepository
+from app.repository.role_repository import BloodbankRoleRepository
 from app.services import *
 from app.services.role_service import RoleService
 
@@ -24,7 +24,7 @@ class Container(containers.DeclarativeContainer):
     db = providers.Singleton(Database, db_url=configs.DATABASE_URI)
 
     user_repository = providers.Factory(
-        UserRepository, session_factory=db.provided.session
+        BloodbankUserRepository, session_factory=db.provided.session
     )
     auth_service = providers.Factory(AuthService, user_repository=user_repository)
     user_service = providers.Factory(UserService, user_repository=user_repository)
@@ -52,6 +52,6 @@ class Container(containers.DeclarativeContainer):
     )
 
     role_repository = providers.Factory(
-        RoleRepository, session_factory=db.provided.session
+        BloodbankRoleRepository, session_factory=db.provided.session
     )
     role_service = providers.Factory(RoleService, role_repository=role_repository)

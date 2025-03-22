@@ -1,17 +1,18 @@
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict
 
-from app.model.role import Role
+from app.model.role import BloodbankRole
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 
 class BaseUser(BaseModel):
     email: str
     user_token: str
-    name: str
+    first_name: Optional[str]
+    last_name: Optional[str]
     is_active: bool
     is_superuser: bool
-    role: Optional[Role]
+    role: Optional[BloodbankRole]
 
     model_config = ConfigDict(
         from_attributes=True

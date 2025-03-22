@@ -1,8 +1,8 @@
-from app.repository.user_repository import UserRepository
+from app.repository.user_repository import BloodbankUserRepository
 from app.services.base_service import BaseService
 
 
 class UserService(BaseService):
-    def __init__(self, user_repository: UserRepository):
+    def __init__(self, user_repository: BloodbankUserRepository):
         self.user_repository = user_repository
         super().__init__(user_repository)

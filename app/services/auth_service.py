@@ -4,8 +4,8 @@ from typing import List
 from app.core.config import configs
 from app.core.exceptions import AuthError
 from app.core.security import create_access_token, get_password_hash, verify_password
-from app.model.user import User
-from app.repository.user_repository import UserRepository
+from app.model.user import BloodbankUser
+from app.repository.user_repository import BloodbankUserRepository
 from app.schema.auth_schema import Payload, SignIn, SignUp
 from app.schema.user_schema import FindUser
 from app.services.base_service import BaseService
@@ -13,13 +13,15 @@ from app.util.hash import get_rand_hash
 
 
 class AuthService(BaseService):
-    def __init__(self, user_repository: UserRepository):
+    def __init__(self, user_repository: BloodbankUserRepository):
         self.user_repository = user_repository
         super().__init__(user_repository)
 
     def sign_in(self, sign_in_info: SignIn):
         find_user = FindUser(email__eq=sign_in_info.email)
-        user: List[User] = self.user_repository.read_by_options(find_user)["items"]
+        user: List[BloodbankUser] = self.user_repository.read_by_options(find_user)[
+            "items"
+        ]
         if len(user) < 1:
             raise AuthError(detail="Incorrect email or password")
         found_user = user[0]
@@ -31,7 +33,8 @@ class AuthService(BaseService):
         payload = Payload(
             id=str(found_user.id),
             email=found_user.email,
-            name=found_user.name,
+            first_name=found_user.first_name,
+            last_name=found_user.last_name,
             is_superuser=found_user.is_superuser,
         )
 
@@ -48,7 +51,7 @@ class AuthService(BaseService):
 
     def sign_up(self, user_info: SignUp):
         user_token = get_rand_hash()
-        user = User(
+        user = BloodbankUser(
             **user_info.dict(exclude_none=True),
             is_active=True,
             is_superuser=False,

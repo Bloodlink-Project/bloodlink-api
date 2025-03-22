@@ -11,7 +11,7 @@ from app.repository.blood_request_repository import (
 )
 from app.services.base_service import BaseService
 from app.schema.hospital_schema import HospitalProfileUpdate
-from app.model.blood_request import BloodRequestGroup, BloodRequestItem
+from app.model.blood_request import BloodRequest, BloodRequestItem
 from app.schema.blood_request_schema import FindBloodRequest
 
 
