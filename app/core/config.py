@@ -18,7 +18,7 @@ class Configs(BaseSettings):
     ENV_DATABASE_MAPPER: dict[str, str] = {
         "prod": "bloodlink",
         "stage": "bloodlink",
-        "dev": "bltest",
+        "dev": "bloodlink",
         "test": "bloodlink",
     }
     DB_ENGINE_MAPPER: dict[str, str] = {
