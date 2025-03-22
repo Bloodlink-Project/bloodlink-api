@@ -18,7 +18,7 @@ class Configs(BaseSettings):
     ENV_DATABASE_MAPPER: dict[str, str] = {
         "prod": "bloodlink",
         "stage": "bloodlink",
-        "dev": "bloodlink",
+        "dev": "bltest",
         "test": "bloodlink",
     }
     DB_ENGINE_MAPPER: dict[str, str] = {
@@ -26,7 +26,9 @@ class Configs(BaseSettings):
         "mysql": "mysql+pymysql",
     }
 
-    PROJECT_ROOT: str = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    PROJECT_ROOT: str = os.path.dirname(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    )
 
     # date
     DATETIME_FORMAT: str = "%Y-%m-%dT%H:%M:%S"
@@ -34,7 +36,9 @@ class Configs(BaseSettings):
 
     # auth
     SECRET_KEY: str = os.getenv("SECRET_KEY", "")
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 30  # 60 minutes * 24 hours * 30 days = 30 days
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = (
+        60 * 24 * 30
+    )  # 60 minutes * 24 hours * 30 days = 30 days
 
     # CORS
     BACKEND_CORS_ORIGINS: List[str] = ["*"]
@@ -47,7 +51,9 @@ class Configs(BaseSettings):
     DB_PORT: str = os.getenv("DB_PORT", "3306")
     DB_ENGINE: str = DB_ENGINE_MAPPER.get(DB, "postgresql")
 
-    DATABASE_URI_FORMAT: str = "{db_engine}://{user}:{password}@{host}:{port}/{database}"
+    DATABASE_URI_FORMAT: str = (
+        "{db_engine}://{user}:{password}@{host}:{port}/{database}"
+    )
 
     DATABASE_URI: str = DATABASE_URI_FORMAT.format(
         db_engine=DB_ENGINE,
@@ -63,13 +69,12 @@ class Configs(BaseSettings):
     PAGE_SIZE: int = 20
     ORDERING: str = "-id"
 
-    CLOUDINARY_CLOUD_NAME: str =  os.getenv("CLOUDINARY_CLOUD_NAME")
-    CLOUDINARY_API_KEY: str =  os.getenv("CLOUDINARY_API_KEY")
-    CLOUDINARY_API_SECRET: str =  os.getenv("CLOUDINARY_API_SECRET")
+    CLOUDINARY_CLOUD_NAME: str = os.getenv("CLOUDINARY_CLOUD_NAME")
+    CLOUDINARY_API_KEY: str = os.getenv("CLOUDINARY_API_KEY")
+    CLOUDINARY_API_SECRET: str = os.getenv("CLOUDINARY_API_SECRET")
 
     class Config:
         case_sensitive = True
-
 
 
 class TestConfigs(Configs):

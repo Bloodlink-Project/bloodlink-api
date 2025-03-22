@@ -1,8 +1,8 @@
-"""add bloodbank and hospital tables
+"""create hospital and bloodbank tables
 
-Revision ID: e6b0c2b60b54
+Revision ID: a9dac0bc6150
 Revises:
-Create Date: 2025-03-22 04:16:23.763762
+Create Date: 2025-03-22 11:16:30.605409
 
 """
 
@@ -12,9 +12,8 @@ from alembic import op
 import sqlalchemy as sa
 import sqlmodel
 
-
 # revision identifiers, used by Alembic.
-revision: str = "e6b0c2b60b54"
+revision: str = "a9dac0bc6150"
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -282,7 +281,8 @@ def upgrade() -> None:
         sa.Column("phone_number", sqlmodel.sql.sqltypes.AutoString(), nullable=True),
         sa.Column("is_active", sa.Boolean(), nullable=False),
         sa.Column("role_id", sa.Uuid(), nullable=True),
-        sa.Column("hospital_id", sa.Uuid(), nullable=False),
+        sa.Column("hospital_id", sa.Uuid(), nullable=True),
+        sa.Column("is_superuser", sa.Boolean(), nullable=False),
         sa.ForeignKeyConstraint(
             ["hospital_id"],
             ["hospitals.id"],

@@ -2,6 +2,7 @@ from uuid import UUID
 from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, ConfigDict
+from app.model.enums import AccountType
 from app.schema.user_schema import User
 
 
@@ -23,6 +24,7 @@ class Payload(BaseModel):
     first_name: str
     last_name: str
     is_superuser: bool
+    account_type: AccountType
 
 
 class SignInResponse(BaseModel):

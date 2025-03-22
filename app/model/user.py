@@ -71,7 +71,9 @@ class HospitalUser(BaseUser, table=True):
     role_id: uuid.UUID = Field(
         default=None, nullable=True, foreign_key="hospital_roles.id"
     )
-    hospital_id: uuid.UUID = Field(..., foreign_key="hospitals.id")
+    hospital_id: uuid.UUID = Field(
+        default=None, nullable=True, foreign_key="hospitals.id"
+    )
 
     administered_transfusions: list["Transfusion"] = Relationship(
         back_populates="medical_staff",
@@ -82,6 +84,9 @@ class HospitalUser(BaseUser, table=True):
     hospital: "Hospital" = Relationship(
         back_populates="staff",
     )
+
+    # Hospital superuser can perform all actions related to hospital, there should always be at least one superuser per hospital
+    is_superuser: bool = Field(default=False)
 
     eagers: ClassVar[list] = ["role"]
 

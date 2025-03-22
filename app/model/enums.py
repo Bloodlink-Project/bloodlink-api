@@ -1,6 +1,12 @@
 from enum import Enum
 
 
+class AccountType(str, Enum):
+    BLOODBANK = "Bloodbank"
+    HOSPITAL = "Hospital"
+    DONOR = "Donor"
+
+
 class Gender(str, Enum):
     MALE = "Male"
     FEMALE = "Female"
