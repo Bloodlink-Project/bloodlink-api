@@ -3,7 +3,7 @@ from typing import List
 from app.core.config import configs
 from app.core.exceptions import AuthError
 from app.core.security import create_access_token, get_password_hash, verify_password
-from app.model.enums import HospitalStatus
+from app.model.enums import HospitalAccountStatus
 from app.model.hospital import Hospital
 from app.repository.hospital_repository import HospitalRepository
 from app.schema.hospital_schema import (
@@ -49,7 +49,7 @@ class HospitalAuthService(BaseService):
 
     def sign_up(self, sign_up_info: HospitalSignUp):
         hospital = Hospital(
-            **sign_up_info.dict(exclude_none=True), status=HospitalStatus.pending
+            **sign_up_info.dict(exclude_none=True), status=HospitalAccountStatus.PENDING
         )
         hospital.password = get_password_hash(sign_up_info.password)
         created_hospital = self.hospital_repository.create(hospital)

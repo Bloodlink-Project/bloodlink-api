@@ -1,16 +1,16 @@
 from datetime import datetime
-from typing import Optional
+from typing import List, Optional
+from uuid import UUID
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
-from app.model.enums import HospitalStatus
-from app.schema.base_schema import FindBase, ModelBaseInfo
+from app.model.enums import HospitalAccountStatus
+from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 
 class BaseHospital(BaseModel):
     name: str | None = Field(default=None, max_length=255)
-    email: EmailStr
     license_document: str | None = Field(default=None, max_length=500)
     location: str | None = Field(default=None, max_length=255)
-    status: HospitalStatus = HospitalStatus.pending
+    status: HospitalAccountStatus = HospitalAccountStatus.PENDING
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -38,13 +38,23 @@ class HospitalAuthResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-
-class FindHospital(FindBase, BaseHospital):
+class FindHospital(FindBase):
     pass
 
 
-class HospitalProfileUpdate(BaseModel):
-    password: Optional[str] = Field(default=None, min_length=8, max_length=255)
+class FindHospitalStaff(FindBase):
+    hospital_id__eq: Optional[UUID] = None
+
+
+class FindHospitalResult(BaseModel):
+    items: Optional[List[Hospital]]
+    search_options: Optional[SearchOptions]
+
+
+class HospitalUpdate(BaseModel):
+    name: str | None = Field(default=None, max_length=255)
+    license_document: str | None = Field(default=None, max_length=500)
     location: Optional[str] = Field(default=None, max_length=255)
-    
+    status: Optional[HospitalAccountStatus] = HospitalAccountStatus.PENDING
+
     model_config = ConfigDict(from_attributes=True)

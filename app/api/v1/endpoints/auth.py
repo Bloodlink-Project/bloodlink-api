@@ -4,28 +4,40 @@ from fastapi import APIRouter, Depends
 from app.core.container import Container
 from app.core.dependencies import get_current_active_user
 from app.core.middleware import inject
-from app.schema.auth_schema import SignIn, SignInResponse, SignUp
+from app.schema.auth_schema import HospitalSignUp, SignIn, SignInResponse
 from app.schema.user_schema import User
-from app.services.auth_service import AuthService
+from app.services.auth_service import BloodbankAuthService, HospitalAuthService
+
 
 router = APIRouter(
     prefix="/auth",
-    tags=["auth"],
+    tags=["Auth"],
 )
 
 
-@router.post("/sign-in", response_model=SignInResponse)
+@router.post("/bloodbank/sign-in", response_model=SignInResponse)
 @inject
-def sign_in(
-    user_info: SignIn, service: AuthService = Depends(Provide[Container.auth_service])
+def bloodbank_sign_in(
+    user_info: SignIn,
+    service: BloodbankAuthService = Depends(Provide[Container.bloodbank_auth_service]),
 ):
     return service.sign_in(user_info)
 
 
-@router.post("/sign-up", response_model=User)
+@router.post("/hospital/sign-in", response_model=SignInResponse)
 @inject
-def sign_up(
-    user_info: SignUp, service: AuthService = Depends(Provide[Container.auth_service])
+def hospital_sign_in(
+    user_info: SignIn,
+    service: HospitalAuthService = Depends(Provide[Container.hospital_auth_service]),
+):
+    return service.sign_in(user_info)
+
+
+@router.post("/hospital/sign-up", response_model=User)
+@inject
+def hospital_sign_up(
+    user_info: HospitalSignUp,
+    service: HospitalAuthService = Depends(Provide[Container.hospital_auth_service]),
 ):
     return service.sign_up(user_info)
 

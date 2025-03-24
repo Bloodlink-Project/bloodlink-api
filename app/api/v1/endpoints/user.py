@@ -18,7 +18,7 @@ router = APIRouter(prefix="/user", tags=["user"], dependencies=[Depends(JWTBeare
 @inject
 def get_user_list(
     find_query: FindUser = Depends(),
-    service: UserService = Depends(Provide[Container.user_service]),
+    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.get_list(find_query)
@@ -28,7 +28,7 @@ def get_user_list(
 @inject
 def get_user(
     user_id: UUID,
-    service: UserService = Depends(Provide[Container.user_service]),
+    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.get_by_id(user_id)
@@ -38,7 +38,7 @@ def get_user(
 @inject
 def create_user(
     user: UpsertUser,
-    service: UserService = Depends(Provide[Container.user_service]),
+    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.add(user)
@@ -49,7 +49,7 @@ def create_user(
 def update_user(
     user_id: UUID,
     user: UpsertUser,
-    service: UserService = Depends(Provide[Container.user_service]),
+    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.patch(user_id, user)
@@ -59,7 +59,7 @@ def update_user(
 @inject
 def delete_user(
     user_id: UUID,
-    service: UserService = Depends(Provide[Container.user_service]),
+    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.remove_by_id(user_id)

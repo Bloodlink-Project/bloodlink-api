@@ -4,6 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
+from sqlmodel import select
 
 from app.core.config import configs
 from app.core.exceptions import DuplicatedError, NotFoundError
@@ -22,7 +23,7 @@ class BaseRepository:
         self.session_factory = session_factory
         self.model = model
 
-    def read_by_options(self, schema: T, eager: bool = False) -> dict:
+    def read_by_options(self, schema: T, eager: bool = True) -> dict:
         with self.session_factory() as session:
             schema_as_dict: dict = schema.dict(exclude_none=True)
             ordering: str = schema_as_dict.get("ordering", configs.ORDERING)
@@ -63,12 +64,13 @@ class BaseRepository:
                 },
             }
 
-    def read_by_id(self, id: UUID, eager: bool = False):
+    def read_by_id(self, id: UUID, eager: bool = True):
         with self.session_factory() as session:
             query = session.query(self.model)
             if eager:
                 for eager in getattr(self.model, "eagers", []):
                     query = query.options(joinedload(getattr(self.model, eager)))
+
             query = query.filter(self.model.id == id).first()
             if not query:
                 raise NotFoundError(detail=f"not found id : {id}")
@@ -80,10 +82,24 @@ class BaseRepository:
             try:
                 session.add(query)
                 session.commit()
-                session.refresh(query)
+
+                stmt = select(self.model).where(self.model.id == query.id)
+
+                if hasattr(self.model, "eagers"):
+                    for relationship in self.model.eagers:
+                        stmt = stmt.options(
+                            joinedload(getattr(self.model, relationship))
+                        )
+
+                result = (
+                    session.execute(stmt.execution_options(populate_existing=True))
+                    .unique()
+                    .scalar_one()
+                )
+                session.refresh(result)
+                return result
             except IntegrityError as e:
                 raise DuplicatedError(detail=str(e.orig))
-            return query
 
     def update(self, id: UUID, schema: T):
         with self.session_factory() as session:

@@ -7,17 +7,17 @@ from sqlmodel import SQLModel
 
 from app.core.config import configs
 
+# Tables
+from app.model.collection_center import CollectionCenter
+from app.model.user import BloodbankUser, HospitalUser, DonorUser
+from app.model.role import HospitalRole, BloodbankRole
+from app.model.donation import Donation
+from app.model.blood_test import BloodTest, BloodTestType
+from app.model.blood_unit import BloodUnit
+from app.model.hospital import Hospital
+from app.model.blood_request import BloodRequest, BloodRequestItem, BloodResponse
 from app.model.transfusion import Transfusion
-from app.model.blood_request import (
-    BloodRequestGroup,
-    BloodRequestItem,
-)
-from app.model.hospital import (
-    Hospital,
-    HospitalInventory,
-)
 
-from app.model.role import Role
 
 cmd_kwargs = context.get_x_argument(as_dictionary=True)
 if "ENV" in cmd_kwargs:

@@ -2,11 +2,24 @@ from dependency_injector import containers, providers
 
 from app.core.config import configs
 from app.core.database import Database
-from app.repository import *
-from app.repository.blood_request_repository import BloodRequestItemRepository
-from app.repository.role_repository import RoleRepository
-from app.services import *
-from app.services.role_service import RoleService
+from app.repository.blood_request_repository import (
+    BloodRequestItemRepository,
+    BloodRequestRepository,
+)
+from app.repository.hospital_repository import HospitalRepository
+from app.repository.role_repository import BloodbankRoleRepository
+from app.repository.user_repository import (
+    BloodbankUserRepository,
+    HospitalUserRepository,
+)
+from app.services.auth_service import BloodbankAuthService, HospitalAuthService
+from app.services.blood_request_service import (
+    BloodRequestItemService,
+    BloodRequestService,
+)
+from app.services.hospital_service import HospitalService
+from app.services.role_service import BloodbankRoleService, HospitalRoleService
+from app.services.user_service import UserService
 
 
 class Container(containers.DeclarativeContainer):
@@ -14,44 +27,73 @@ class Container(containers.DeclarativeContainer):
         modules=[
             "app.api.v1.endpoints.auth",
             "app.api.v1.endpoints.user",
-            "app.api.v1.endpoints.hospital_auth_route",
             "app.api.v1.endpoints.hospital",
+            "app.api.v1.endpoints.hospital_staff",
             "app.api.v1.endpoints.role",
+            "app.api.v1.endpoints.blood_request",
             "app.core.dependencies",
         ]
     )
 
     db = providers.Singleton(Database, db_url=configs.DATABASE_URI)
 
-    user_repository = providers.Factory(
-        UserRepository, session_factory=db.provided.session
-    )
-    auth_service = providers.Factory(AuthService, user_repository=user_repository)
-    user_service = providers.Factory(UserService, user_repository=user_repository)
+    # =============================== Repositories =================================
 
+    bloodbank_user_repository = providers.Factory(
+        BloodbankUserRepository, session_factory=db.provided.session
+    )
+    hospital_user_repository = providers.Factory(
+        HospitalUserRepository, session_factory=db.provided.session
+    )
     hospital_repository = providers.Factory(
-        HospitalRepository, session_factory=db.provided.session
+        HospitalRepository,
+        hospital_user_repository=hospital_user_repository,
+        session_factory=db.provided.session,
     )
-
     blood_request_repository = providers.Factory(
         BloodRequestRepository, session_factory=db.provided.session
     )
     blood_request_item_repository = providers.Factory(
         BloodRequestItemRepository, session_factory=db.provided.session
     )
+    bloodbank_role_repository = providers.Factory(
+        BloodbankRoleRepository, session_factory=db.provided.session
+    )
+    hospital_role_repository = providers.Factory(
+        HospitalRoleService, session_factory=db.provided.session
+    )
 
+    # ================================== Services ====================================
+
+    bloodbank_auth_service = providers.Factory(
+        BloodbankAuthService, user_repository=bloodbank_user_repository
+    )
     hospital_auth_service = providers.Factory(
         HospitalAuthService,
+        user_repository=hospital_user_repository,
         hospital_repository=hospital_repository,
+    )
+    bloodbank_user_service = providers.Factory(
+        UserService, user_repository=bloodbank_user_repository
+    )
+    hospital_user_service = providers.Factory(
+        UserService, user_repository=hospital_user_repository
+    )
+    bloodbank_role_service = providers.Factory(
+        BloodbankRoleService, role_repository=bloodbank_role_repository
+    )
+    hospital_role_service = providers.Factory(
+        HospitalRoleService, role_repository=hospital_role_repository
     )
     hospital_service = providers.Factory(
         HospitalService,
         hospital_repository=hospital_repository,
-        blood_request_repository=blood_request_repository,
+        hospital_user_repository=hospital_user_repository,
+    )
+    blood_request_service = providers.Factory(
+        BloodRequestService, blood_request_repository=blood_request_repository
+    )
+    blood_request_item_service = providers.Factory(
+        BloodRequestItemService,
         blood_request_item_repository=blood_request_item_repository,
     )
-
-    role_repository = providers.Factory(
-        RoleRepository, session_factory=db.provided.session
-    )
-    role_service = providers.Factory(RoleService, role_repository=role_repository)
