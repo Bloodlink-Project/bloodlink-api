@@ -18,6 +18,16 @@ class SignUp(BaseModel):
     last_name: str
 
 
+class HospitalSignUp(BaseModel):
+    email: str
+    password: str
+    first_name: str
+    last_name: str
+    hospital_name: str
+    location: str
+    license_document: Optional[str]
+
+
 class Payload(BaseModel):
     id: str
     email: str

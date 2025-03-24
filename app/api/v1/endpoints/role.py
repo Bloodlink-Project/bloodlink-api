@@ -12,7 +12,7 @@ from app.schema.user_schema import User
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 
 
-router = APIRouter(prefix="/roles", tags=["roles"], dependencies=[Depends(JWTBearer())])
+router = APIRouter(prefix="/roles", tags=["Roles"], dependencies=[Depends(JWTBearer())])
 
 
 @router.get("/bloodbank", response_model=FindRoleResult)

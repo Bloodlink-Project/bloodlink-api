@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from sqlalchemy import Column
 from sqlalchemy import Enum as SQLAlchemyEnum
@@ -49,6 +49,8 @@ class BloodRequest(BaseModel, table=True):
         back_populates="request",
         sa_relationship_kwargs={"cascade": "all, delete-orphan"},
     )
+
+    eagers: ClassVar[list] = ["items", "hospital", "response"]
 
 
 class BloodRequestItem(BaseModel, table=True):
@@ -102,3 +104,5 @@ class BloodResponse(BaseModel, table=True):
 
     request: BloodRequest = Relationship(back_populates="response")
     units: list["BloodUnit"] = Relationship(back_populates="response")
+
+    eagers: ClassVar[list] = ["units"]

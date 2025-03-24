@@ -1,55 +1,73 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import List
 from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
-from app.model.enums import BloodGroup, BloodRequestStatus
+from app.model.enums import (
+    BloodGroup,
+    BloodRequestPriority,
+    BloodRequestStatus,
+    ComponentType,
+)
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 
 class BloodRequestItemBase(BaseModel):
     blood_group: BloodGroup
+    component_type: ComponentType
     quantity: int = Field(..., gt=0)
+    priority: BloodRequestPriority
 
     model_config = ConfigDict(from_attributes=True)
-
-
-class BloodRequestItemCreate(BloodRequestItemBase):
-    pass
 
 
 class BloodRequestItem(ModelBaseInfo, BloodRequestItemBase):
-    group_id: UUID
+    id: UUID
+    request_id: UUID
 
 
-class BloodRequestCreate(BaseModel):
-    notes: str | None = None
-    items: List[BloodRequestItemCreate]
-
-    model_config = ConfigDict(from_attributes=True)
+class BloodRequestItemCreate(ModelBaseInfo, BloodRequestItemBase):
+    request_id: UUID
 
 
-class BloodRequestGroupBase(BaseModel):
+class BloodRequestBase(BaseModel):
     hospital_id: UUID
     notes: str | None = None
     status: BloodRequestStatus = BloodRequestStatus.PENDING
-    request_date: datetime = Field(default_factory=datetime.utcnow)
-    items: List[BloodRequestItemCreate]
+    due_date: datetime = Field(default_factory=datetime.utcnow)
+    items: List[BloodRequestItemBase]
 
     model_config = ConfigDict(from_attributes=True)
 
 
-class BloodRequestGroup(ModelBaseInfo, BloodRequestGroupBase):
+class BloodRequestCreate(BloodRequestBase):
+    pass
+
+
+class BloodRequestUpdate(BaseModel):
+    notes: str | None = None
+    status: BloodRequestStatus = BloodRequestStatus.PENDING
+    due_date: datetime = Field(default_factory=datetime.utcnow)
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class BloodRequestItemUpdate(BloodRequestItemBase):
+    pass
+
+
+class BloodRequest(ModelBaseInfo, BloodRequestBase):
+    id: UUID
     items: List[BloodRequestItem]
 
 
 class FindBloodRequest(FindBase):
-    hospital_id: UUID | None = None
-    status: BloodRequestStatus | None = None
-    from_date: datetime | None = None
-    to_date: datetime | None = None
+    hospital_id__eq: UUID | None = None
+    status__eq: BloodRequestStatus | None = None
+    created_at__gt: datetime | None = None
+    created_at__lt: datetime | None = None
     ordering: str = "-created_at"
 
 
 class FindBloodRequestResult(BaseModel):
-    items: List[BloodRequestGroup]
+    items: List[BloodRequest]
     search_options: SearchOptions

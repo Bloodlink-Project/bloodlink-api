@@ -5,12 +5,14 @@ from app.core.config import configs
 from app.core.exceptions import AuthError
 from app.core.security import create_access_token, get_password_hash, verify_password
 from app.model.enums import AccountType
+from app.model.hospital import Hospital
 from app.model.user import BloodbankUser, HospitalUser
+from app.repository.hospital_repository import HospitalRepository
 from app.repository.user_repository import (
     BloodbankUserRepository,
     HospitalUserRepository,
 )
-from app.schema.auth_schema import Payload, SignIn, SignUp
+from app.schema.auth_schema import HospitalSignUp, Payload, SignIn, SignUp
 from app.schema.user_schema import FindUser
 from app.services.base_service import BaseService
 from app.util.hash import get_rand_hash
@@ -69,8 +71,13 @@ class BloodbankAuthService(BaseService):
 
 
 class HospitalAuthService(BaseService):
-    def __init__(self, user_repository: HospitalUserRepository):
+    def __init__(
+        self,
+        user_repository: HospitalUserRepository,
+        hospital_repository: HospitalRepository,
+    ):
         self.user_repository = user_repository
+        self.hospital_repository = hospital_repository
         super().__init__(user_repository)
 
     def sign_in(self, sign_in_info: SignIn):
@@ -106,12 +113,22 @@ class HospitalAuthService(BaseService):
         }
         return sign_in_result
 
-    def sign_up(self, user_info: SignUp):
+    def sign_up(self, user_info: HospitalSignUp):
         user_token = get_rand_hash()
+        hospital = Hospital(
+            name=user_info.hospital_name,
+            location=user_info.location,
+            license_document=user_info.license_document,
+        )
+        created_hospital = self.hospital_repository.create(hospital)
         user = HospitalUser(
-            **user_info.dict(exclude_none=True),
+            email=user_info.email,
+            first_name=user_info.first_name,
+            last_name=user_info.last_name,
+            is_superuser=True,
             is_active=True,
             user_token=user_token,
+            hospital_id=created_hospital.id,
         )
         user.password = get_password_hash(user_info.password)
         created_user = self.user_repository.create(user)

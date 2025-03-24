@@ -54,7 +54,7 @@ class BloodbankUser(BaseUser, table=True):
     # Superuser can perform all actions, there should always be at least one superuser in the system
     is_superuser: bool = Field(default=False)
 
-    eagers: ClassVar[list] = ["role"]
+    eagers: ClassVar[list] = ["role", "managed_collection_center"]
 
 
 class HospitalUser(BaseUser, table=True):
@@ -88,7 +88,7 @@ class HospitalUser(BaseUser, table=True):
     # Hospital superuser can perform all actions related to hospital, there should always be at least one superuser per hospital
     is_superuser: bool = Field(default=False)
 
-    eagers: ClassVar[list] = ["role"]
+    eagers: ClassVar[list] = ["role", "hospital", "administered_transfusions"]
 
 
 class DonorUser(BaseUser, table=True):
@@ -103,3 +103,5 @@ class DonorUser(BaseUser, table=True):
     is_eligible: bool = Field(default=True)
 
     donations: list["Donation"] = Relationship(back_populates="donor")
+
+    eagers: ClassVar[list] = ["donations"]
