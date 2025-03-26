@@ -18,13 +18,13 @@ from app.schema.user_schema import User
 from app.services.blood_test_service import BloodTestTypeService
 
 router = APIRouter(
-    prefix="/blood-test-types",
+    prefix="/blood-test",
     tags=["Blood Test Types"],
     dependencies=[Depends(JWTBearer())],
 )
 
 
-@router.get("", response_model=FindBloodTestTypeResult)
+@router.get("/types", response_model=FindBloodTestTypeResult)
 @inject
 def get_blood_test_types(
     find_query: FindBloodTestType = Depends(),
@@ -35,7 +35,7 @@ def get_blood_test_types(
     return service.get_list(find_query)
 
 
-@router.get("/{id}", response_model=BloodTestType)
+@router.get("/types/{id}", response_model=BloodTestType)
 @inject
 def get_blood_test_type(
     id: UUID,
@@ -46,7 +46,7 @@ def get_blood_test_type(
     return service.get_by_id(id)
 
 
-@router.post("", response_model=BloodTestType)
+@router.post("/types", response_model=BloodTestType)
 @inject
 def create_blood_test_type(
     blood_test_type: BloodTestTypeCreate,
@@ -57,7 +57,7 @@ def create_blood_test_type(
     return service.add(blood_test_type)
 
 
-@router.patch("/{id}", response_model=BloodTestType)
+@router.patch("/types/{id}", response_model=BloodTestType)
 @inject
 def update_blood_test_type(
     id: UUID,
@@ -69,7 +69,7 @@ def update_blood_test_type(
     return service.patch(id, blood_test_type)
 
 
-@router.delete("/{id}", status_code=204)
+@router.delete("/types/{id}", status_code=204)
 @inject
 def delete_blood_test_type(
     id: UUID,
