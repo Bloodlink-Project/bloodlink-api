@@ -11,6 +11,7 @@ from app.model.enums import BloodGroup
 from app.model.blood_unit import BloodUnit
 
 if TYPE_CHECKING:
+    from app.model.blood_test import BloodTest
     from app.model.collection_center import CollectionCenter
     from app.model.user import DonorUser
 
@@ -42,3 +43,4 @@ class Donation(BaseModel, table=True):
     donor: "DonorUser" = Relationship(back_populates="donations")
     collection_center: "CollectionCenter" = Relationship(back_populates="donations")
     units: list["BloodUnit"] = Relationship(back_populates="donation")
+    blood_tests: list["BloodTest"] = Relationship(back_populates="donation")

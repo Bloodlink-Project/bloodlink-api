@@ -6,6 +6,7 @@ from app.repository.blood_request_repository import (
     BloodRequestItemRepository,
     BloodRequestRepository,
 )
+from app.repository.blood_test_repository import BloodTestTypeRepository
 from app.repository.hospital_repository import HospitalRepository
 from app.repository.role_repository import BloodbankRoleRepository
 from app.repository.user_repository import (
@@ -17,6 +18,7 @@ from app.services.blood_request_service import (
     BloodRequestItemService,
     BloodRequestService,
 )
+from app.services.blood_test_service import BloodTestTypeService
 from app.services.hospital_service import HospitalService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 from app.services.user_service import UserService
@@ -31,6 +33,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.hospital_staff",
             "app.api.v1.endpoints.role",
             "app.api.v1.endpoints.blood_request",
+            "app.api.v1.endpoints.blood_test",
             "app.core.dependencies",
         ]
     )
@@ -61,6 +64,9 @@ class Container(containers.DeclarativeContainer):
     )
     hospital_role_repository = providers.Factory(
         HospitalRoleService, session_factory=db.provided.session
+    )
+    blood_test_type_repository = providers.Factory(
+        BloodTestTypeRepository, session_factory=db.provided.session
     )
 
     # ================================== Services ====================================
@@ -96,4 +102,7 @@ class Container(containers.DeclarativeContainer):
     blood_request_item_service = providers.Factory(
         BloodRequestItemService,
         blood_request_item_repository=blood_request_item_repository,
+    )
+    blood_test_type_service = providers.Factory(
+        BloodTestTypeService, blood_test_type_repository=blood_test_type_repository
     )

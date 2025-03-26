@@ -28,6 +28,7 @@ class BloodbankAuthService(BaseService):
         user: List[BloodbankUser] = self.user_repository.read_by_options(find_user)[
             "items"
         ]
+        print(user)
         if len(user) < 1:
             raise AuthError(detail="Incorrect email or password")
         found_user = user[0]
