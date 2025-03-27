@@ -16,6 +16,15 @@ class HospitalService(BaseService):
         self.hospital_user_repository = hospital_user_repository
         super().__init__(hospital_repository)
 
+    def get_contact_person(self, hospital_id: UUID) -> HospitalUser:
+        contact_persons = self.hospital_user_repository.read_by_options(
+            FindHospitalStaff(hospital_id__eq=hospital_id, is_contact_person=True)
+        )
+
+        if contact_persons:
+            return contact_persons.get("items", [None])[0]
+        return None
+
     def add_staff(self, hospital_id: UUID, staff: HospitalUser) -> HospitalUser:
         return self.hospital_repository.add_staff(hospital_id, staff)
 

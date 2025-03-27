@@ -47,6 +47,21 @@ def get_hospital(
     return hospital
 
 
+@router.get("/{id}/contact", response_model=User)
+@inject
+def get_hospital_contact(
+    id: UUID,
+    service: HospitalService = Depends(Provide[Container.hospital_service]),
+    current_user: User = Depends(get_current_super_user),
+):
+    """Get single hospital by ID"""
+    if (contact_person := service.get_contact_person(id)) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Hospital not found"
+        )
+    return contact_person
+
+
 @router.patch("/{id}", response_model=Hospital)
 @inject
 def update_hospital(

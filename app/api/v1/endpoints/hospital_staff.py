@@ -30,7 +30,7 @@ def get_hospital_staff(
     return service.get_staff(id)
 
 
-@router.post("/{id}/staff", response_model=Hospital)
+@router.post("/{id}/staff", response_model=User)
 @inject
 def add_hospital_staff(
     id: UUID,
