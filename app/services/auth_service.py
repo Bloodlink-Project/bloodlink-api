@@ -130,6 +130,7 @@ class HospitalAuthService(BaseService):
             is_active=True,
             user_token=user_token,
             hospital_id=created_hospital.id,
+            is_contact_person=True,
         )
         user.password = get_password_hash(user_info.password)
         created_user = self.user_repository.create(user)

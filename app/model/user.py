@@ -85,6 +85,8 @@ class HospitalUser(BaseUser, table=True):
         back_populates="staff",
     )
 
+    is_contact_person: bool = Field(default=False)
+
     # Hospital superuser can perform all actions related to hospital, there should always be at least one superuser per hospital
     is_superuser: bool = Field(default=False)
 
