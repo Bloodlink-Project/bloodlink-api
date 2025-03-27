@@ -1,4 +1,6 @@
+from datetime import datetime
 from typing import Optional
+from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
@@ -29,4 +31,41 @@ class FindBloodTestType(FindBase):
 
 class FindBloodTestTypeResult(BaseModel):
     items: list[BloodTestType]
+    search_options: SearchOptions
+
+
+class BloodTestBase(BaseModel):
+    tested_at: datetime = Field(...)
+    result: dict = Field(default={})
+    test_type_id: UUID = Field(...)
+    donation_id: UUID = Field(...)
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class BloodTest(ModelBaseInfo, BloodTestBase):
+    pass
+
+
+class BloodTestCreate(BloodTestBase):
+    pass
+
+
+class BloodTestUpdate(BaseModel):
+    tested_at: Optional[datetime] = None
+    result: Optional[dict] = None
+    test_type_id: Optional[UUID] = None
+    donation_id: Optional[UUID] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class FindBloodTest(FindBase):
+    tested_at: Optional[datetime] = None
+    test_type_id: Optional[UUID] = None
+    donation_id: Optional[UUID] = None
+
+
+class FindBloodTestResult(BaseModel):
+    items: list[BloodTest]
     search_options: SearchOptions
