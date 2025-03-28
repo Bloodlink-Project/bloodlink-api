@@ -25,6 +25,8 @@ from app.services.blood_test_service import BloodTestService, BloodTestTypeServi
 from app.services.hospital_service import HospitalService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 from app.services.user_service import UserService
+from app.repository.donation_center_repository import DonationCenterRepository
+from app.services.donation_center_service import DonationCenterService
 
 
 class Container(containers.DeclarativeContainer):
@@ -74,6 +76,9 @@ class Container(containers.DeclarativeContainer):
     blood_test_repository = providers.Factory(
         BloodTestRepository, session_factory=db.provided.session
     )
+    donation_center_repository = providers.Factory(
+        DonationCenterRepository, session_factory=db.provided.session
+    )
 
     # ================================== Services ====================================
 
@@ -114,4 +119,8 @@ class Container(containers.DeclarativeContainer):
     )
     blood_test_service = providers.Factory(
         BloodTestService, blood_test_repository=blood_test_repository
+    )
+    donation_center_service = providers.Factory(
+        DonationCenterService,
+        donation_center_repository=donation_center_repository,
     )

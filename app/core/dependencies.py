@@ -13,6 +13,7 @@ from app.schema.hospital_schema import Hospital
 from app.schema.user_schema import User
 from app.services.hospital_auth_service import HospitalAuthService
 from app.services.user_service import UserService
+from app.services.donation_center_service import DonationCenterService
 
 
 @inject
@@ -94,3 +95,7 @@ def get_current_hospital(current_user: User = Depends(get_current_user)) -> Hosp
     if not current_user.hospital:
         raise AuthError(detail="Hospital not found")
     return current_user.hospital
+
+
+def get_donation_center_service() -> DonationCenterService:
+    return Container.donation_center_service()

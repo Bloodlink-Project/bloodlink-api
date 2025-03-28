@@ -17,6 +17,7 @@ from app.model.blood_unit import BloodUnit
 from app.model.hospital import Hospital
 from app.model.blood_request import BloodRequest, BloodRequestItem, BloodResponse
 from app.model.transfusion import Transfusion
+from app.model.donation_center import DonationCenter
 
 
 cmd_kwargs = context.get_x_argument(as_dictionary=True)
