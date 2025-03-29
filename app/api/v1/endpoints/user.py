@@ -7,7 +7,6 @@ from app.core.container import Container
 from app.core.dependencies import get_current_super_user
 from app.core.middleware import inject
 from app.core.security import JWTBearer
-from app.schema.base_schema import Blank
 from app.schema.user_schema import Donor, FindUser, FindDonorResult, UpsertDonor, User
 from app.services.auth_service import DonorAuthService
 from app.services.user_service import UserService

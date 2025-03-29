@@ -13,13 +13,72 @@ from app.repository.user_repository import (
     DonorUserRepository,
     HospitalUserRepository,
 )
-from app.schema.auth_schema import HospitalSignUp, Payload, SignIn, SignUp
+from app.schema.auth_schema import (
+    BloodbankUserCreate,
+    HospitalSignUp,
+    Payload,
+    ResetPassword,
+    SignIn,
+    SignUp,
+)
 from app.schema.user_schema import FindUser
-from app.services.base_service import BaseService
+from app.services.base_service import BaseService, RepositoryProtocol
+from app.util.email import send_password_reset_email, send_registration_email
 from app.util.hash import get_rand_hash
 
 
-class BloodbankAuthService(BaseService):
+class BaseAuthService(BaseService):
+    def __init__(self, user_repository: RepositoryProtocol):
+        self.user_repository = user_repository
+        super().__init__(user_repository)
+
+    def reset_password(self, user_info: ResetPassword, type: str):
+        email = user_info.email
+        find_user = FindUser(email__eq=email)
+        user: List[BloodbankUser] = self.user_repository.read_by_options(find_user)[
+            "items"
+        ]
+        if len(user) < 1:
+            return {"message": "Password reset email sent"}
+
+        found_user = user[0]
+        if not found_user.is_active:
+            return {"message": "Password reset email sent"}
+
+        token = get_rand_hash()
+        self.user_repository.update_attr(
+            found_user.id, "user_token", token, eager=False
+        )
+
+        send_password_reset_email(
+            email, f"{configs.CLIENT_URL}/auth/verify?token={token}&type={type}"
+        )
+
+        return {"message": "Password reset email sent"}
+
+    def verify_password_reset_token(self, user_info: ResetPassword):
+        find_user = FindUser(email__eq=user_info.email)
+        user: List[BloodbankUser] = self.user_repository.read_by_options(find_user)[
+            "items"
+        ]
+        if len(user) < 1:
+            raise AuthError(detail="Email not found")
+
+        found_user = user[0]
+        if not found_user.is_active:
+            raise AuthError(detail="Account is not active")
+
+        if user_info.token != found_user.user_token:
+            raise AuthError(detail="Invalid token")
+
+        hashed_password = get_password_hash(user_info.password)
+        self.user_repository.update_attr(
+            found_user.id, "password", hashed_password, eager=False
+        )
+        return {"message": "Password reset successful"}
+
+
+class BloodbankAuthService(BaseAuthService):
     def __init__(self, user_repository: BloodbankUserRepository):
         self.user_repository = user_repository
         super().__init__(user_repository)
@@ -70,8 +129,27 @@ class BloodbankAuthService(BaseService):
         delattr(created_user, "password")
         return created_user
 
+    def add_staff(self, staff: BloodbankUserCreate):
+        user_token = get_rand_hash()
+        staff = BloodbankUser(
+            **staff.dict(exclude_none=True),
+            is_active=True,
+            password="",
+            user_token=user_token,
+        )
+        created_user = self.user_repository.create(staff)
+        try:
+            send_registration_email(
+                staff.email,
+                f"{configs.CLIENT_URL}/auth/verify?token={user_token}&type=bloodbank",
+            )
+        except Exception as e:
+            print(f"Error sending email: {e}")
+        delattr(created_user, "password")
+        return created_user
 
-class HospitalAuthService(BaseService):
+
+class HospitalAuthService(BaseAuthService):
     def __init__(
         self,
         user_repository: HospitalUserRepository,
@@ -138,7 +216,7 @@ class HospitalAuthService(BaseService):
         return created_user
 
 
-class DonorAuthService(BaseService):
+class DonorAuthService(BaseAuthService):
     def __init__(self, user_repository: DonorUserRepository):
         self.user_repository = user_repository
         super().__init__(user_repository)

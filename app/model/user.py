@@ -27,6 +27,8 @@ class BaseUser(BaseModel):
 
     first_name: str = Field(default=None, nullable=True)
     last_name: str = Field(default=None, nullable=True)
+    gender: str = Field(default=None, nullable=True)
+    date_of_birth: datetime = Field(default=None, nullable=True)
     phone_number: str = Field(default=None, nullable=True)
 
     is_active: bool = Field(default=True)

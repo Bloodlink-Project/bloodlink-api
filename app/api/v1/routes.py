@@ -1,8 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v1.endpoints.auth import (
-    router as auth_router,
-)
+from app.api.v1.endpoints.auth import router as auth_router, bloodbank_staff_router
 from app.api.v1.endpoints.blood_request import router as blood_request_router
 from app.api.v1.endpoints.blood_test import blood_test_router, blood_test_type_router
 from app.api.v1.endpoints.role import router as role_router
@@ -19,6 +17,7 @@ router_list = [
     role_router,
     hospital_router,
     hospital_staff_router,
+    bloodbank_staff_router,
     blood_request_router,
     blood_test_type_router,
     blood_test_router,

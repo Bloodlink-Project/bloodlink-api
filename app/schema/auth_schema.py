@@ -1,4 +1,3 @@
-from uuid import UUID
 from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, ConfigDict
@@ -43,3 +42,29 @@ class SignInResponse(BaseModel):
     user_info: User
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class RequestPasswordReset(BaseModel):
+    email: str
+
+
+class ResetPassword(BaseModel):
+    email: str
+    password: str
+    token: str
+
+
+class BloodbankUserCreate(BaseModel):
+    email: str
+    first_name: str
+    last_name: str
+    is_superuser: bool = False
+    is_active: bool = True
+
+
+class BloodbankUserUpdate(BaseModel):
+    email: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    is_superuser: Optional[bool] = None
+    is_active: Optional[bool] = None

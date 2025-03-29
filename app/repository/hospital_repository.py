@@ -28,15 +28,11 @@ class HospitalRepository(BaseRepository):
     def add_staff(self, hospital_id: UUID, hospital_user: HospitalUser) -> Hospital:
         user_token = get_rand_hash()
         user = HospitalUser(
-            email=hospital_user.email,
-            first_name=hospital_user.first_name,
-            last_name=hospital_user.last_name,
-            is_superuser=False,
-            is_active=True,
+            **hospital_user.dict(),
             user_token=user_token,
             hospital_id=hospital_id,
         )
-        user.password = get_password_hash(hospital_user.password)
+        user.password = ""
         created_user = self.hospital_user_repository.create(user)
         delattr(created_user, "password")
         return created_user

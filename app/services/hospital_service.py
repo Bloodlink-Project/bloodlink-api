@@ -4,6 +4,8 @@ from app.repository.hospital_repository import HospitalRepository
 from app.repository.user_repository import HospitalUserRepository
 from app.schema.hospital_schema import FindHospitalStaff
 from app.services.base_service import BaseService
+from app.util.email import send_registration_email
+from app.core.config import configs
 
 
 class HospitalService(BaseService):
@@ -25,8 +27,20 @@ class HospitalService(BaseService):
             return contact_persons.get("items", [None])[0]
         return None
 
+    def get_staff_by_id(self, staff_id: UUID) -> HospitalUser:
+        return self.hospital_user_repository.read_by_id(staff_id)
+
     def add_staff(self, hospital_id: UUID, staff: HospitalUser) -> HospitalUser:
-        return self.hospital_repository.add_staff(hospital_id, staff)
+        user = self.hospital_repository.add_staff(hospital_id, staff)
+        try:
+            send_registration_email(
+                staff.email,
+                f"{configs.CLIENT_URL}/auth/verify?token={user.user_token}&type=hospital",
+            )
+        except Exception as e:
+            print(f"Error sending email: {e}")
+
+        return user
 
     def remove_staff(self, staff_id: UUID) -> None:
         return self.hospital_user_repository.delete_by_id(staff_id)

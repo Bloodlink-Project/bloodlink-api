@@ -13,7 +13,10 @@ from app.repository.blood_test_repository import (
 from app.repository.blood_unit_repository import BloodUnitRepository
 from app.repository.collection_center_repository import CollectionCenterRepository
 from app.repository.hospital_repository import HospitalRepository
-from app.repository.role_repository import BloodbankRoleRepository
+from app.repository.role_repository import (
+    BloodbankRoleRepository,
+    HospitalRoleRepository,
+)
 from app.repository.user_repository import (
     BloodbankUserRepository,
     DonorUserRepository,
@@ -80,7 +83,7 @@ class Container(containers.DeclarativeContainer):
         BloodbankRoleRepository, session_factory=db.provided.session
     )
     hospital_role_repository = providers.Factory(
-        HospitalRoleService, session_factory=db.provided.session
+        HospitalRoleRepository, session_factory=db.provided.session
     )
     blood_test_type_repository = providers.Factory(
         BloodTestTypeRepository, session_factory=db.provided.session

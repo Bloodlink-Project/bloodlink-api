@@ -11,6 +11,7 @@ from app.model.transfusion import Transfusion
 
 if TYPE_CHECKING:
     from app.model.user import HospitalUser
+    from app.model.role import HospitalRole
     from app.model.blood_unit import BloodUnit
 
 
@@ -36,3 +37,4 @@ class Hospital(BaseModel, table=True):
     blood_requests: list["BloodRequest"] = Relationship(back_populates="hospital")
     transfusions: list["Transfusion"] = Relationship(back_populates="hospital")
     staff: list["HospitalUser"] = Relationship(back_populates="hospital")
+    roles: list["HospitalRole"] = Relationship(back_populates="hospital")
