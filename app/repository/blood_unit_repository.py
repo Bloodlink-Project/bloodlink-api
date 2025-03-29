@@ -1,10 +1,13 @@
 from contextlib import AbstractContextManager
 from typing import Callable
+
 from sqlalchemy.orm import Session
-from app.model.donation_center import DonationCenter
+
+from app.model.blood_unit import BloodUnit
 from app.repository.base_repository import BaseRepository
 
-class DonationCenterRepository(BaseRepository):
+
+class BloodUnitRepository(BaseRepository):
     def __init__(self, session_factory: Callable[..., AbstractContextManager[Session]]):
         self.session_factory = session_factory
-        super().__init__(session_factory, DonationCenter) 
+        super().__init__(session_factory, BloodUnit)

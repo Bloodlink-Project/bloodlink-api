@@ -11,9 +11,7 @@ from app.model.enums import AccountType
 from app.schema.auth_schema import Payload
 from app.schema.hospital_schema import Hospital
 from app.schema.user_schema import User
-from app.services.hospital_auth_service import HospitalAuthService
 from app.services.user_service import UserService
-from app.services.donation_center_service import DonationCenterService
 
 
 @inject
@@ -25,6 +23,7 @@ def get_current_user(
     hospital_user_service: UserService = Depends(
         Provide[Container.hospital_user_service]
     ),
+    donor_user_service: UserService = Depends(Provide[Container.donor_user_service]),
 ) -> User:
     try:
         payload = jwt.decode(token, configs.SECRET_KEY, algorithms=ALGORITHM)
@@ -36,6 +35,8 @@ def get_current_user(
         service = bloodbank_user_service
     elif token_data.account_type == AccountType.HOSPITAL:
         service = hospital_user_service
+    elif token_data.account_type == AccountType.DONOR:
+        service = donor_user_service
     else:
         raise AuthError(detail="Invalid user type")
     current_user: User = service.get_by_id(token_data.id)
@@ -60,6 +61,7 @@ def get_current_user_with_no_exception(
     hospital_user_service: UserService = Depends(
         Provide[Container.hospital_user_service]
     ),
+    donor_user_service: UserService = Depends(Provide[Container.donor_user_service]),
 ) -> User:
     try:
         payload = jwt.decode(token, configs.SECRET_KEY, algorithms=ALGORITHM)
@@ -71,6 +73,8 @@ def get_current_user_with_no_exception(
         service = bloodbank_user_service
     elif token_data.account_type == AccountType.HOSPITAL:
         service = hospital_user_service
+    elif token_data.account_type == AccountType.DONOR:
+        service = donor_user_service
     else:
         raise AuthError(detail="Invalid account type")
 
@@ -85,7 +89,7 @@ def get_current_super_user(
 ) -> User:
     if not current_user.is_active:
         raise AuthError("Inactive user")
-    if not current_user.is_superuser:
+    if not hasattr(current_user, "is_superuser") or not current_user.is_superuser:
         raise AuthError("Permission denied")
     return current_user
 
@@ -95,7 +99,3 @@ def get_current_hospital(current_user: User = Depends(get_current_user)) -> Hosp
     if not current_user.hospital:
         raise AuthError(detail="Hospital not found")
     return current_user.hospital
-
-
-def get_donation_center_service() -> DonationCenterService:
-    return Container.donation_center_service()

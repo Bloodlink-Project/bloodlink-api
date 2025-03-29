@@ -8,27 +8,30 @@ from app.core.dependencies import get_current_super_user
 from app.core.middleware import inject
 from app.core.security import JWTBearer
 from app.schema.base_schema import Blank
-from app.schema.user_schema import FindUser, FindUserResult, UpsertUser, User
+from app.schema.user_schema import Donor, FindUser, FindDonorResult, UpsertDonor, User
+from app.services.auth_service import DonorAuthService
 from app.services.user_service import UserService
 
-router = APIRouter(prefix="/user", tags=["user"], dependencies=[Depends(JWTBearer())])
+router = APIRouter(
+    prefix="/donors", tags=["Donors"], dependencies=[Depends(JWTBearer())]
+)
 
 
-@router.get("", response_model=FindUserResult)
+@router.get("", response_model=FindDonorResult)
 @inject
 def get_user_list(
     find_query: FindUser = Depends(),
-    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
+    service: UserService = Depends(Provide[Container.donor_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.get_list(find_query)
 
 
-@router.get("/{user_id}", response_model=User)
+@router.get("/{user_id}", response_model=Donor)
 @inject
 def get_user(
     user_id: UUID,
-    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
+    service: UserService = Depends(Provide[Container.donor_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.get_by_id(user_id)
@@ -37,29 +40,29 @@ def get_user(
 @router.post("", response_model=User)
 @inject
 def create_user(
-    user: UpsertUser,
-    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
+    user: UpsertDonor,
+    service: DonorAuthService = Depends(Provide[Container.donor_auth_service]),
     current_user: User = Depends(get_current_super_user),
 ):
-    return service.add(user)
+    return service.sign_up(user)
 
 
-@router.patch("/{user_id}", response_model=User)
+@router.patch("/{user_id}", response_model=Donor)
 @inject
 def update_user(
     user_id: UUID,
-    user: UpsertUser,
-    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
+    user: UpsertDonor,
+    service: UserService = Depends(Provide[Container.donor_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.patch(user_id, user)
 
 
-@router.delete("/{user_id}", response_model=Blank)
+@router.delete("/{user_id}")
 @inject
 def delete_user(
     user_id: UUID,
-    service: UserService = Depends(Provide[Container.bloodbank_user_service]),
+    service: UserService = Depends(Provide[Container.donor_user_service]),
     current_user: User = Depends(get_current_super_user),
 ):
     return service.remove_by_id(user_id)

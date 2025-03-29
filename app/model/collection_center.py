@@ -1,6 +1,7 @@
 import uuid
 from typing import TYPE_CHECKING
 
+from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, Relationship
 from app.model.base_model import BaseModel
 
@@ -19,6 +20,9 @@ class CollectionCenter(BaseModel, table=True):
     name: str = Field(default=None)
     location: str = Field(default=None)
     contact: str = Field(default=None)
+    latitude: float = Field(...)
+    longitude: float = Field(...)
+    is_active: bool = Field(default=True)
 
     manager_id: uuid.UUID = Field(..., foreign_key="bloodbank_users.id")
 
@@ -27,3 +31,7 @@ class CollectionCenter(BaseModel, table=True):
         sa_relationship_kwargs={"uselist": False},
     )
     donations: list["Donation"] = Relationship(back_populates="collection_center")
+
+    __table_args__ = (
+        UniqueConstraint("latitude", "longitude", name="unique_location"),
+    )

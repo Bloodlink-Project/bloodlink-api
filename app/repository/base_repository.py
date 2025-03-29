@@ -42,6 +42,7 @@ class BaseRepository:
             filter_options = dict_to_sqlalchemy_filter_options(
                 self.model, schema.dict(exclude_none=True)
             )
+
             query = session.query(self.model)
             if eager:
                 for eager in getattr(self.model, "eagers", []):
@@ -103,11 +104,14 @@ class BaseRepository:
 
     def update(self, id: UUID, schema: T):
         with self.session_factory() as session:
-            session.query(self.model).filter(self.model.id == id).update(
-                schema.dict(exclude_none=True)
-            )
-            session.commit()
-            return self.read_by_id(id)
+            try:
+                session.query(self.model).filter(self.model.id == id).update(
+                    schema.dict(exclude_none=True)
+                )
+                session.commit()
+                return self.read_by_id(id)
+            except IntegrityError as e:
+                raise DuplicatedError(detail=str(e.orig))
 
     def update_attr(self, id: UUID, column: str, value: Any, eager: bool = True):
         with self.session_factory() as session:
