@@ -7,11 +7,9 @@ from app.core.container import Container
 from app.core.dependencies import get_current_super_user
 from app.core.middleware import inject
 from app.core.security import JWTBearer
-from app.schema.hospital_schema import (
-    HospitalUpdate,
-)
-from app.schema.user_schema import FindUserResult, User
+from app.schema.user_schema import FindUserResult, UpdateHospitalStaff, User
 from app.services.hospital_service import HospitalService
+from app.services.user_service import UserService
 
 router = APIRouter(
     prefix="/hospitals", tags=["Hospitals Staff"], dependencies=[Depends(JWTBearer())]
@@ -29,16 +27,40 @@ def get_hospital_staff(
     return service.get_staff(id)
 
 
+@router.get("/{id}/staff/{staff_id}", response_model=User)
+@inject
+def get_hospital_user(
+    id: UUID,
+    staff_id: UUID,
+    service: HospitalService = Depends(Provide[Container.hospital_service]),
+    current_user: User = Depends(get_current_super_user),
+):
+    """Get list of hospitals"""
+    return service.get_staff_by_id(staff_id)
+
+
 @router.post("/{id}/staff", response_model=User)
 @inject
 def add_hospital_staff(
     id: UUID,
-    hospital_data: HospitalUpdate,
+    hospital_data: UpdateHospitalStaff,
     service: HospitalService = Depends(Provide[Container.hospital_service]),
     current_user: User = Depends(get_current_super_user),
 ):
-    """Update hospital profile"""
-    return service.patch(id, hospital_data)
+    """Add hospital staff"""
+    return service.add_staff(id, hospital_data)
+
+
+@router.patch("/{id}/staff/{staff_id}")
+@inject
+def update_hospital_staff(
+    staff_id: UUID,
+    staff_data: UpdateHospitalStaff,
+    service: UserService = Depends(Provide[Container.hospital_user_service]),
+    current_user: User = Depends(get_current_super_user),
+):
+    """Update a hospital staff information"""
+    return service.patch(staff_id, staff_data)
 
 
 @router.patch("/{id}/staff/{staff_id}/activate", status_code=status.HTTP_204_NO_CONTENT)

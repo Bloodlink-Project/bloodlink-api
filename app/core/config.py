@@ -73,6 +73,13 @@ class Configs(BaseSettings):
     CLOUDINARY_API_KEY: str = os.getenv("CLOUDINARY_API_KEY")
     CLOUDINARY_API_SECRET: str = os.getenv("CLOUDINARY_API_SECRET")
 
+    EMAIL_HOST: str = os.getenv("EMAIL_HOST", "smtp.gmail.com")
+    EMAIL_PORT: int = os.getenv("EMAIL_PORT", 465)
+    EMAIL_HOST_USER: str = os.getenv("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD: str = os.getenv("EMAIL_HOST_PASSWORD", "")
+
+    CLIENT_URL: str = os.getenv("CLIENT_URL", "http://localhost:3000")
+
     class Config:
         case_sensitive = True
 

@@ -1,9 +1,11 @@
+from uuid import UUID
 from sqlmodel import JSON, Field, Relationship
 from app.model.base_model import BaseModel
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from app.model.user import BloodbankUser, HospitalUser
+    from app.model.hospital import Hospital
 
 
 class BaseRole(BaseModel):
@@ -34,5 +36,8 @@ class HospitalRole(BaseRole, table=True):
     """Hospital roles model."""
 
     __tablename__ = "hospital_roles"
+
+    hospital_id: UUID = Field(..., foreign_key="hospitals.id")
+    hospital: "Hospital" = Relationship(back_populates="roles")
 
     users: list["HospitalUser"] = Relationship(back_populates="role")
