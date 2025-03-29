@@ -15,9 +15,14 @@ from app.repository.hospital_repository import HospitalRepository
 from app.repository.role_repository import BloodbankRoleRepository
 from app.repository.user_repository import (
     BloodbankUserRepository,
+    DonorUserRepository,
     HospitalUserRepository,
 )
-from app.services.auth_service import BloodbankAuthService, HospitalAuthService
+from app.services.auth_service import (
+    BloodbankAuthService,
+    DonorAuthService,
+    HospitalAuthService,
+)
 from app.services.blood_request_service import (
     BloodRequestItemService,
     BloodRequestService,
@@ -53,6 +58,9 @@ class Container(containers.DeclarativeContainer):
     )
     hospital_user_repository = providers.Factory(
         HospitalUserRepository, session_factory=db.provided.session
+    )
+    donor_user_repository = providers.Factory(
+        DonorUserRepository, session_factory=db.provided.session
     )
     hospital_repository = providers.Factory(
         HospitalRepository,
@@ -91,11 +99,17 @@ class Container(containers.DeclarativeContainer):
         user_repository=hospital_user_repository,
         hospital_repository=hospital_repository,
     )
+    donor_auth_service = providers.Factory(
+        DonorAuthService, user_repository=donor_user_repository
+    )
     bloodbank_user_service = providers.Factory(
         UserService, user_repository=bloodbank_user_repository
     )
     hospital_user_service = providers.Factory(
         UserService, user_repository=hospital_user_repository
+    )
+    donor_user_service = providers.Factory(
+        UserService, user_repository=donor_user_repository
     )
     bloodbank_role_service = providers.Factory(
         BloodbankRoleService, role_repository=bloodbank_role_repository
