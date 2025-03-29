@@ -8,7 +8,6 @@ from app.core.dependencies import get_current_super_user
 from app.core.middleware import inject
 from app.core.security import JWTBearer
 from app.schema.hospital_schema import (
-    Hospital,
     HospitalUpdate,
 )
 from app.schema.user_schema import FindUserResult, User

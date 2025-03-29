@@ -11,6 +11,7 @@ from app.repository.blood_test_repository import (
     BloodTestTypeRepository,
 )
 from app.repository.blood_unit_repository import BloodUnitRepository
+from app.repository.collection_center_repository import CollectionCenterRepository
 from app.repository.hospital_repository import HospitalRepository
 from app.repository.role_repository import BloodbankRoleRepository
 from app.repository.user_repository import (
@@ -29,6 +30,7 @@ from app.services.blood_request_service import (
 )
 from app.services.blood_test_service import BloodTestService, BloodTestTypeService
 from app.services.blood_unit_service import BloodUnitService
+from app.services.collection_center_service import CollectionCenterService
 from app.services.hospital_service import HospitalService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 from app.services.user_service import UserService
@@ -45,6 +47,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.blood_request",
             "app.api.v1.endpoints.blood_test",
             "app.api.v1.endpoints.blood_unit",
+            "app.api.v1.endpoints.collection_center",
             "app.core.dependencies",
         ]
     )
@@ -84,6 +87,9 @@ class Container(containers.DeclarativeContainer):
     )
     blood_test_repository = providers.Factory(
         BloodTestRepository, session_factory=db.provided.session
+    )
+    collection_center_repository = providers.Factory(
+        CollectionCenterRepository, session_factory=db.provided.session
     )
     blood_unit_repository = providers.Factory(
         BloodUnitRepository, session_factory=db.provided.session
@@ -134,6 +140,10 @@ class Container(containers.DeclarativeContainer):
     )
     blood_test_service = providers.Factory(
         BloodTestService, blood_test_repository=blood_test_repository
+    )
+    collection_center_service = providers.Factory(
+        CollectionCenterService,
+        collection_center_repository=collection_center_repository,
     )
     blood_unit_service = providers.Factory(
         BloodUnitService, blood_unit_repository=blood_unit_repository
