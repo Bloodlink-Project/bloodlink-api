@@ -42,6 +42,7 @@ class BaseRepository:
             filter_options = dict_to_sqlalchemy_filter_options(
                 self.model, schema.dict(exclude_none=True)
             )
+
             query = session.query(self.model)
             if eager:
                 for eager in getattr(self.model, "eagers", []):
