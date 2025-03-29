@@ -58,7 +58,6 @@ def get_all_donation_centers(
     current_user: User = Depends(get_current_super_user),
 ):
     """Get list of colleciton centers"""
-    print(service)
     return service.get_list(find_query)
 
 
