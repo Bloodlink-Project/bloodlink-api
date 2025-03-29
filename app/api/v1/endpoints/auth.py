@@ -4,9 +4,13 @@ from fastapi import APIRouter, Depends
 from app.core.container import Container
 from app.core.dependencies import get_current_active_user
 from app.core.middleware import inject
-from app.schema.auth_schema import HospitalSignUp, SignIn, SignInResponse
-from app.schema.user_schema import User
-from app.services.auth_service import BloodbankAuthService, HospitalAuthService
+from app.schema.auth_schema import HospitalSignUp, SignIn, SignInResponse, SignUp
+from app.schema.user_schema import Donor, User
+from app.services.auth_service import (
+    BloodbankAuthService,
+    DonorAuthService,
+    HospitalAuthService,
+)
 
 
 router = APIRouter(
@@ -38,6 +42,24 @@ def hospital_sign_in(
 def hospital_sign_up(
     user_info: HospitalSignUp,
     service: HospitalAuthService = Depends(Provide[Container.hospital_auth_service]),
+):
+    return service.sign_up(user_info)
+
+
+@router.post("/donor/sign-in", response_model=SignInResponse)
+@inject
+def donor_sign_in(
+    user_info: SignIn,
+    service: DonorAuthService = Depends(Provide[Container.donor_auth_service]),
+):
+    return service.sign_in(user_info)
+
+
+@router.post("/donor/sign-up", response_model=Donor)
+@inject
+def donor_sign_up(
+    user_info: SignUp,
+    service: DonorAuthService = Depends(Provide[Container.donor_auth_service]),
 ):
     return service.sign_up(user_info)
 

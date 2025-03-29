@@ -3,9 +3,11 @@
 from datetime import datetime
 from typing import ClassVar, Optional
 import uuid
+from sqlalchemy import Column, Enum as SQLAlchemyEnum
 from sqlmodel import Field, Relationship
 
 from app.model.base_model import BaseModel
+from app.model.enums import BloodGroup
 from app.model.role import BloodbankRole, HospitalRole
 from app.model.donation import Donation
 from app.model.collection_center import CollectionCenter
@@ -100,9 +102,18 @@ class DonorUser(BaseUser, table=True):
 
     __tablename__ = "donor_users"
 
-    blood_group: str = Field()
-    last_donation_date: datetime = Field()
-    is_eligible: bool = Field(default=True)
+    blood_group: BloodGroup = Field(
+        default=None,
+        sa_column=Column(
+            SQLAlchemyEnum(
+                BloodGroup,
+                values_callable=lambda x: [e.value for e in x],
+            ),
+            nullable=True,
+        ),
+    )
+    last_donation_date: datetime = Field(default=None, nullable=True)
+    is_eligible: bool = Field(default=None, nullable=True)
 
     donations: list["Donation"] = Relationship(back_populates="donor")
 
