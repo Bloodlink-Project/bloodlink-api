@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
-from app.server import app
+from app.main import app
+
 
 client = TestClient(app)
 
@@ -9,4 +10,4 @@ def test_read_health():
 
     response = client.get("/")
     assert response.status_code == 200
-    assert response.json() == "Ok"
+    assert response.json() == "service is working"
