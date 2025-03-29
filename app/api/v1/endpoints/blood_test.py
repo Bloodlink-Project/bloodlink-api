@@ -22,15 +22,20 @@ from app.schema.blood_test_schema import (
 from app.schema.user_schema import User
 from app.services.blood_test_service import BloodTestService, BloodTestTypeService
 
-router = APIRouter(
-    prefix="/blood-test",
+blood_test_router = APIRouter(
+    prefix="/blood-tests",
+    tags=["Blood Tests"],
+    dependencies=[Depends(JWTBearer())],
+)
+blood_test_type_router = APIRouter(
+    prefix="/blood-test-types",
     tags=["Blood Tests"],
     dependencies=[Depends(JWTBearer())],
 )
 
 
 # Blood Test Type endpoints
-@router.get("/types", response_model=FindBloodTestTypeResult)
+@blood_test_type_router.get("", response_model=FindBloodTestTypeResult)
 @inject
 def get_blood_test_types(
     find_query: FindBloodTestType = Depends(),
@@ -41,7 +46,7 @@ def get_blood_test_types(
     return service.get_list(find_query)
 
 
-@router.get("/types/{id}", response_model=BloodTestType)
+@blood_test_type_router.get("/{id}", response_model=BloodTestType)
 @inject
 def get_blood_test_type(
     id: UUID,
@@ -52,7 +57,7 @@ def get_blood_test_type(
     return service.get_by_id(id)
 
 
-@router.post("/types", response_model=BloodTestType)
+@blood_test_type_router.post("", response_model=BloodTestType)
 @inject
 def create_blood_test_type(
     blood_test_type: BloodTestTypeCreate,
@@ -63,7 +68,7 @@ def create_blood_test_type(
     return service.add(blood_test_type)
 
 
-@router.patch("/types/{id}", response_model=BloodTestType)
+@blood_test_type_router.patch("/{id}", response_model=BloodTestType)
 @inject
 def update_blood_test_type(
     id: UUID,
@@ -75,7 +80,7 @@ def update_blood_test_type(
     return service.patch(id, blood_test_type)
 
 
-@router.delete("/types/{id}", status_code=204)
+@blood_test_type_router.delete("/{id}", status_code=204)
 @inject
 def delete_blood_test_type(
     id: UUID,
@@ -88,7 +93,7 @@ def delete_blood_test_type(
 
 
 # Blood Test endpoints
-@router.get("", response_model=FindBloodTestResult)
+@blood_test_router.get("", response_model=FindBloodTestResult)
 @inject
 def get_blood_tests(
     find_query: FindBloodTest = Depends(),
@@ -99,7 +104,7 @@ def get_blood_tests(
     return service.get_list(find_query)
 
 
-@router.get("/{id}", response_model=BloodTest)
+@blood_test_router.get("/{id}", response_model=BloodTest)
 @inject
 def get_blood_test(
     id: UUID,
@@ -110,7 +115,7 @@ def get_blood_test(
     return service.get_by_id(id)
 
 
-@router.post("", response_model=BloodTest)
+@blood_test_router.post("", response_model=BloodTest)
 @inject
 def create_blood_test(
     blood_test: BloodTestCreate,
@@ -121,7 +126,7 @@ def create_blood_test(
     return service.add(blood_test)
 
 
-@router.patch("/{id}", response_model=BloodTest)
+@blood_test_router.patch("/{id}", response_model=BloodTest)
 @inject
 def update_blood_test(
     id: UUID,
@@ -133,7 +138,7 @@ def update_blood_test(
     return service.patch(id, blood_test)
 
 
-@router.delete("/{id}", status_code=204)
+@blood_test_router.delete("/{id}", status_code=204)
 @inject
 def delete_blood_test(
     id: UUID,
