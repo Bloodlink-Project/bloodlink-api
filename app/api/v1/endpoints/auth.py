@@ -67,7 +67,7 @@ def get_bloodbank_staff(
     return service.get_by_id(staff_id)
 
 
-@bloodbank_staff_router.patch("/staff/{staff_id}")
+@bloodbank_staff_router.patch("/staff/{staff_id}", response_model=User)
 @inject
 def update_bloodbank_staff(
     staff_id: str,

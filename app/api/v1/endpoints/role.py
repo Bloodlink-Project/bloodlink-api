@@ -46,6 +46,16 @@ def create_bloodbank_role(
     return service.add(role)
 
 
+@router.get("/bloodbank-roles/{id}", response_model=Role)
+@inject
+def get_bloodbank_role(
+    id: UUID,
+    service: BloodbankRoleService = Depends(Provide[Container.bloodbank_role_service]),
+    current_user: User = Depends(get_current_super_user),
+):
+    return service.get_by_id(id)
+
+
 @router.patch("/bloodbank-roles/{id}", response_model=Role)
 @inject
 def update_bloodbank_role(

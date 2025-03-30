@@ -72,8 +72,12 @@ class BaseAuthService(BaseService):
             raise AuthError(detail="Invalid token")
 
         hashed_password = get_password_hash(user_info.password)
+        token = get_rand_hash()
         self.user_repository.update_attr(
             found_user.id, "password", hashed_password, eager=False
+        )
+        self.user_repository.update_attr(
+            found_user.id, "user_token", token, eager=False
         )
         return {"message": "Password reset successful"}
 
@@ -133,10 +137,10 @@ class BloodbankAuthService(BaseAuthService):
         user_token = get_rand_hash()
         staff = BloodbankUser(
             **staff.dict(exclude_none=True),
-            is_active=True,
             password="",
             user_token=user_token,
         )
+        staff.is_active = True
         created_user = self.user_repository.create(staff)
         try:
             send_registration_email(

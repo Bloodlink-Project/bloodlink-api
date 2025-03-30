@@ -60,6 +60,10 @@ class BloodbankUserCreate(BaseModel):
     last_name: str
     is_superuser: bool = False
     is_active: bool = True
+    gender: Optional[str] = None
+    date_of_birth: Optional[datetime] = None
+    phone_number: Optional[str] = None
+    role_id: Optional[str] = None
 
 
 class BloodbankUserUpdate(BaseModel):
@@ -68,3 +72,7 @@ class BloodbankUserUpdate(BaseModel):
     last_name: Optional[str] = None
     is_superuser: Optional[bool] = None
     is_active: Optional[bool] = None
+    gender: Optional[str] = None
+    date_of_birth: Optional[datetime] = None
+    phone_number: Optional[str] = None
+    role_id: Optional[str] = None
