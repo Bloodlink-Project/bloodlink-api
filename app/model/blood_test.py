@@ -36,4 +36,5 @@ class BloodTestType(BaseModel, table=True):
     __tablename__ = "blood_test_types"
 
     name: str = Field(..., unique=True)
+    fields: dict = Field(default={}, sa_column=Column(JSON))
     blood_tests: list["BloodTest"] = Relationship(back_populates="test_type")

@@ -7,6 +7,7 @@ from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 class BloodTestTypeBase(BaseModel):
     name: str = Field(..., max_length=255)
+    fields: dict = Field(default={})
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -21,6 +22,7 @@ class BloodTestTypeCreate(BloodTestTypeBase):
 
 class BloodTestTypeUpdate(BaseModel):
     name: Optional[str] = Field(default=None, max_length=255)
+    fields: Optional[dict] = Field(default=None)
 
     model_config = ConfigDict(from_attributes=True)
 
