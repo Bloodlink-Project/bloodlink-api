@@ -9,7 +9,7 @@ from app.api.v1.endpoints.hospital_staff import router as hospital_staff_router
 from app.api.v1.endpoints.user import router as user_router
 from app.api.v1.endpoints.collection_center import router as collection_center_router
 from app.api.v1.endpoints.blood_unit import router as blood_unit_router
-
+from app.api.v1.endpoints.donation import router as donation_router
 
 routers = APIRouter()
 router_list = [
@@ -24,6 +24,7 @@ router_list = [
     blood_unit_router,
     user_router,
     collection_center_router,
+    donation_router,
 ]
 
 for router in router_list:

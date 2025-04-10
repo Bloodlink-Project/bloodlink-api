@@ -1,13 +1,13 @@
 import uuid
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from sqlalchemy import Column
 from sqlalchemy import Enum as SQLAlchemyEnum
 from sqlmodel import Field, Relationship
 
 from app.model.base_model import BaseModel
-from app.model.enums import BloodGroup
+from app.model.enums import BloodGroup, DonationStatus
 from app.model.blood_unit import BloodUnit
 
 if TYPE_CHECKING:
@@ -44,3 +44,15 @@ class Donation(BaseModel, table=True):
     collection_center: "CollectionCenter" = Relationship(back_populates="donations")
     units: list["BloodUnit"] = Relationship(back_populates="donation")
     blood_tests: list["BloodTest"] = Relationship(back_populates="donation")
+    status: DonationStatus = Field(
+        default=DonationStatus.STORED.value,
+        sa_column=Column(
+            SQLAlchemyEnum(
+                DonationStatus,
+                values_callable=lambda x: [e.value for e in x],
+            )
+        ),
+    )
+
+    eagers: ClassVar[list] = ["donor", "collection_center", "units", "blood_tests"]
+
