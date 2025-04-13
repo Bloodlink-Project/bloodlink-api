@@ -26,3 +26,9 @@
 
 `alembic upgrade head`
 
+# Docker Setup
+
+`docker-compose up -d`
+
+Adminer UI: `localhost:90`
+API Docs: `localhost:8000/docs`
