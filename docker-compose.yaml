@@ -1,9 +1,9 @@
 services:
   bloodlink-api:
     build:
-      context: .      
+      context: .
     depends_on:
-      - postgres      
+      - postgres          
     environment:
       ENV: ${ENV}
       DB: postgresql
@@ -11,7 +11,7 @@ services:
       DB_PASSWORD: postgres
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_NAME: bloodlink
+      DB_NAME: postgres
       CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
       CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
       CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
