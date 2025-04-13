@@ -58,3 +58,13 @@ class BloodRequestStatus(str, Enum):
     CANCELLED = "Cancelled"
     DISPATCHED = "Dispatched"
     FULFILLED = "Fulfilled"
+
+
+class DonationStatus(str, Enum):
+    STORED = "stored"
+    TESTED = "tested"
+    QUARANTINED = "quarantined"
+    RESERVED = "reserved"
+    TRANSFERRED = "transferred"
+    USED = "used"
+    EXPIRED = "expired"

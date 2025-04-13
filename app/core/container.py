@@ -1,3 +1,5 @@
+from app.repository.donation_repository import DonationRepository
+from app.services.donation_service import DonationService
 from dependency_injector import containers, providers
 
 from app.core.config import configs
@@ -52,6 +54,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.blood_unit",
             "app.api.v1.endpoints.collection_center",
             "app.core.dependencies",
+            "app.api.v1.endpoints.donation",
         ]
     )
 
@@ -96,6 +99,9 @@ class Container(containers.DeclarativeContainer):
     )
     blood_unit_repository = providers.Factory(
         BloodUnitRepository, session_factory=db.provided.session
+    )
+    donation_repository = providers.Factory(
+        DonationRepository, session_factory=db.provided.session
     )
 
     # ================================== Services ====================================
@@ -150,4 +156,7 @@ class Container(containers.DeclarativeContainer):
     )
     blood_unit_service = providers.Factory(
         BloodUnitService, blood_unit_repository=blood_unit_repository
+    )
+    donation_service = providers.Factory(
+        DonationService, donation_repository=donation_repository
     )
