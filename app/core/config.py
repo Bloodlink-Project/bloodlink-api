@@ -50,6 +50,7 @@ class Configs(BaseSettings):
     DB_HOST: str = os.getenv("DB_HOST", "")
     DB_PORT: str = os.getenv("DB_PORT", "3306")
     DB_ENGINE: str = DB_ENGINE_MAPPER.get(DB, "postgresql")
+    DB_NAME: str = os.getenv("DB_NAME", "bloodlink")
 
     DATABASE_URI_FORMAT: str = (
         "{db_engine}://{user}:{password}@{host}:{port}/{database}"
@@ -61,7 +62,7 @@ class Configs(BaseSettings):
         password=DB_PASSWORD,
         host=DB_HOST,
         port=DB_PORT,
-        database=ENV_DATABASE_MAPPER.get(ENV, "dev-fca"),
+        database=DB_NAME,
     )
 
     # find query
