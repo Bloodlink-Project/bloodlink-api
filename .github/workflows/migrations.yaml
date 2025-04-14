@@ -53,7 +53,4 @@ jobs:
 
       - run: poetry install --no-interaction
 
-      - run: |
-          echo "POETRY_VIRTUALENVS_CREATE=false" >> $GITHUB_ENV
-          echo "PATH="/root/.local/bin:$PATH"" >> $GITHUB_ENV
-          alembic upgrade head
+      - run: poetry run alembic upgrade head

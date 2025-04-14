@@ -56,13 +56,16 @@ class Configs(BaseSettings):
         "{db_engine}://{user}:{password}@{host}:{port}/{database}"
     )
 
-    DATABASE_URI: str = DATABASE_URI_FORMAT.format(
-        db_engine=DB_ENGINE,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        host=DB_HOST,
-        port=DB_PORT,
-        database=DB_NAME,
+    DATABASE_URI: str = os.getenv(
+        "DATABASE_URI",
+        DATABASE_URI_FORMAT.format(
+            db_engine=DB_ENGINE,
+            user=DB_USER,
+            password=DB_PASSWORD,
+            host=DB_HOST,
+            port=DB_PORT,
+            database=DB_NAME,
+        ),
     )
 
     # find query
