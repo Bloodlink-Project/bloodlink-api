@@ -1,5 +1,5 @@
 import uuid
-from typing import Optional, TYPE_CHECKING
+from typing import ClassVar, Optional, TYPE_CHECKING
 from datetime import datetime
 from sqlalchemy import Column, Enum as SQLAlchemyEnum
 from sqlmodel import Field, Relationship
@@ -43,3 +43,5 @@ class Transfusion(BaseModel, table=True):
         back_populates="administered_transfusions"
     )
     units: list["BloodUnit"] = Relationship(back_populates="transfusion")
+
+    eagers: ClassVar[list] = ["hospital", "medical_staff", "units"]
