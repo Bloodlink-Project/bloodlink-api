@@ -12,6 +12,8 @@ class CollectionCenterBase(BaseModel):
     longitude: float
     manager_id: UUID
     is_active: bool = True
+    opens_at: str | None = None
+    closes_at: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -28,6 +30,8 @@ class CollectionCenterUpdate(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     is_active: Optional[bool] = None
+    opens_at: Optional[str] = None
+    closes_at: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
 
