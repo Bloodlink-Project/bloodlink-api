@@ -23,6 +23,8 @@ class CollectionCenter(BaseModel, table=True):
     latitude: float = Field(...)
     longitude: float = Field(...)
     is_active: bool = Field(default=True)
+    opens_at: str = Field(default=None)
+    closes_at: str = Field(default=None)
 
     manager_id: uuid.UUID = Field(..., foreign_key="bloodbank_users.id")
 
