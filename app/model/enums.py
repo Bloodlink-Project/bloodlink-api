@@ -68,3 +68,8 @@ class DonationStatus(str, Enum):
     TRANSFERRED = "transferred"
     USED = "used"
     EXPIRED = "expired"
+
+class NotificatonStatus(str, Enum):
+    PENDING = "Pending"
+    SENT = "Sent"
+    FAILED = "Failed"
