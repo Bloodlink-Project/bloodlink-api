@@ -6,6 +6,7 @@ from sqlmodel import Field, Relationship
 from app.model.base_model import BaseModel
 
 if TYPE_CHECKING:
+    from app.model.campaign import Campaign
     from app.model.user import BloodbankUser
     from app.model.donation import Donation
 
@@ -33,6 +34,7 @@ class CollectionCenter(BaseModel, table=True):
         sa_relationship_kwargs={"uselist": False},
     )
     donations: list["Donation"] = Relationship(back_populates="collection_center")
+    campaigns: list["Campaign"] = Relationship(back_populates="collection_center")
 
     __table_args__ = (
         UniqueConstraint("latitude", "longitude", name="unique_location"),
