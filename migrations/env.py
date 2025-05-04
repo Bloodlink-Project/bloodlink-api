@@ -17,7 +17,10 @@ from app.model.blood_unit import BloodUnit
 from app.model.hospital import Hospital
 from app.model.blood_request import BloodRequest, BloodRequestItem, BloodResponse
 from app.model.transfusion import Transfusion
-
+from app.model.notification import Notification
+from app.model.blood_demand_predction import BloodDemandPrediction, BloodDemandPredictionItem
+from app.model.appointment import Appointment
+from app.model.campaign import Campaign
 
 cmd_kwargs = context.get_x_argument(as_dictionary=True)
 if "ENV" in cmd_kwargs:
