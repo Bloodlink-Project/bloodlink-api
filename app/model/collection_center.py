@@ -5,8 +5,9 @@ from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, Relationship
 from app.model.base_model import BaseModel
 
+from app.model.campaign import Campaign
+
 if TYPE_CHECKING:
-    from app.model.campaign import Campaign
     from app.model.user import BloodbankUser
     from app.model.donation import Donation
 
