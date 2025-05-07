@@ -13,7 +13,9 @@ from app.schema.auth_schema import (
     RequestPasswordReset,
     ResetPassword,
     SignIn,
-    SignInResponse,
+    BloodbankSignInResponse,
+    HospitalSignInResponse,
+    DonorSignInResponse,
     SignUp,
 )
 from app.schema.user_schema import Donor, FindUser, FindUserResult, User
@@ -130,7 +132,7 @@ def confirm_reset_password(
     raise NotFoundError()
 
 
-@router.post("/bloodbank/sign-in", response_model=SignInResponse)
+@router.post("/bloodbank/sign-in", response_model=BloodbankSignInResponse)
 @inject
 def bloodbank_sign_in(
     user_info: SignIn,
@@ -139,7 +141,7 @@ def bloodbank_sign_in(
     return service.sign_in(user_info)
 
 
-@router.post("/hospital/sign-in", response_model=SignInResponse)
+@router.post("/hospital/sign-in", response_model=HospitalSignInResponse)
 @inject
 def hospital_sign_in(
     user_info: SignIn,
@@ -157,7 +159,7 @@ def hospital_sign_up(
     return service.sign_up(user_info)
 
 
-@router.post("/donor/sign-in", response_model=SignInResponse)
+@router.post("/donor/sign-in", response_model=DonorSignInResponse)
 @inject
 def donor_sign_in(
     user_info: SignIn,

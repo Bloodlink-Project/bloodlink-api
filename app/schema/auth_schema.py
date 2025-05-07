@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, ConfigDict
 from app.model.enums import AccountType
+from app.model.user import DonorUser
 from app.schema.user_schema import User
 
 
@@ -39,6 +40,23 @@ class Payload(BaseModel):
 class SignInResponse(BaseModel):
     access_token: str
     expiration: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class DonorSignInResponse(SignInResponse):
+    user_info: DonorUser
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class HospitalSignInResponse(SignInResponse):
+    user_info: User
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class BloodbankSignInResponse(SignInResponse):
     user_info: User
 
     model_config = ConfigDict(from_attributes=True)
