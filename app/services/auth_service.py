@@ -21,7 +21,7 @@ from app.schema.auth_schema import (
     SignIn,
     SignUp,
 )
-from app.schema.user_schema import FindUser
+from app.schema.user_schema import FindUser, UpsertDonor
 from app.services.base_service import BaseService, RepositoryProtocol
 from app.util.email import send_password_reset_email, send_registration_email
 from app.util.hash import get_rand_hash
@@ -83,7 +83,10 @@ class BaseAuthService(BaseService):
 
 
 class BloodbankAuthService(BaseAuthService):
-    def __init__(self, user_repository: BloodbankUserRepository):
+    def __init__(
+        self,
+        user_repository: BloodbankUserRepository,
+    ):
         self.user_repository = user_repository
         super().__init__(user_repository)
 
@@ -272,3 +275,23 @@ class DonorAuthService(BaseAuthService):
         created_user = self.user_repository.create(user)
         delattr(created_user, "password")
         return created_user
+
+    def add_donor(self, donor: UpsertDonor):
+        user_token = get_rand_hash()
+        donor = DonorUser(
+            **donor.dict(exclude_none=True),
+            password="",
+            user_token=user_token,
+        )
+        donor.is_active = True
+        donor.is_eligible = None
+        create_donor = self.user_repository.create(donor)
+        try:
+            send_registration_email(
+                donor.email,
+                f"{configs.CLIENT_URL}/auth/verify?token={user_token}&type=donor",
+            )
+        except Exception as e:
+            print(f"Error sending email: {e}")
+        delattr(create_donor, "password")
+        return create_donor

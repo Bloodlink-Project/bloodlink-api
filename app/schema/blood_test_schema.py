@@ -29,6 +29,7 @@ class BloodTestTypeUpdate(BaseModel):
 
 class FindBloodTestType(FindBase):
     name: Optional[str] = None
+    name__like: Optional[str] = None
 
 
 class FindBloodTestTypeResult(BaseModel):

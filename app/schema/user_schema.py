@@ -69,6 +69,8 @@ class Donor(ModelBaseInfo):
 
 class FindUser(FindBase):
     email__eq: Optional[str] = None
+    first_name__like: Optional[str] = None
+    last_name__like: Optional[str] = None
 
 
 class UpsertDonor(BaseModel):
