@@ -39,11 +39,17 @@ class HospitalAuthResponse(BaseModel):
 
 
 class FindHospital(FindBase):
-    pass
+    name__eq: Optional[str] = None
+    name__like: Optional[str] = None
+    location__like: Optional[str] = None
 
 
 class FindHospitalStaff(FindBase):
     hospital_id__eq: Optional[UUID] = None
+    first_name__like: Optional[str] = None
+    last_name__like: Optional[str] = None
+    email__like: Optional[str] = None
+    status__like: Optional[str] = None
 
 
 class FindHospitalResult(BaseModel):
