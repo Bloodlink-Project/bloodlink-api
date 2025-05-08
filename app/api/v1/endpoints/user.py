@@ -43,7 +43,7 @@ def create_user(
     service: DonorAuthService = Depends(Provide[Container.donor_auth_service]),
     current_user: User = Depends(get_current_super_user),
 ):
-    return service.sign_up(user)
+    return service.add_donor(user)
 
 
 @router.patch("/{user_id}", response_model=Donor)

@@ -1,4 +1,4 @@
-from sqlalchemy.sql.expression import and_
+from sqlalchemy.sql.expression import or_
 
 SQLALCHEMY_QUERY_MAPPER = {
     "eq": "__eq__",
@@ -47,4 +47,4 @@ def dict_to_sqlalchemy_filter_options(model_class, search_option_dict):
         elif command == "like":
             sql_alchemy_filter_options.append(attr.ilike(f"%{option_from_dict}%"))
 
-    return and_(True, *sql_alchemy_filter_options)
+    return or_(*sql_alchemy_filter_options)
