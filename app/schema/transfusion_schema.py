@@ -40,9 +40,7 @@ class TransfusionCreate(TransfusionBase):
 
 class TransfusionUpdate(BaseModel):
     blood_group: Optional[BloodGroup] = None
-    patient_first_name: Optional[str] = None
-    patient_last_name: Optional[str] = None
-    patient_date_of_birth: Optional[datetime] = None
+    patient_id: Optional[uuid.UUID] = None
     usage_date: Optional[datetime] = None
     notes: Optional[str] = None
 
@@ -62,12 +60,9 @@ class FindTransfusion(BaseModel):
     blood_group__eq: Optional[BloodGroup] = None
     usage_date__gt: Optional[datetime] = None
     usage_date__lt: Optional[datetime] = None
-    patient_first_name__like: Optional[str] = None
-    patient_last_name__like: Optional[str] = None
-    patient_date_of_birth__gt: Optional[datetime] = None
-    patient_date_of_birth__lt: Optional[datetime] = None
-    hospital_id: Optional[uuid.UUID] = None
-    medical_staff_id: Optional[uuid.UUID] = None
+    patient_id__eq: Optional[str] = None
+    hospital_id__eq: Optional[uuid.UUID] = None
+    medical_staff_id__eq: Optional[uuid.UUID] = None
     notes__like: Optional[str] = None
 
 
