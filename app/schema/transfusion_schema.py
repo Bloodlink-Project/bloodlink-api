@@ -4,6 +4,7 @@ import uuid
 from pydantic import BaseModel, ConfigDict
 
 from app.model.enums import BloodGroup
+from app.model.patient import Patient
 from app.schema.base_schema import ModelBaseInfo, SearchOptions
 from app.schema.blood_unit_schema import BloodUnit
 from app.schema.hospital_schema import Hospital
@@ -22,12 +23,11 @@ class MedicalStaff(BaseModel):
 
 class TransfusionBase(BaseModel):
     blood_group: BloodGroup
-    patient_first_name: str
-    patient_last_name: str
-    patient_date_of_birth: datetime
+    patient: Patient
     usage_date: datetime
     notes: Optional[str]
 
+    patient_id: uuid.UUID
     hospital_id: uuid.UUID
     medical_staff_id: uuid.UUID
 

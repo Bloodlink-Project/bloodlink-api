@@ -9,6 +9,8 @@ class RepositoryProtocol(Protocol):
 
     def create(self, schema: Any) -> Any: ...
 
+    def bulk_create(self, schemas: list[Any]) -> list[Any]: ...
+
     def update(self, id: UUID, schema: Any) -> Any: ...
 
     def update_attr(self, id: UUID, attr: str, value: Any) -> Any: ...
@@ -30,6 +32,9 @@ class BaseService:
 
     def add(self, schema: Any) -> Any:
         return self._repository.create(schema)
+
+    def add_bulk(self, schemas: list[Any]) -> list[Any]:
+        return self._repository.bulk_create(schemas)
 
     def patch(self, id: UUID, schema: Any) -> Any:
         return self._repository.update(id, schema)

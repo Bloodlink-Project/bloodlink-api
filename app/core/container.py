@@ -1,4 +1,5 @@
 from app.repository.donation_repository import DonationRepository
+from app.repository.patient_repository import PatientRepository
 from app.repository.transfusion_repository import TransfusionRepository
 from app.services.donation_service import DonationService
 from dependency_injector import containers, providers
@@ -38,6 +39,7 @@ from app.services.blood_test_service import BloodTestService, BloodTestTypeServi
 from app.services.blood_unit_service import BloodUnitService
 from app.services.collection_center_service import CollectionCenterService
 from app.services.hospital_service import HospitalService
+from app.services.patient_service import PatientService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 from app.services.transfusion_service import TransfusionService
 from app.services.user_service import UserService
@@ -56,6 +58,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.blood_unit",
             "app.api.v1.endpoints.collection_center",
             "app.api.v1.endpoints.donation",
+            "app.api.v1.endpoints.patient",
             "app.api.v1.endpoints.transfusion",
             "app.core.dependencies",
         ]
@@ -105,6 +108,9 @@ class Container(containers.DeclarativeContainer):
     )
     donation_repository = providers.Factory(
         DonationRepository, session_factory=db.provided.session
+    )
+    patient_repository = providers.Factory(
+        PatientRepository, session_factory=db.provided.session
     )
     transfusion_repository = providers.Factory(
         TransfusionRepository, session_factory=db.provided.session
@@ -165,6 +171,9 @@ class Container(containers.DeclarativeContainer):
     )
     donation_service = providers.Factory(
         DonationService, donation_repository=donation_repository
+    )
+    patient_service = providers.Factory(
+        PatientService, patient_repository=patient_repository
     )
     transfusion_service = providers.Factory(
         TransfusionService, transfusion_repository=transfusion_repository

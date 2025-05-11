@@ -13,6 +13,7 @@ from app.model.donation import Donation
 from app.model.collection_center import CollectionCenter
 from app.model.transfusion import Transfusion
 from app.model.hospital import Hospital
+from app.model.patient import Patient
 
 
 class BaseUser(BaseModel):
@@ -117,6 +118,14 @@ class DonorUser(BaseUser, table=True):
     last_donation_date: datetime = Field(default=None, nullable=True)
     is_eligible: bool = Field(default=None, nullable=True)
 
+    patient_id: uuid.UUID = Field(
+        default=None, nullable=True, foreign_key="patients.id"
+    )
+
+    patient: Optional["Patient"] = Relationship(
+        back_populates="user_info",
+        sa_relationship_kwargs={"uselist": False},
+    )
     donations: list["Donation"] = Relationship(back_populates="donor")
 
-    eagers: ClassVar[list] = ["donations"]
+    eagers: ClassVar[list] = ["donations", "patient"]

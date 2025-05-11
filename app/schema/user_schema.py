@@ -3,6 +3,7 @@ from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 
 from app.model.enums import BloodGroup
+from app.model.patient import Patient
 from app.model.role import BloodbankRole, HospitalRole
 from app.model.collection_center import CollectionCenter
 from app.model.hospital import Hospital
@@ -63,6 +64,7 @@ class Donor(ModelBaseInfo):
     is_eligible: Optional[bool]
     gender: Optional[str]
     date_of_birth: Optional[datetime]
+    patient: Optional[Patient]
 
     model_config = ConfigDict(from_attributes=True)
 

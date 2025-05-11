@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from app.model.user import HospitalUser
     from app.model.role import HospitalRole
     from app.model.blood_unit import BloodUnit
+    from app.model.patient import Patient
 
 
 class Hospital(BaseModel, table=True):
@@ -32,9 +33,11 @@ class Hospital(BaseModel, table=True):
         default=HospitalAccountStatus.PENDING,
         sa_column=Column(SQLAlchemyEnum(HospitalAccountStatus), nullable=False),
     )
+    fhir_url: Optional[str] = Field(default=None, max_length=255, nullable=True)
 
     units: list["BloodUnit"] = Relationship(back_populates="hospital")
     blood_requests: list["BloodRequest"] = Relationship(back_populates="hospital")
     transfusions: list["Transfusion"] = Relationship(back_populates="hospital")
     staff: list["HospitalUser"] = Relationship(back_populates="hospital")
     roles: list["HospitalRole"] = Relationship(back_populates="hospital")
+    patients: list["Patient"] = Relationship(back_populates="hospital")

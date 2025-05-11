@@ -11,6 +11,7 @@ class BaseHospital(BaseModel):
     license_document: str | None = Field(default=None, max_length=500)
     location: str | None = Field(default=None, max_length=255)
     status: HospitalAccountStatus = HospitalAccountStatus.PENDING
+    fhir_url: str | None = Field(default=None, max_length=255)
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -62,5 +63,6 @@ class HospitalUpdate(BaseModel):
     license_document: str | None = Field(default=None, max_length=500)
     location: Optional[str] = Field(default=None, max_length=255)
     status: Optional[HospitalAccountStatus] = HospitalAccountStatus.PENDING
+    fhir_url: Optional[str] = Field(default=None, max_length=255)
 
     model_config = ConfigDict(from_attributes=True)

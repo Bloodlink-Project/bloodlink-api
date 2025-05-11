@@ -5,7 +5,6 @@ from uuid import UUID
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app.core.security import get_password_hash
 from app.model.hospital import Hospital
 from app.model.user import HospitalUser
 from app.repository.base_repository import BaseRepository
