@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from app.model.user import HospitalUser
     from app.model.blood_unit import BloodUnit
     from app.model.hospital import Hospital
+    from app.model.patient import Patient
 
 
 class Transfusion(BaseModel, table=True):
@@ -29,19 +30,18 @@ class Transfusion(BaseModel, table=True):
         ),
     )
 
-    patient_first_name: str = Field(..., max_length=255)
-    patient_last_name: str = Field(..., max_length=255)
-    patient_date_of_birth: datetime = Field(...)
     usage_date: datetime = Field(...)
     notes: Optional[str] = Field(default=None, max_length=500)
 
+    patient_id: uuid.UUID = Field(..., foreign_key="patients.id")
     hospital_id: uuid.UUID = Field(..., foreign_key="hospitals.id")
     medical_staff_id: uuid.UUID = Field(..., foreign_key="hospital_users.id")
 
+    patient: "Patient" = Relationship(back_populates="transfusions")
     hospital: "Hospital" = Relationship(back_populates="transfusions")
     medical_staff: "HospitalUser" = Relationship(
         back_populates="administered_transfusions"
     )
     units: list["BloodUnit"] = Relationship(back_populates="transfusion")
 
-    eagers: ClassVar[list] = ["hospital", "medical_staff", "units"]
+    eagers: ClassVar[list] = ["patient", "hospital", "medical_staff", "units"]
