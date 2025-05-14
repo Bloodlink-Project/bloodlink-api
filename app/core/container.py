@@ -60,6 +60,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.donation",
             "app.api.v1.endpoints.patient",
             "app.api.v1.endpoints.transfusion",
+            "app.api.v1.endpoints.fhir",
             "app.core.dependencies",
         ]
     )

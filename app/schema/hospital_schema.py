@@ -64,5 +64,5 @@ class HospitalUpdate(BaseModel):
     location: Optional[str] = Field(default=None, max_length=255)
     status: Optional[HospitalAccountStatus] = HospitalAccountStatus.PENDING
     fhir_url: Optional[str] = Field(default=None, max_length=255)
-
+    client_id: Optional[str] = Field(default=None, max_length=255)
     model_config = ConfigDict(from_attributes=True)
