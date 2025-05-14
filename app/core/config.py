@@ -84,6 +84,8 @@ class Configs(BaseSettings):
 
     CLIENT_URL: str = os.getenv("CLIENT_URL", "http://localhost:3000")
 
+    FHIR_TIMEOUT: int = os.getenv("FHIR_TIMEOUT", 300)
+
     class Config:
         case_sensitive = True
 

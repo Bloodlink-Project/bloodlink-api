@@ -33,6 +33,7 @@ class Hospital(BaseModel, table=True):
         default=HospitalAccountStatus.PENDING,
         sa_column=Column(SQLAlchemyEnum(HospitalAccountStatus), nullable=False),
     )
+    client_id: Optional[str] = Field(default=None, max_length=255, nullable=True)
     fhir_url: Optional[str] = Field(default=None, max_length=255, nullable=True)
 
     units: list["BloodUnit"] = Relationship(back_populates="hospital")

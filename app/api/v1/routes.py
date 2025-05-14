@@ -12,10 +12,12 @@ from app.api.v1.endpoints.blood_unit import router as blood_unit_router
 from app.api.v1.endpoints.donation import router as donation_router
 from app.api.v1.endpoints.patient import router as patient_router
 from app.api.v1.endpoints.transfusion import router as transfusion_router
+from app.api.v1.endpoints.fhir import router as fhir_router
 
 routers = APIRouter()
 router_list = [
     auth_router,
+    fhir_router,
     role_router,
     hospital_router,
     hospital_staff_router,
