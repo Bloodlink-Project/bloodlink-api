@@ -7,8 +7,10 @@ from sqlalchemy import Enum as SQLAlchemyEnum
 from sqlmodel import Field, Relationship
 
 from app.model.base_model import BaseModel
-from app.model.enums import BloodGroup, DonationStatus
+from app.model.enums import BloodGroup, DonationStatus, EntityType
 from app.model.blood_unit import BloodUnit
+from app.model.movement import DonationMovement
+from app.schema.region_schema import Region
 
 if TYPE_CHECKING:
     from app.model.blood_test import BloodTest
@@ -40,8 +42,29 @@ class Donation(BaseModel, table=True):
         ..., foreign_key="collection_centers.id", nullable=True
     )
 
+    current_location_type: EntityType = Field(
+        default=None,
+        sa_column=Column(
+            SQLAlchemyEnum(
+                EntityType,
+                values_callable=lambda x: [e.value for e in x],
+            )
+        ),
+    )
+    current_collection_center_id: uuid.UUID = Field(
+        default=None, foreign_key="collection_centers.id", nullable=True
+    )
+    current_bloodbank_id: uuid.UUID = Field(
+        default=None, foreign_key="regions.id", nullable=True
+    )
+
     donor: "DonorUser" = Relationship(back_populates="donations")
-    collection_center: "CollectionCenter" = Relationship(back_populates="donations")
+    collection_center: "CollectionCenter" = Relationship(
+        back_populates="donations",
+        sa_relationship_kwargs={
+            "foreign_keys": "[Donation.collection_center_id]",
+        },
+    )
     units: list["BloodUnit"] = Relationship(back_populates="donation")
     blood_tests: list["BloodTest"] = Relationship(back_populates="donation")
     status: DonationStatus = Field(
@@ -53,6 +76,24 @@ class Donation(BaseModel, table=True):
             )
         ),
     )
+    current_collection_center: "CollectionCenter" = Relationship(
+        back_populates="current_donations",
+        sa_relationship_kwargs={
+            "foreign_keys": "[Donation.current_collection_center_id]"
+        },
+    )
+    current_bloodbank: "Region" = Relationship(
+        back_populates="current_donations",
+        sa_relationship_kwargs={"foreign_keys": "[Donation.current_bloodbank_id]"},
+    )
+    movements: list["DonationMovement"] = Relationship(back_populates="donation")
 
-    eagers: ClassVar[list] = ["donor", "collection_center", "units", "blood_tests"]
-
+    eagers: ClassVar[list] = [
+        "donor",
+        "collection_center",
+        "units",
+        "blood_tests",
+        "current_collection_center",
+        "current_bloodbank",
+        "movements",
+    ]

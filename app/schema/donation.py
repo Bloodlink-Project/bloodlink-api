@@ -3,11 +3,13 @@ from typing import Optional, List
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict
 from app.model.enums import BloodGroup, DonationStatus
+from app.model.movement import DonationMovement
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 from app.schema.blood_unit_schema import FindBloodUnit
 from app.schema.blood_test_schema import FindBloodTestType
-from app.schema.collection_center import CollectionCenterRead
-from app.schema.user_schema import FindUser
+from app.schema.collection_center import CollectionCenterBase as CollectionCenter
+from app.schema.user_schema import DonorPlain
+
 
 class DonationBase(BaseModel):
     blood_group: BloodGroup
@@ -19,8 +21,10 @@ class DonationBase(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+
 class DonationCreate(DonationBase):
     pass
+
 
 class DonationUpdate(BaseModel):
     blood_group: Optional[BloodGroup] = None
@@ -31,11 +35,14 @@ class DonationUpdate(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+
 class DonationRead(ModelBaseInfo, DonationBase):
-    donor: Optional[FindUser] = None
-    collection_center: Optional[CollectionCenterRead] = None
+    donor: Optional[DonorPlain] = None
+    collection_center: Optional[CollectionCenter] = None
     units: List[FindBloodUnit] = []
     blood_tests: List[FindBloodTestType] = []
+    movements: List[DonationMovement] = []
+
 
 class FindDonation(FindBase):
     blood_group__eq: Optional[BloodGroup] = None
@@ -46,6 +53,7 @@ class FindDonation(FindBase):
     collection_date__lt: Optional[datetime] = None
     quantity__gt: Optional[int] = None
     quantity__lt: Optional[int] = None
+
 
 class FindDonationResult(BaseModel):
     items: List[DonationRead]

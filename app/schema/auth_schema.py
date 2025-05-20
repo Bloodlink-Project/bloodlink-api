@@ -3,7 +3,7 @@ from typing import Optional
 from pydantic import BaseModel, ConfigDict
 from app.model.enums import AccountType
 from app.model.user import DonorUser
-from app.schema.user_schema import User
+from app.schema.user_schema import BloodbankUser, HospitalUser, User
 
 
 class SignIn(BaseModel):
@@ -51,13 +51,13 @@ class DonorSignInResponse(SignInResponse):
 
 
 class HospitalSignInResponse(SignInResponse):
-    user_info: User
+    user_info: HospitalUser
 
     model_config = ConfigDict(from_attributes=True)
 
 
 class BloodbankSignInResponse(SignInResponse):
-    user_info: User
+    user_info: BloodbankUser
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -82,6 +82,8 @@ class BloodbankUserCreate(BaseModel):
     date_of_birth: Optional[datetime] = None
     phone_number: Optional[str] = None
     role_id: Optional[str] = None
+    region_id: Optional[str] = None
+    collection_center_id: Optional[str] = None
 
 
 class BloodbankUserUpdate(BaseModel):
@@ -94,3 +96,5 @@ class BloodbankUserUpdate(BaseModel):
     date_of_birth: Optional[datetime] = None
     phone_number: Optional[str] = None
     role_id: Optional[str] = None
+    region_id: Optional[str] = None
+    collection_center_id: Optional[str] = None

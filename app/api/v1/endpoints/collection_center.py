@@ -12,15 +12,45 @@ from app.schema.collection_center import (
     CollectionCenterUpdate,
     CollectionCenterRead,
     FindCollectionCenter,
+    FindCollectionCenterResult,
 )
 from app.schema.user_schema import User
 from app.services.collection_center_service import CollectionCenterService
+
+public_router = APIRouter(
+    prefix="/donation-centers",
+    tags=["Donation Centers"],
+)
 
 router = APIRouter(
     prefix="/donation-centers",
     tags=["Donation Centers"],
     dependencies=[Depends(JWTBearer())],
 )
+
+
+@public_router.get("/{id}", response_model=CollectionCenterRead)
+@inject
+def get_donation_center(
+    id: UUID,
+    service: CollectionCenterService = Depends(
+        Provide[Container.collection_center_service]
+    ),
+) -> CollectionCenterRead:
+    """Get a specific donation center by ID"""
+    return service.get_by_id(id)
+
+
+@public_router.get("", response_model=FindCollectionCenterResult)
+@inject
+def get_all_donation_centers(
+    find_query: FindCollectionCenter = Depends(),
+    service: CollectionCenterService = Depends(
+        Provide[Container.collection_center_service]
+    ),
+):
+    """Get list of colleciton centers"""
+    return service.get_list(find_query)
 
 
 @router.post("", response_model=CollectionCenterRead)
@@ -33,32 +63,6 @@ def create_donation_center(
     current_user: User = Depends(get_current_super_user),
 ) -> CollectionCenterRead:
     return service.add(schema)
-
-
-@router.get("/{id}", response_model=CollectionCenterRead)
-@inject
-def get_donation_center(
-    id: UUID,
-    service: CollectionCenterService = Depends(
-        Provide[Container.collection_center_service]
-    ),
-    current_user: User = Depends(get_current_super_user),
-) -> CollectionCenterRead:
-    """Get a specific donation center by ID"""
-    return service.get_by_id(id)
-
-
-@router.get("")
-@inject
-def get_all_donation_centers(
-    find_query: FindCollectionCenter = Depends(),
-    service: CollectionCenterService = Depends(
-        Provide[Container.collection_center_service]
-    ),
-    current_user: User = Depends(get_current_super_user),
-):
-    """Get list of colleciton centers"""
-    return service.get_list(find_query)
 
 
 @router.patch("/{id}", response_model=CollectionCenterRead)

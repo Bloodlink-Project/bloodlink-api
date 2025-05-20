@@ -8,12 +8,14 @@ from sqlmodel import Field, Relationship
 
 from app.model.base_model import BaseModel
 from app.model.enums import BloodGroup
+from app.model.movement import BloodUnitMovement
 from app.model.role import BloodbankRole, HospitalRole
 from app.model.donation import Donation
 from app.model.collection_center import CollectionCenter
 from app.model.transfusion import Transfusion
 from app.model.hospital import Hospital
 from app.model.patient import Patient
+from app.model.region import Region
 
 
 class BaseUser(BaseModel):
@@ -49,17 +51,71 @@ class BloodbankUser(BaseUser, table=True):
     role_id: uuid.UUID = Field(
         default=None, nullable=True, foreign_key="bloodbank_roles.id"
     )
+    region_id: uuid.UUID = Field(default=None, nullable=True, foreign_key="regions.id")
+    collection_center_id: uuid.UUID = Field(
+        default=None, nullable=True, foreign_key="collection_centers.id"
+    )
 
     role: Optional["BloodbankRole"] = Relationship(back_populates="users")
     managed_collection_center: Optional["CollectionCenter"] = Relationship(
         back_populates="manager",
-        sa_relationship_kwargs={"uselist": False},
+        sa_relationship_kwargs={
+            "uselist": False,
+            "foreign_keys": "[CollectionCenter.manager_id]",
+        },
+    )
+
+    collection_center: Optional["CollectionCenter"] = Relationship(
+        back_populates="staff",
+        sa_relationship_kwargs={"foreign_keys": "[BloodbankUser.collection_center_id]"},
+    )
+
+    region: Optional["Region"] = Relationship(
+        back_populates="staff",
+        sa_relationship_kwargs={"foreign_keys": "[BloodbankUser.region_id]"},
+    )
+    managed_region: Optional["Region"] = Relationship(
+        back_populates="director",
+        sa_relationship_kwargs={
+            "uselist": False,
+            "foreign_keys": "[Region.director_id]",
+        },
     )
 
     # Superuser can perform all actions, there should always be at least one superuser in the system
     is_superuser: bool = Field(default=False)
 
-    eagers: ClassVar[list] = ["role", "managed_collection_center"]
+    requested_blood_units: list["BloodUnitMovement"] = Relationship(
+        back_populates="requested_by",
+        sa_relationship_kwargs={"foreign_keys": "[BloodUnitMovement.requested_by_id]"},
+    )
+
+    sender_confirmed_blood_units: list["BloodUnitMovement"] = Relationship(
+        back_populates="sender_confirmed_by",
+        sa_relationship_kwargs={
+            "foreign_keys": "[BloodUnitMovement.sender_confirmed_by_id]"
+        },
+    )
+
+    receiver_confirmed_blood_units: list["BloodUnitMovement"] = Relationship(
+        back_populates="receiver_confirmed_by",
+        sa_relationship_kwargs={
+            "foreign_keys": "[BloodUnitMovement.receiver_confirmed_by_id]"
+        },
+    )
+
+    carried_blood_units: list["BloodUnitMovement"] = Relationship(
+        back_populates="carrier",
+        sa_relationship_kwargs={"foreign_keys": "[BloodUnitMovement.carrier_id]"},
+    )
+
+    eagers: ClassVar[list] = [
+        "role",
+        "managed_collection_center",
+        "managed_region",
+        "region",
+        "collection_center",
+    ]
 
 
 class HospitalUser(BaseUser, table=True):
@@ -94,6 +150,13 @@ class HospitalUser(BaseUser, table=True):
 
     # Hospital superuser can perform all actions related to hospital, there should always be at least one superuser per hospital
     is_superuser: bool = Field(default=False)
+
+    confirmed_blood_unit_movements: list["BloodUnitMovement"] = Relationship(
+        back_populates="receiver_hospital_confirmed_by",
+        sa_relationship_kwargs={
+            "foreign_keys": "[BloodUnitMovement.receiver_hospital_confirmed_by_id]"
+        },
+    )
 
     eagers: ClassVar[list] = ["role", "hospital", "administered_transfusions"]
 

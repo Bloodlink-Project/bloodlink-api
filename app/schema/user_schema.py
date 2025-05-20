@@ -1,9 +1,11 @@
 from typing import List, Optional, Union
+import uuid
 from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 
 from app.model.enums import BloodGroup
 from app.model.patient import Patient
+from app.model.region import Region
 from app.model.role import BloodbankRole, HospitalRole
 from app.model.collection_center import CollectionCenter
 from app.model.hospital import Hospital
@@ -13,17 +15,14 @@ from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 
 class BaseUser(BaseModel):
+    id: uuid.UUID
     email: str
     first_name: Optional[str]
     last_name: Optional[str]
     is_active: bool
     is_superuser: bool
-    role: Optional[Union[BloodbankRole, HospitalRole]]
     gender: Optional[str] = None
     date_of_birth: Optional[datetime] = None
-    managed_collection_center: Optional["CollectionCenter"] = None
-    hospital: Optional["Hospital"] = None
-    administered_transfusions: Optional[List["Transfusion"]] = None
 
     phone_number: Optional[str]
 
@@ -51,6 +50,56 @@ class User(ModelBaseInfo):
     phone_number: Optional[str]
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class BloodbankUser(ModelBaseInfo):
+    first_name: Optional[str]
+    last_name: Optional[str]
+    gender: Optional[str] = None
+    date_of_birth: Optional[datetime] = None
+    phone_number: Optional[str]
+    email: str
+    is_superuser: Optional[bool] = None
+    is_active: bool
+
+    role: Optional[Union[BloodbankRole, HospitalRole]] = None
+    region: Optional["Region"] = None
+    collection_center: Optional["CollectionCenter"] = None
+    managed_region: Optional["Region"] = None
+    managed_collection_center: Optional["CollectionCenter"] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class HospitalUser(ModelBaseInfo):
+    first_name: Optional[str]
+    last_name: Optional[str]
+    gender: Optional[str] = None
+    date_of_birth: Optional[datetime] = None
+    phone_number: Optional[str]
+    email: str
+    is_active: bool
+    is_superuser: Optional[bool] = None
+    is_contact_person: Optional[bool] = None
+
+    role: Optional[Union[BloodbankRole, HospitalRole]] = None
+    hospital: Optional["Hospital"] = None
+    administered_transfusions: Optional[List["Transfusion"]] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class DonorPlain(ModelBaseInfo):
+    email: str
+    first_name: Optional[str]
+    last_name: Optional[str]
+    is_active: bool
+    phone_number: Optional[str]
+    blood_group: Optional[BloodGroup]
+    last_donation_date: Optional[datetime]
+    is_eligible: Optional[bool]
+    gender: Optional[str]
+    date_of_birth: Optional[datetime]
 
 
 class Donor(ModelBaseInfo):

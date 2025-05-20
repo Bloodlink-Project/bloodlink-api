@@ -36,7 +36,7 @@ class Hospital(BaseModel, table=True):
     client_id: Optional[str] = Field(default=None, max_length=255, nullable=True)
     fhir_url: Optional[str] = Field(default=None, max_length=255, nullable=True)
 
-    units: list["BloodUnit"] = Relationship(back_populates="hospital")
+    units: list["BloodUnit"] = Relationship(back_populates="current_hospital")
     blood_requests: list["BloodRequest"] = Relationship(back_populates="hospital")
     transfusions: list["Transfusion"] = Relationship(back_populates="hospital")
     staff: list["HospitalUser"] = Relationship(back_populates="hospital")

@@ -25,6 +25,8 @@ from app.model.blood_demand_predction import (
 from app.model.appointment import Appointment
 from app.model.campaign import Campaign
 from app.model.patient import Patient
+from app.model.region import Region
+from app.model.movement import BloodUnitMovement, DonationMovement
 
 cmd_kwargs = context.get_x_argument(as_dictionary=True)
 if "ENV" in cmd_kwargs:
