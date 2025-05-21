@@ -53,7 +53,7 @@ def get_all_donations(
     return service.get_list(search_params)
 
 
-@router.put("/{id}", response_model=DonationRead)
+@router.patch("/{id}", response_model=DonationRead)
 @inject
 def update_donation(
     id: UUID,
@@ -62,6 +62,17 @@ def update_donation(
     current_user: User = Depends(get_current_super_user),
 ) -> DonationRead:
     return service.patch(id, schema)
+
+
+@router.put("/{id}", response_model=DonationRead)
+@inject
+def whole_update_blood_unit(
+    id: UUID,
+    schema: DonationUpdate,
+    service: DonationService = Depends(Provide[Container.donation_service]),
+    current_user: User = Depends(get_current_super_user),
+) -> DonationRead:
+    return service.put_update(id, schema)
 
 
 @router.delete("/{id}")

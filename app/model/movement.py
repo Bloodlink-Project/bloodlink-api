@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import ClassVar, Optional, TYPE_CHECKING
 import uuid
 from sqlmodel import Field, Relationship
-from sqlalchemy import Enum as SQLAlchemyEnum
+from sqlalchemy import Enum as SQLAlchemyEnum, text
 
 from app.model.base_model import BaseModel
 from app.model.enums import EntityType, MovementStatus
@@ -104,6 +104,11 @@ class EntityMovementBase(BaseModel):
     )
 
     # Tracking info
+    tracking_id: uuid.UUID = Field(
+        default_factory=uuid.uuid4,
+        primary_key=True,
+        sa_column_kwargs={"server_default": text("gen_random_uuid()")},
+    )
     notes: Optional[str] = Field(default=None)
 
 

@@ -16,6 +16,9 @@ class MovementCreate(BaseModel):
     to_bloodbank_id: Optional[uuid.UUID] = None
     to_hospital_id: Optional[uuid.UUID] = None
 
+    requested_by_id: uuid.UUID
+    tracking_id: Optional[uuid.UUID] = uuid.uuid4()
+
     notes: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
@@ -36,4 +39,9 @@ class MovementUpdate(BaseModel):
 
 class MovementConfirm(BaseModel):
     confirmed_by_id: uuid.UUID
+    notes: Optional[str] = None
+
+
+class MovementCancel(BaseModel):
+    cancelled_by_id: uuid.UUID
     notes: Optional[str] = None
