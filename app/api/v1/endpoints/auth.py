@@ -18,7 +18,14 @@ from app.schema.auth_schema import (
     DonorSignInResponse,
     SignUp,
 )
-from app.schema.user_schema import Donor, FindUser, FindUserResult, User
+from app.schema.user_schema import (
+    BloodbankUser,
+    Donor,
+    FindBloodBankUserResult,
+    FindUser,
+    FindUserResult,
+    User,
+)
 from app.services.auth_service import (
     BloodbankAuthService,
     DonorAuthService,
@@ -49,7 +56,7 @@ def add_bloodbank_staff(
     return service.add_staff(user_info)
 
 
-@bloodbank_staff_router.get("/staff", response_model=FindUserResult)
+@bloodbank_staff_router.get("/staff", response_model=FindBloodBankUserResult)
 @inject
 def get_bloodbank_staff_list(
     find_user: FindUser = Depends(),
@@ -59,7 +66,7 @@ def get_bloodbank_staff_list(
     return service.get_list(find_user)
 
 
-@bloodbank_staff_router.get("/staff/{staff_id}", response_model=User)
+@bloodbank_staff_router.get("/staff/{staff_id}", response_model=BloodbankUser)
 @inject
 def get_bloodbank_staff(
     staff_id: str,

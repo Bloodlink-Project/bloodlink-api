@@ -64,12 +64,35 @@ class DonationStatus(str, Enum):
     STORED = "stored"
     TESTED = "tested"
     QUARANTINED = "quarantined"
-    RESERVED = "reserved"
-    TRANSFERRED = "transferred"
     USED = "used"
     EXPIRED = "expired"
+    RESERVED = "reserved"
+    TRANSFERRED = "transferred"
+
 
 class NotificatonStatus(str, Enum):
     PENDING = "Pending"
     SENT = "Sent"
     FAILED = "Failed"
+
+
+class EntityType(str, Enum):
+    BLOODBANK = "bloodbank"
+    COLLECTION_CENTER = "collection_center"
+    HOSPITAL = "hospital"
+
+
+class MovementStatus(str, Enum):
+    INITIATED = "initiated"  # Movement created
+    SENDER_PENDING = "sender_pending"  # Waiting for sender confirmation
+    READY_FOR_PICKUP = "ready"  # Sender confirmed, waiting for carrier
+    IN_TRANSIT = "in_transit"  # Carrier picked up
+    READY_FOR_RECEIVE = "arrived"  # Carrier delivered, waiting for receiver
+    COMPLETED = "completed"  # Receiver confirmed
+    CANCELLED = "cancelled"  # Movement cancelled
+    REJECTED = "rejected"  # Receiver rejected
+
+
+class MovementType(str, Enum):
+    DONATION = "donation"
+    BLOOD_UNIT = "blood_unit"

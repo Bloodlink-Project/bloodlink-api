@@ -7,7 +7,9 @@ from sqlalchemy import Enum as SQLAlchemyEnum
 from sqlmodel import Field, Relationship
 
 from app.model.base_model import BaseModel
-from app.model.enums import BloodUnitStatus, ComponentType
+from app.model.enums import BloodUnitStatus, ComponentType, EntityType
+from app.model.movement import BloodUnitMovement
+from app.schema.region_schema import Region
 
 if TYPE_CHECKING:
     from app.model.hospital import Hospital
@@ -44,10 +46,22 @@ class BloodUnit(BaseModel, table=True):
     )
     expiry_date: datetime = Field(...)
 
-    # hospital_id = null for units that are stored in blood bank
-    hospital_id: Optional[uuid.UUID] = Field(
+    current_location_type: EntityType = Field(
+        default=None,
+        sa_column=Column(
+            SQLAlchemyEnum(
+                EntityType,
+                values_callable=lambda x: [e.value for e in x],
+            )
+        ),
+    )
+    current_bloodbank_id: Optional[uuid.UUID] = Field(
+        default=None, foreign_key="regions.id", nullable=True
+    )
+    current_hospital_id: Optional[uuid.UUID] = Field(
         default=None, foreign_key="hospitals.id", nullable=True
     )
+
     response_id: Optional[uuid.UUID] = Field(
         default=None, foreign_key="blood_responses.id", nullable=True
     )
@@ -56,7 +70,9 @@ class BloodUnit(BaseModel, table=True):
     )
     donation_id: uuid.UUID = Field(..., foreign_key="donations.id")
 
-    hospital: Optional["Hospital"] = Relationship(back_populates="units")
+    current_hospital: Optional["Hospital"] = Relationship(back_populates="units")
+    current_bloodbank: Optional["Region"] = Relationship(back_populates="units")
     response: Optional["BloodResponse"] = Relationship(back_populates="units")
     donation: "Donation" = Relationship(back_populates="units")
     transfusion: Optional["Transfusion"] = Relationship(back_populates="units")
+    movements: list["BloodUnitMovement"] = Relationship(back_populates="unit")

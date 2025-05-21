@@ -16,6 +16,7 @@ from app.repository.blood_test_repository import (
 )
 from app.repository.blood_unit_repository import BloodUnitRepository
 from app.repository.collection_center_repository import CollectionCenterRepository
+from app.repository.region_repository import RegionRepository
 from app.repository.hospital_repository import HospitalRepository
 from app.repository.role_repository import (
     BloodbankRoleRepository,
@@ -40,6 +41,7 @@ from app.services.blood_unit_service import BloodUnitService
 from app.services.collection_center_service import CollectionCenterService
 from app.services.hospital_service import HospitalService
 from app.services.patient_service import PatientService
+from app.services.region_service import RegionService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 from app.services.transfusion_service import TransfusionService
 from app.services.user_service import UserService
@@ -50,6 +52,7 @@ class Container(containers.DeclarativeContainer):
         modules=[
             "app.api.v1.endpoints.auth",
             "app.api.v1.endpoints.user",
+            "app.api.v1.endpoints.region",
             "app.api.v1.endpoints.hospital",
             "app.api.v1.endpoints.hospital_staff",
             "app.api.v1.endpoints.role",
@@ -77,6 +80,9 @@ class Container(containers.DeclarativeContainer):
     )
     donor_user_repository = providers.Factory(
         DonorUserRepository, session_factory=db.provided.session
+    )
+    region_repository = providers.Factory(
+        RegionRepository, session_factory=db.provided.session
     )
     hospital_repository = providers.Factory(
         HospitalRepository,
@@ -138,6 +144,9 @@ class Container(containers.DeclarativeContainer):
     )
     donor_user_service = providers.Factory(
         UserService, user_repository=donor_user_repository
+    )
+    region_service = providers.Factory(
+        RegionService, region_repository=region_repository
     )
     bloodbank_role_service = providers.Factory(
         BloodbankRoleService, role_repository=bloodbank_role_repository

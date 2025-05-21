@@ -1,13 +1,17 @@
 from fastapi import APIRouter
 
 from app.api.v1.endpoints.auth import router as auth_router, bloodbank_staff_router
+from app.api.v1.endpoints.region import router as region_router
 from app.api.v1.endpoints.blood_request import router as blood_request_router
 from app.api.v1.endpoints.blood_test import blood_test_router, blood_test_type_router
 from app.api.v1.endpoints.role import router as role_router
 from app.api.v1.endpoints.hospital import router as hospital_router
 from app.api.v1.endpoints.hospital_staff import router as hospital_staff_router
 from app.api.v1.endpoints.user import router as user_router
-from app.api.v1.endpoints.collection_center import router as collection_center_router
+from app.api.v1.endpoints.collection_center import (
+    public_router as collection_center_public_router,
+    router as collection_center_router,
+)
 from app.api.v1.endpoints.blood_unit import router as blood_unit_router
 from app.api.v1.endpoints.donation import router as donation_router
 from app.api.v1.endpoints.patient import router as patient_router
@@ -22,11 +26,13 @@ router_list = [
     hospital_router,
     hospital_staff_router,
     bloodbank_staff_router,
+    region_router,
     blood_request_router,
     blood_test_type_router,
     blood_test_router,
     blood_unit_router,
     user_router,
+    collection_center_public_router,
     collection_center_router,
     donation_router,
     patient_router,

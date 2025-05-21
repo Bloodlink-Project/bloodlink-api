@@ -3,14 +3,19 @@ from uuid import UUID
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 from pydantic import BaseModel, ConfigDict
 
+from app.model.region import Region
+from app.schema.user_schema import BaseUser
+
 
 class CollectionCenterBase(BaseModel):
+    id: Optional[UUID]
     name: str
     location: str
     contact: str
     latitude: float
     longitude: float
     manager_id: UUID
+    region_id: UUID
     is_active: bool = True
     opens_at: str | None = None
     closes_at: str | None = None
@@ -18,14 +23,26 @@ class CollectionCenterBase(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class CollectionCenterCreate(CollectionCenterBase):
-    pass
+class CollectionCenterCreate(BaseModel):
+    name: str
+    location: str
+    contact: str
+    latitude: float
+    longitude: float
+    manager_id: UUID
+    region_id: UUID
+    is_active: bool = True
+    opens_at: str | None = None
+    closes_at: str | None = None
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class CollectionCenterUpdate(BaseModel):
     name: Optional[str] = None
     location: Optional[str] = None
     manager_id: Optional[UUID] = None
+    region_id: Optional[UUID] = None
     contact: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
@@ -37,14 +54,16 @@ class CollectionCenterUpdate(BaseModel):
 
 
 class CollectionCenterRead(ModelBaseInfo, CollectionCenterBase):
-    pass
+    manager: Optional["BaseUser"] = None
+    region: Optional["Region"] = None
 
 
 class FindCollectionCenter(FindBase):
     name__eq: Optional[str] = None
     name__like: Optional[str] = None
     location__like: Optional[str] = None
-    manager_id: Optional[UUID] = None
+    manager_id__eq: Optional[UUID] = None
+    region_id__eq: Optional[UUID] = None
     contact__like: Optional[str] = None
     latitude__gt: Optional[float] = None
     latitude__lt: Optional[float] = None
