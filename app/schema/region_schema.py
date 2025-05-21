@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict
 from app.schema.base_schema import FindBase
 
 from app.schema.collection_center import CollectionCenterBase as CollectionCenter
-from app.schema.user_schema import BloodbankUser
+from app.schema.user_schema import BaseUser, BloodbankUser
 
 
 class RegionBase(BaseModel):
@@ -19,9 +19,6 @@ class RegionBase(BaseModel):
     phone_number: str
     address: str
     director_id: Optional[uuid.UUID] = None
-    director: Optional["BloodbankUser"] = None
-    collection_centers: Optional[list["CollectionCenter"]] = None
-    staff: Optional[list["BloodbankUser"]] = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -52,6 +49,10 @@ class RegionUpdate(BaseModel):
 
 class Region(RegionBase):
     """Schema for Region model."""
+
+    director: Optional["BaseUser"] = None
+    collection_centers: Optional[list["CollectionCenter"]] = None
+    staff: Optional[list["BaseUser"]] = None
 
 
 class FindRegion(FindBase):

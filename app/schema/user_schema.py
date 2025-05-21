@@ -160,3 +160,8 @@ class FindDonorResult(BaseModel):
 class FindUserResult(BaseModel):
     items: Optional[List[User]]
     search_options: Optional[SearchOptions]
+
+
+class FindBloodBankUserResult(BaseModel):
+    items: Optional[List[BloodbankUser]]
+    search_options: Optional[SearchOptions]

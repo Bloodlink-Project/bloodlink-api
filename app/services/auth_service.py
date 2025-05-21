@@ -144,6 +144,7 @@ class BloodbankAuthService(BaseAuthService):
             user_token=user_token,
         )
         staff.is_active = True
+        print(staff, "<<<")
         created_user = self.user_repository.create(staff)
         try:
             send_registration_email(

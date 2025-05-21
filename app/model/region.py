@@ -43,4 +43,8 @@ class Region(BaseModel, table=True):
         back_populates="current_bloodbank"
     )
 
-    eagers: ClassVar[list] = ["director", "collection_centers", "staff"]
+    eagers: ClassVar[list] = [
+        "director",
+        "collection_centers",
+        "staff",
+    ]
