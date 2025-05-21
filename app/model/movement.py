@@ -202,9 +202,6 @@ class BloodUnitMovement(EntityMovementBase, table=True):
         sa_relationship_kwargs={"foreign_keys": "[BloodUnitMovement.to_hospital_id]"}
     )
 
-    to_hospital: Optional["Hospital"] = Relationship(
-        sa_relationship_kwargs={"foreign_keys": "[BloodUnitMovement.to_hospital_id]"}
-    )
     sender_confirmed_by: Optional["BloodbankUser"] = Relationship(
         sa_relationship_kwargs={
             "foreign_keys": "[BloodUnitMovement.sender_confirmed_by_id]"
@@ -228,7 +225,6 @@ class BloodUnitMovement(EntityMovementBase, table=True):
     eagers: ClassVar[list] = [
         "blood_unit",
         "requested_by",
-        "processed_by",
         "sender_confirmed_by",
         "receiver_confirmed_by",
         "receiver_hospital_confirmed_by",

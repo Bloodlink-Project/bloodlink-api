@@ -66,7 +66,7 @@ def update_donation(
 
 @router.put("/{id}", response_model=DonationRead)
 @inject
-def whole_update_blood_unit(
+def whole_update_donation(
     id: UUID,
     schema: DonationUpdate,
     service: DonationService = Depends(Provide[Container.donation_service]),
