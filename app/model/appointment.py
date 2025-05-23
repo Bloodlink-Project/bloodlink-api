@@ -1,6 +1,6 @@
 from datetime import datetime
 import uuid
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 from sqlmodel import Field, Relationship
 from app.model.base_model import BaseModel
 
@@ -17,3 +17,5 @@ class Appointment(BaseModel, table=True):
     notes: str | None = Field(default=None, max_length=500)
     donor: "DonorUser" = Relationship(back_populates=None)
     collection_center: "CollectionCenter" = Relationship(back_populates=None)
+
+    eagers: ClassVar[list] = ["collection_center", "donor"]

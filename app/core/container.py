@@ -1,7 +1,9 @@
+from app.repository.appointment_repository import AppointmentRepository
 from app.repository.donation_repository import DonationRepository
 from app.repository.form_repository import FormAnswerRepository, FormQuestionRepository
 from app.repository.patient_repository import PatientRepository
 from app.repository.transfusion_repository import TransfusionRepository
+from app.services.appointment_service import AppointmentService
 from app.services.donation_service import DonationService
 from dependency_injector import containers, providers
 
@@ -68,6 +70,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.transfusion",
             "app.api.v1.endpoints.fhir",
             "app.api.v1.endpoints.form",
+            "app.api.v1.endpoints.appointment",
             "app.core.dependencies",
         ]
     )
@@ -131,6 +134,9 @@ class Container(containers.DeclarativeContainer):
     )
     form_answer_repository = providers.Factory(
         FormAnswerRepository, session_factory=db.provided.session
+    )
+    appointment_repository = providers.Factory(
+        AppointmentRepository, session_factory=db.provided.session
     )
 
     # ================================== Services ====================================
@@ -205,4 +211,8 @@ class Container(containers.DeclarativeContainer):
     form_answer_service = providers.Factory(
         FormAnswerService,
         form_answer_reporitory=form_answer_repository,
+    )
+    appointment_service = providers.Factory(
+        AppointmentService,
+        appointment_repository=appointment_repository,
     )
