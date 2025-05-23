@@ -23,7 +23,7 @@ from app.core.container import Container
 router = APIRouter(
     prefix="/form",
     tags=["Form"],
-    # dependencies=[Depends(JWTBearer())],
+    dependencies=[Depends(JWTBearer())],
 )
 
 
