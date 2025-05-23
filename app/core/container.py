@@ -1,4 +1,5 @@
 from app.repository.donation_repository import DonationRepository
+from app.repository.form_repository import FormAnswerRepository, FormQuestionRepository
 from app.repository.patient_repository import PatientRepository
 from app.repository.transfusion_repository import TransfusionRepository
 from app.services.donation_service import DonationService
@@ -44,6 +45,8 @@ from app.services.patient_service import PatientService
 from app.services.region_service import RegionService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 from app.services.transfusion_service import TransfusionService
+from app.services.transfusion_service import TransfusionService
+from app.services.form_service import FormAnswerService, FormQuestionService
 from app.services.user_service import UserService
 
 
@@ -64,6 +67,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.patient",
             "app.api.v1.endpoints.transfusion",
             "app.api.v1.endpoints.fhir",
+            "app.api.v1.endpoints.form",
             "app.core.dependencies",
         ]
     )
@@ -121,6 +125,12 @@ class Container(containers.DeclarativeContainer):
     )
     transfusion_repository = providers.Factory(
         TransfusionRepository, session_factory=db.provided.session
+    )
+    form_question_repository = providers.Factory(
+        FormQuestionRepository, session_factory=db.provided.session
+    )
+    form_answer_repository = providers.Factory(
+        FormAnswerRepository, session_factory=db.provided.session
     )
 
     # ================================== Services ====================================
@@ -187,4 +197,12 @@ class Container(containers.DeclarativeContainer):
     )
     transfusion_service = providers.Factory(
         TransfusionService, transfusion_repository=transfusion_repository
+    )
+    form_question_service = providers.Factory(
+        FormQuestionService,
+        form_question_reporitory=form_question_repository,
+    )
+    form_answer_service = providers.Factory(
+        FormAnswerService,
+        form_answer_reporitory=form_answer_repository,
     )
