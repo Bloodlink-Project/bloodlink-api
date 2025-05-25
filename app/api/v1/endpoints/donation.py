@@ -1,10 +1,9 @@
-from typing import List
 from uuid import UUID
 from fastapi import APIRouter, Depends
 from dependency_injector.wiring import Provide
 from app.core.container import Container
 from app.core.middleware import inject
-from app.core.dependencies import get_current_super_user
+from app.core.dependencies import get_current_super_user, get_current_user
 from app.schema.donation import (
     DonationCreate,
     DonationUpdate,
@@ -28,7 +27,7 @@ router = APIRouter(
 def create_donation(
     schema: DonationCreate,
     service: DonationService = Depends(Provide[Container.donation_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ) -> DonationRead:
     return service.add(schema)
 
@@ -38,7 +37,7 @@ def create_donation(
 def get_donation(
     id: UUID,
     service: DonationService = Depends(Provide[Container.donation_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ) -> DonationRead:
     return service.get_by_id(id)
 
@@ -48,7 +47,7 @@ def get_donation(
 def get_all_donations(
     search_params: FindDonation = Depends(),
     service: DonationService = Depends(Provide[Container.donation_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ) -> FindDonationResult:
     return service.get_list(search_params)
 
@@ -59,7 +58,7 @@ def update_donation(
     id: UUID,
     schema: DonationUpdate,
     service: DonationService = Depends(Provide[Container.donation_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ) -> DonationRead:
     return service.patch(id, schema)
 
@@ -70,7 +69,7 @@ def whole_update_donation(
     id: UUID,
     schema: DonationUpdate,
     service: DonationService = Depends(Provide[Container.donation_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ) -> DonationRead:
     return service.put_update(id, schema)
 
@@ -80,6 +79,6 @@ def whole_update_donation(
 def delete_donation(
     id: UUID,
     service: DonationService = Depends(Provide[Container.donation_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ) -> None:
     service.remove_by_id(id)

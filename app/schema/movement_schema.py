@@ -1,9 +1,14 @@
 """Movement schema module."""
 
+from datetime import datetime
 from typing import Optional
 import uuid
 from pydantic import BaseModel, ConfigDict
 from app.model.enums import EntityType, MovementStatus
+from app.schema.collection_center import CollectionCenterBase
+from app.schema.donation import DonationBase
+from app.schema.region_schema import RegionBase
+from app.schema.user_schema import BaseUser
 
 
 class MovementCreate(BaseModel):
@@ -17,19 +22,12 @@ class MovementCreate(BaseModel):
     to_hospital_id: Optional[uuid.UUID] = None
 
     requested_by_id: uuid.UUID
-    tracking_id: Optional[uuid.UUID] = uuid.uuid4()
+    carrier_id: Optional[uuid.UUID] = None
+    tracking_id: Optional[uuid.UUID] = None
 
     notes: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
-
-
-class DonationMovementCreate(MovementCreate):
-    donation_id: uuid.UUID
-
-
-class BloodUnitMovementCreate(MovementCreate):
-    blood_unit_id: uuid.UUID
 
 
 class MovementUpdate(BaseModel):
@@ -37,11 +35,87 @@ class MovementUpdate(BaseModel):
     status: Optional[MovementStatus] = None
 
 
-class MovementConfirm(BaseModel):
-    confirmed_by_id: uuid.UUID
-    notes: Optional[str] = None
+class AssignCarrier(BaseModel):
+    carrier_id: uuid.UUID
 
 
 class MovementCancel(BaseModel):
     cancelled_by_id: uuid.UUID
     notes: Optional[str] = None
+
+
+# Donation movement
+class DonationMovementCreate(MovementCreate):
+    donation_id: uuid.UUID
+
+
+class DonationMovement(BaseModel):
+    id: uuid.UUID
+    from_type: EntityType
+    from_collection_center_id: Optional[uuid.UUID] = None
+    from_bloodbank_id: Optional[uuid.UUID] = None
+
+    to_type: EntityType
+    to_collection_center_id: Optional[uuid.UUID] = None
+    to_bloodbank_id: Optional[uuid.UUID] = None
+
+    status: MovementStatus
+    completed_at: Optional[uuid.UUID] = None
+
+    requested_by_id: uuid.UUID
+
+    sender_confirmed: bool
+    sender_confirmed_at: Optional[datetime] = None
+    sender_confirmed_by_id: Optional[uuid.UUID] = None
+
+    carrier_confirmed_pickup: bool
+    carrier_confirmed_pickup_at: Optional[datetime] = None
+    carrier_confirmed_delivery: bool
+    carrier_confirmed_delivery_at: Optional[datetime] = None
+    carrier_id: Optional[uuid.UUID] = None
+
+    receiver_confirmed: bool
+    receiver_confirmed_at: Optional[datetime] = None
+    receiver_confirmed_by_id: Optional[uuid.UUID] = None
+
+    # relations
+    donation: DonationBase
+    from_collection_center: Optional[CollectionCenterBase] = None
+    from_bloodbank: Optional[RegionBase] = None
+
+    to_collection_center: Optional[CollectionCenterBase] = None
+    to_bloodbank: Optional[RegionBase] = None
+
+    requested_by: BaseUser
+
+    sender_confirmed_by: Optional[BaseUser] = None
+    receiver_confirmed_by: Optional[BaseUser] = None
+    carrier: Optional[BaseUser] = None
+
+    receiver_confirmed: bool
+    tracking_id: uuid.UUID
+
+    notes: Optional[str] = None
+
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class FindMovement(BaseModel):
+    donation_id__eq: Optional[uuid.UUID] = None
+    tracking_id__eq: Optional[uuid.UUID] = None
+    carrier_id__eq: Optional[uuid.UUID] = None
+    status__eq: Optional[MovementStatus] = None
+
+
+class FindDonationMovementResult(BaseModel):
+    items: Optional[list[DonationMovement]]
+    search_options: Optional[dict] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+# Blood unit movement
+class BloodUnitMovementCreate(MovementCreate):
+    blood_unit_id: uuid.UUID

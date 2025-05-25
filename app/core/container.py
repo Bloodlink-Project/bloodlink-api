@@ -1,4 +1,8 @@
 from app.repository.donation_repository import DonationRepository
+from app.repository.movement_repository import (
+    BloodUnitMovementRepository,
+    DonationMovementRepository,
+)
 from app.repository.patient_repository import PatientRepository
 from app.repository.transfusion_repository import TransfusionRepository
 from app.services.donation_service import DonationService
@@ -40,6 +44,10 @@ from app.services.blood_test_service import BloodTestService, BloodTestTypeServi
 from app.services.blood_unit_service import BloodUnitService
 from app.services.collection_center_service import CollectionCenterService
 from app.services.hospital_service import HospitalService
+from app.services.movement_service import (
+    BloodUnitMovementService,
+    DonationMovementService,
+)
 from app.services.patient_service import PatientService
 from app.services.region_service import RegionService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
@@ -61,6 +69,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.blood_unit",
             "app.api.v1.endpoints.collection_center",
             "app.api.v1.endpoints.donation",
+            "app.api.v1.endpoints.donation_movement",
             "app.api.v1.endpoints.patient",
             "app.api.v1.endpoints.transfusion",
             "app.api.v1.endpoints.fhir",
@@ -121,6 +130,12 @@ class Container(containers.DeclarativeContainer):
     )
     transfusion_repository = providers.Factory(
         TransfusionRepository, session_factory=db.provided.session
+    )
+    donation_movement_repository = providers.Factory(
+        DonationMovementRepository, session_factory=db.provided.session
+    )
+    blood_unit_movement_repository = providers.Factory(
+        BloodUnitMovementRepository, session_factory=db.provided.session
     )
 
     # ================================== Services ====================================
@@ -187,4 +202,12 @@ class Container(containers.DeclarativeContainer):
     )
     transfusion_service = providers.Factory(
         TransfusionService, transfusion_repository=transfusion_repository
+    )
+    donation_movement_service = providers.Factory(
+        DonationMovementService,
+        movement_repository=donation_movement_repository,
+    )
+    blood_unit_movement_service = providers.Factory(
+        BloodUnitMovementService,
+        movement_repository=blood_unit_movement_repository,
     )

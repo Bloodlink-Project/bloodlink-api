@@ -6,7 +6,7 @@ from app.model.enums import HospitalAccountStatus
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 
-class BaseHospital(BaseModel):
+class HospitalBase(BaseModel):
     name: str | None = Field(default=None, max_length=255)
     license_document: str | None = Field(default=None, max_length=500)
     location: str | None = Field(default=None, max_length=255)
@@ -16,7 +16,7 @@ class BaseHospital(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class Hospital(ModelBaseInfo, BaseHospital):
+class Hospital(ModelBaseInfo, HospitalBase):
     pass
 
 
