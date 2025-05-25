@@ -60,7 +60,7 @@ class DonationMovement(BaseModel):
     to_bloodbank_id: Optional[uuid.UUID] = None
 
     status: MovementStatus
-    completed_at: Optional[uuid.UUID] = None
+    completed_at: Optional[datetime] = None
 
     requested_by_id: uuid.UUID
 
@@ -92,7 +92,6 @@ class DonationMovement(BaseModel):
     receiver_confirmed_by: Optional[BaseUser] = None
     carrier: Optional[BaseUser] = None
 
-    receiver_confirmed: bool
     tracking_id: uuid.UUID
 
     notes: Optional[str] = None

@@ -38,7 +38,7 @@ def create(
 @inject
 def get_donation(
     id: UUID,
-    service: DonationMovementCreate = Depends(
+    service: DonationMovementService = Depends(
         Provide[Container.donation_movement_service]
     ),
     current_user: User = Depends(get_current_user),
