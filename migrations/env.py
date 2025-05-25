@@ -27,6 +27,7 @@ from app.model.campaign import Campaign
 from app.model.patient import Patient
 from app.model.region import Region
 from app.model.movement import BloodUnitMovement, DonationMovement
+from app.model.form import FormQuestion, FormAnswer
 
 cmd_kwargs = context.get_x_argument(as_dictionary=True)
 if "ENV" in cmd_kwargs:

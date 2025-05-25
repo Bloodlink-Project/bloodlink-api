@@ -1,10 +1,13 @@
+from app.repository.appointment_repository import AppointmentRepository
 from app.repository.donation_repository import DonationRepository
 from app.repository.movement_repository import (
     BloodUnitMovementRepository,
     DonationMovementRepository,
 )
+from app.repository.form_repository import FormAnswerRepository, FormQuestionRepository
 from app.repository.patient_repository import PatientRepository
 from app.repository.transfusion_repository import TransfusionRepository
+from app.services.appointment_service import AppointmentService
 from app.services.donation_service import DonationService
 from dependency_injector import containers, providers
 
@@ -52,6 +55,8 @@ from app.services.patient_service import PatientService
 from app.services.region_service import RegionService
 from app.services.role_service import BloodbankRoleService, HospitalRoleService
 from app.services.transfusion_service import TransfusionService
+from app.services.transfusion_service import TransfusionService
+from app.services.form_service import FormAnswerService, FormQuestionService
 from app.services.user_service import UserService
 
 
@@ -73,6 +78,8 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.patient",
             "app.api.v1.endpoints.transfusion",
             "app.api.v1.endpoints.fhir",
+            "app.api.v1.endpoints.form",
+            "app.api.v1.endpoints.appointment",
             "app.core.dependencies",
         ]
     )
@@ -136,6 +143,15 @@ class Container(containers.DeclarativeContainer):
     )
     blood_unit_movement_repository = providers.Factory(
         BloodUnitMovementRepository, session_factory=db.provided.session
+    )
+    form_question_repository = providers.Factory(
+        FormQuestionRepository, session_factory=db.provided.session
+    )
+    form_answer_repository = providers.Factory(
+        FormAnswerRepository, session_factory=db.provided.session
+    )
+    appointment_repository = providers.Factory(
+        AppointmentRepository, session_factory=db.provided.session
     )
 
     # ================================== Services ====================================
@@ -210,4 +226,16 @@ class Container(containers.DeclarativeContainer):
     blood_unit_movement_service = providers.Factory(
         BloodUnitMovementService,
         movement_repository=blood_unit_movement_repository,
+    )
+    form_question_service = providers.Factory(
+        FormQuestionService,
+        form_question_reporitory=form_question_repository,
+    )
+    form_answer_service = providers.Factory(
+        FormAnswerService,
+        form_answer_reporitory=form_answer_repository,
+    )
+    appointment_service = providers.Factory(
+        AppointmentService,
+        appointment_repository=appointment_repository,
     )
