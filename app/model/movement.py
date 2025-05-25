@@ -134,6 +134,14 @@ class DonationMovement(EntityMovementBase, table=True):
     from_bloodbank: Optional["Region"] = Relationship(
         sa_relationship_kwargs={"foreign_keys": "[DonationMovement.from_bloodbank_id]"}
     )
+    to_collection_center: Optional["CollectionCenter"] = Relationship(
+        sa_relationship_kwargs={
+            "foreign_keys": "[DonationMovement.to_collection_center_id]"
+        }
+    )
+    to_bloodbank: Optional["Region"] = Relationship(
+        sa_relationship_kwargs={"foreign_keys": "[DonationMovement.to_bloodbank_id]"}
+    )
     requested_by: "BloodbankUser" = Relationship(
         sa_relationship_kwargs={"foreign_keys": "[DonationMovement.requested_by_id]"}
     )
@@ -153,6 +161,10 @@ class DonationMovement(EntityMovementBase, table=True):
 
     eagers: ClassVar[list] = [
         "donation",
+        "from_collection_center",
+        "from_bloodbank",
+        "to_collection_center",
+        "to_bloodbank",
         "requested_by",
         "sender_confirmed_by",
         "receiver_confirmed_by",

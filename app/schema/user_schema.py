@@ -118,6 +118,35 @@ class Donor(ModelBaseInfo):
     model_config = ConfigDict(from_attributes=True)
 
 
+class CombinedUser(BaseModel):
+    id: Optional[uuid.UUID] = None
+    email: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    is_active: Optional[bool] = None
+    is_superuser: Optional[bool] = None
+    is_contact_person: Optional[bool] = None
+
+    gender: Optional[str] = None
+    date_of_birth: Optional[datetime] = None
+    phone_number: Optional[str] = None
+
+    blood_group: Optional[BloodGroup] = None
+    last_donation_date: Optional[datetime] = None
+    is_eligible: Optional[bool] = None
+
+    role: Optional[Union[BloodbankRole, HospitalRole]] = None
+    region: Optional[Region] = None
+    collection_center: Optional[CollectionCenter] = None
+    managed_region: Optional[Region] = None
+    managed_collection_center: Optional[CollectionCenter] = None
+    administered_transfusions: Optional[List[Transfusion]] = None
+    hospital: Optional[Hospital] = None
+    patient: Optional[Patient] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class FindUser(FindBase):
     email__eq: Optional[str] = None
     first_name__like: Optional[str] = None

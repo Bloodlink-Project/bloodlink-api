@@ -17,6 +17,7 @@ from app.api.v1.endpoints.donation import router as donation_router
 from app.api.v1.endpoints.patient import router as patient_router
 from app.api.v1.endpoints.transfusion import router as transfusion_router
 from app.api.v1.endpoints.fhir import router as fhir_router
+from app.api.v1.endpoints.donation_movement import router as donation_movement_router
 from app.api.v1.endpoints.form import router as form_router
 from app.api.v1.endpoints.appointment import router as appointment_router
 
@@ -39,6 +40,7 @@ router_list = [
     donation_router,
     patient_router,
     transfusion_router,
+    donation_movement_router,
     form_router,
     appointment_router,
 ]

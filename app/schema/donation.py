@@ -12,6 +12,7 @@ from app.schema.user_schema import DonorPlain
 
 
 class DonationBase(BaseModel):
+    id: UUID
     blood_group: BloodGroup
     quantity: int
     collection_date: datetime
@@ -22,8 +23,15 @@ class DonationBase(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class DonationCreate(DonationBase):
-    pass
+class DonationCreate(BaseModel):
+    blood_group: BloodGroup
+    quantity: int
+    collection_date: datetime
+    status: DonationStatus = DonationStatus.STORED
+    donor_id: UUID
+    collection_center_id: Optional[UUID] = None
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class DonationUpdate(BaseModel):
@@ -53,6 +61,7 @@ class FindDonation(FindBase):
     collection_date__lt: Optional[datetime] = None
     quantity__gt: Optional[int] = None
     quantity__lt: Optional[int] = None
+    id__in: Optional[str] = None
 
 
 class FindDonationResult(BaseModel):

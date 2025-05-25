@@ -2,7 +2,7 @@ from dependency_injector.wiring import Provide
 from fastapi import APIRouter, Depends
 
 from app.core.container import Container
-from app.core.dependencies import get_current_active_user, get_current_super_user
+from app.core.dependencies import get_current_active_user, get_current_user
 from app.core.exceptions import NotFoundError
 from app.core.middleware import inject
 from app.core.security import JWTBearer
@@ -20,10 +20,10 @@ from app.schema.auth_schema import (
 )
 from app.schema.user_schema import (
     BloodbankUser,
+    CombinedUser,
     Donor,
     FindBloodBankUserResult,
     FindUser,
-    FindUserResult,
     User,
 )
 from app.services.auth_service import (
@@ -51,7 +51,7 @@ bloodbank_staff_router = APIRouter(
 def add_bloodbank_staff(
     user_info: BloodbankUserCreate,
     service: BloodbankAuthService = Depends(Provide[Container.bloodbank_auth_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     return service.add_staff(user_info)
 
@@ -61,7 +61,7 @@ def add_bloodbank_staff(
 def get_bloodbank_staff_list(
     find_user: FindUser = Depends(),
     service: UserService = Depends(Provide[Container.bloodbank_user_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     return service.get_list(find_user)
 
@@ -71,7 +71,7 @@ def get_bloodbank_staff_list(
 def get_bloodbank_staff(
     staff_id: str,
     service: UserService = Depends(Provide[Container.bloodbank_user_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     return service.get_by_id(staff_id)
 
@@ -82,7 +82,7 @@ def update_bloodbank_staff(
     staff_id: str,
     user_info: BloodbankUserUpdate,
     service: UserService = Depends(Provide[Container.bloodbank_user_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     return service.patch(staff_id, user_info)
 
@@ -92,7 +92,7 @@ def update_bloodbank_staff(
 def remove_bloodbank_staff(
     staff_id: str,
     service: UserService = Depends(Provide[Container.bloodbank_user_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     return service.remove_by_id(staff_id)
 
@@ -184,7 +184,7 @@ def donor_sign_up(
     return service.sign_up(user_info)
 
 
-@router.get("/me", response_model=User)
+@router.get("/me", response_model=CombinedUser)
 @inject
-def get_me(current_user: User = Depends(get_current_active_user)):
+def get_me(current_user: CombinedUser = Depends(get_current_active_user)):
     return current_user

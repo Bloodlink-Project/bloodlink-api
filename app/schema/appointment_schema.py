@@ -20,21 +20,23 @@ class AppointmentBase(BaseModel):
     scheduled_time: datetime
     notes: Optional[str] = Field(default=None, max_length=500)
 
+
 class AppointmentCreate(AppointmentBase):
     pass
+
 
 class AppointmentRead(AppointmentBase):
     id: UUID
     donor: Optional[DonorPlain] = None
     collection_center: Optional[CollectionCenter] = None
 
-    class Config:
-        orm_mode = True
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
+
 
 class AppointmentList(BaseModel):
     items: list[AppointmentRead]
     search_options: dict
+
 
 class AppointmentUpdate(BaseModel):
     donor_id: Optional[UUID] = None
@@ -43,6 +45,7 @@ class AppointmentUpdate(BaseModel):
     notes: Optional[str] = Field(default=None, max_length=500)
 
     model_config = ConfigDict(from_attributes=True)
+
 
 class AppointmentFilter(BaseModel):
     donor_id: Optional[UUID] = None
