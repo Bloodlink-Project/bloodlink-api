@@ -3,6 +3,7 @@ from typing import Optional
 from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
+from app.schema.donation import DonationBase
 
 
 class BloodTestTypeBase(BaseModel):
@@ -47,7 +48,8 @@ class BloodTestBase(BaseModel):
 
 
 class BloodTest(ModelBaseInfo, BloodTestBase):
-    pass
+    test_type: BloodTestTypeBase
+    donation: DonationBase
 
 
 class BloodTestCreate(BloodTestBase):
