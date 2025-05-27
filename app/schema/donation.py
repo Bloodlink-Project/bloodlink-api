@@ -2,11 +2,12 @@ from datetime import datetime
 from typing import Optional, List
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict
+from sqlmodel import Field
+from app.model.blood_test import BloodTest
+from app.model.blood_unit import BloodUnit
 from app.model.enums import BloodGroup, DonationStatus
 from app.model.movement import DonationMovement
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
-from app.schema.blood_unit_schema import FindBloodUnit
-from app.schema.blood_test_schema import FindBloodTestType
 from app.schema.collection_center import CollectionCenterBase as CollectionCenter
 from app.schema.user_schema import DonorPlain
 
@@ -47,9 +48,9 @@ class DonationUpdate(BaseModel):
 class DonationRead(ModelBaseInfo, DonationBase):
     donor: Optional[DonorPlain] = None
     collection_center: Optional[CollectionCenter] = None
-    units: List[FindBloodUnit] = []
-    blood_tests: List[FindBloodTestType] = []
-    movements: List[DonationMovement] = []
+    units: List[BloodUnit] = Field(default_factory=list)
+    blood_tests: List[BloodTest] = Field(default_factory=list)
+    movements: List[DonationMovement] = Field(default_factory=list)
 
 
 class FindDonation(FindBase):
