@@ -5,7 +5,7 @@ from uuid import UUID
 
 from sqlmodel import Session
 from sqlalchemy.orm import joinedload
-from app.model.enums import MovementStatus
+from app.model.enums import EntityType, MovementStatus
 from app.model.movement import DonationMovement, BloodUnitMovement
 from app.repository.base_repository import BaseRepository
 from app.util.query_builder import dict_to_sqlalchemy_filter_options
@@ -85,8 +85,9 @@ class DonationMovementRepository(BaseRepository):
 
     def receiver_confirmation(self, tracking_id: UUID, confirmed_by_id: UUID):
         with self.session_factory() as session:
-            movements = (
-                session.query(DonationMovement).filter_by(tracking_id=tracking_id).all()
+            query = session.query(DonationMovement).filter_by(tracking_id=tracking_id)
+            movements: list[DonationMovement] = query.options(
+                joinedload(getattr(DonationMovement, "donation"))
             )
 
             if not movements:
@@ -97,6 +98,15 @@ class DonationMovementRepository(BaseRepository):
                 movement.receiver_confirmed_at = datetime.utcnow()
                 movement.receiver_confirmed_by_id = confirmed_by_id
                 movement.status = MovementStatus.COMPLETED
+
+                if movement.to_type == EntityType.BLOODBANK:
+                    movement.donation.current_bloodbank_id = movement.to_bloodbank_id
+                    movement.donation.current_location_type = movement.to_type
+                elif movement.to_type == EntityType.COLLECTION_CENTER:
+                    movement.donation.current_collection_center_id = (
+                        movement.to_collection_center_id
+                    )
+                    movement.donation.current_location_type = movement.to_type
 
             session.commit()
             return movements
@@ -123,6 +133,20 @@ class DonationMovementRepository(BaseRepository):
                     "total_count": total_count,
                 },
             }
+
+    def cancel_movement(self, tracking_id: UUID):
+        with self.session_factory() as session:
+            movements = (
+                session.query(DonationMovement).filter_by(tracking_id=tracking_id).all()
+            )
+
+            if not movements:
+                raise ValueError("No movements found with this tracking ID")
+
+            for movement in movements:
+                movement.status = MovementStatus.CANCELLED
+            session.commit()
+            return movements
 
 
 class BloodUnitMovementRepository(BaseRepository):

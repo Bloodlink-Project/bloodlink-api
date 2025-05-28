@@ -132,3 +132,15 @@ def receiver_confirmation(
     current_user: User = Depends(get_current_user),
 ):
     service.receiver_confirmation(tracking_id, current_user.id)
+
+
+@router.post("/cancel/{tracking_id}")
+@inject
+def cancel_donation(
+    tracking_id: UUID,
+    service: DonationMovementService = Depends(
+        Provide[Container.donation_movement_service]
+    ),
+    current_user: User = Depends(get_current_user),
+):
+    service.cancel_movement(tracking_id)

@@ -106,6 +106,8 @@ class FindMovement(BaseModel):
     tracking_id__eq: Optional[uuid.UUID] = None
     carrier_id__eq: Optional[uuid.UUID] = None
     status__eq: Optional[MovementStatus] = None
+    status__neq: Optional[MovementStatus] = None
+    status__in: Optional[str] = None
 
 
 class FindDonationMovementResult(BaseModel):
