@@ -88,7 +88,7 @@ class DonationMovementRepository(BaseRepository):
             query = session.query(DonationMovement).filter_by(tracking_id=tracking_id)
             movements: list[DonationMovement] = query.options(
                 joinedload(getattr(DonationMovement, "donation"))
-            )
+            ).all()
 
             if not movements:
                 raise ValueError("No movements found with this tracking ID")
