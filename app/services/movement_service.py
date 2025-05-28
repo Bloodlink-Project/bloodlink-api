@@ -30,6 +30,9 @@ class DonationMovementService(BaseService):
     def get_unique_tracking_ids(self, schema):
         return self.movement_repository.get_unique_tracking_ids(schema)
 
+    def cancel_movement(self, tracking_id: UUID):
+        return self.movement_repository.cancel_movement(tracking_id)
+
 
 class BloodUnitMovementService(BaseService):
     def __init__(self, movement_repository):
