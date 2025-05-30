@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from typing import Optional, TYPE_CHECKING
+from typing import Optional, TYPE_CHECKING, ClassVar
 
 from sqlalchemy import Column
 from sqlalchemy import Enum as SQLAlchemyEnum
@@ -76,3 +76,12 @@ class BloodUnit(BaseModel, table=True):
     donation: "Donation" = Relationship(back_populates="units")
     transfusion: Optional["Transfusion"] = Relationship(back_populates="units")
     movements: list["BloodUnitMovement"] = Relationship(back_populates="unit")
+
+    eagers: ClassVar[list] = [
+        "current_hospital",
+        "current_bloodbank",
+        "response",
+        "donation",
+        "transfusion",
+        "movements",
+    ]

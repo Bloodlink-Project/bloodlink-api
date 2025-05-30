@@ -4,7 +4,7 @@ from dependency_injector.wiring import Provide
 from fastapi import APIRouter, Depends
 
 from app.core.container import Container
-from app.core.dependencies import get_current_super_user
+from app.core.dependencies import get_current_user
 from app.core.middleware import inject
 from app.core.security import JWTBearer
 from app.schema.blood_unit_schema import (
@@ -29,7 +29,7 @@ router = APIRouter(
 def get_blood_units(
     find_query: FindBloodUnit = Depends(),
     service: BloodUnitService = Depends(Provide[Container.blood_unit_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Get list of blood units"""
     return service.get_list(find_query)
@@ -40,7 +40,7 @@ def get_blood_units(
 def get_blood_unit(
     id: UUID,
     service: BloodUnitService = Depends(Provide[Container.blood_unit_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Get a specific blood unit by ID"""
     return service.get_by_id(id)
@@ -51,7 +51,7 @@ def get_blood_unit(
 def create_blood_unit(
     blood_unit: BloodUnitCreate,
     service: BloodUnitService = Depends(Provide[Container.blood_unit_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Create a new blood unit"""
     return service.add(blood_unit)
@@ -63,7 +63,7 @@ def update_blood_unit(
     id: UUID,
     blood_unit: BloodUnitUpdate,
     service: BloodUnitService = Depends(Provide[Container.blood_unit_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Update a blood unit"""
     return service.patch(id, blood_unit)
@@ -75,7 +75,7 @@ def whole_update_blood_unit(
     id: UUID,
     blood_unit: BloodUnitCreate,
     service: BloodUnitService = Depends(Provide[Container.blood_unit_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Update a blood unit"""
     return service.put_update(id, blood_unit)
@@ -86,7 +86,7 @@ def whole_update_blood_unit(
 def delete_blood_unit(
     id: UUID,
     service: BloodUnitService = Depends(Provide[Container.blood_unit_service]),
-    current_user: User = Depends(get_current_super_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Delete a blood unit"""
     service.remove_by_id(id)
