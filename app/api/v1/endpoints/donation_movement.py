@@ -9,7 +9,7 @@ from app.schema.movement_schema import (
     DonationMovementCreate,
     DonationMovement,
     FindDonationMovementResult,
-    FindMovement,
+    FindDonationMovement,
 )
 from app.schema.user_schema import User
 from app.core.security import JWTBearer
@@ -52,7 +52,7 @@ def get_donation(
 )
 @inject
 def get_unique_tracking_ids(
-    search_params: FindMovement = Depends(),
+    search_params: FindDonationMovement = Depends(),
     service: DonationMovementService = Depends(
         Provide[Container.donation_movement_service]
     ),
@@ -64,7 +64,7 @@ def get_unique_tracking_ids(
 @router.get("", response_model=FindDonationMovementResult)
 @inject
 def get_all_donations(
-    search_params: FindMovement = Depends(),
+    search_params: FindDonationMovement = Depends(),
     service: DonationMovementService = Depends(
         Provide[Container.donation_movement_service]
     ),
