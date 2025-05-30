@@ -235,7 +235,9 @@ class BloodUnitMovement(EntityMovementBase, table=True):
     )
 
     eagers: ClassVar[list] = [
-        "blood_unit",
+        "unit",
+        "from_bloodbank",
+        "to_hospital",
         "requested_by",
         "sender_confirmed_by",
         "receiver_confirmed_by",

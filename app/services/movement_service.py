@@ -1,10 +1,11 @@
 from uuid import UUID
+from app.repository.blood_unit_repository import BloodUnitRepository
 from app.repository.movement_repository import DonationMovementRepository
 from app.services.base_service import BaseService
 
 
-class DonationMovementService(BaseService):
-    def __init__(self, movement_repository: DonationMovementRepository):
+class MovementService(BaseService):
+    def __init__(self, movement_repository):
         self.movement_repository = movement_repository
         super().__init__(movement_repository)
 
@@ -34,7 +35,13 @@ class DonationMovementService(BaseService):
         return self.movement_repository.cancel_movement(tracking_id)
 
 
-class BloodUnitMovementService(BaseService):
-    def __init__(self, movement_repository):
+class DonationMovementService(MovementService):
+    def __init__(self, movement_repository: DonationMovementRepository):
+        self.movement_repository = movement_repository
+        super().__init__(movement_repository)
+
+
+class BloodUnitMovementService(MovementService):
+    def __init__(self, movement_repository: BloodUnitRepository):
         self.movement_repository = movement_repository
         super().__init__(movement_repository)
