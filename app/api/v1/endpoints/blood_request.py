@@ -53,8 +53,8 @@ def get_blood_requests(
     current_user: User = Depends(get_current_active_user),
 ):
     """Get blood requests"""
-    if current_user.hospital:
-        find_query.hospital_id__eq = current_user.hospital.id
+    # if current_user.hospital:
+    #     find_query.hospital_id__eq = current_user.hospital.id
     return service.get_list(find_query)
 
 
@@ -67,11 +67,11 @@ def get_blood_request(
 ):
     """Get a specific blood request by ID"""
     request = service.get_by_id(request_id)
-    if current_user.hospital and request.hospital_id != current_user.hospital.id:
-        raise HTTPException(
-            status_code=404,
-            detail=f"not found id : {request_id}",
-        )
+    # if current_user.hospital and request.hospital_id != current_user.hospital.id:
+    #     raise HTTPException(
+    #         status_code=404,
+    #         detail=f"not found id : {request_id}",
+    #     )
     return request
 
 
@@ -115,14 +115,14 @@ def update_blood_request(
 ):
     """Update a blood request"""
 
-    if current_user.hospital:
-        request = service.get_by_id(request_id)
-        if request.hospital_id != current_user.hospital.id:
-            raise HTTPException(
-                status_code=404,
-                detail=f"not found id : {request_id}",
-            )
-        update_data.status = request.status
+    # if current_user.hospital:
+    # request = service.get_by_id(request_id)
+    # if request.hospital_id != current_user.hospital.id:
+    #     raise HTTPException(
+    #         status_code=404,
+    #         detail=f"not found id : {request_id}",
+    #     )
+    #     update_data.status = request.status
 
     return service.patch(request_id, update_data)
 
@@ -135,13 +135,13 @@ def delete_blood_request(
     current_hospital: Hospital = Depends(get_current_hospital),
 ):
     """Delete a blood request"""
-    request = service.get_by_id(request_id)
+    # request = service.get_by_id(request_id)
 
-    if request.hospital_id != current_hospital.id:
-        raise HTTPException(
-            status_code=404,
-            detail=f"not found id : {request_id}",
-        )
+    # if request.hospital_id != current_hospital.id:
+    #     raise HTTPException(
+    #         status_code=404,
+    #         detail=f"not found id : {request_id}",
+    #     )
 
     service.remove_by_id(request_id)
     return None
