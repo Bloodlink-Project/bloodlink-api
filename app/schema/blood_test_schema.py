@@ -66,9 +66,10 @@ class BloodTestUpdate(BaseModel):
 
 
 class FindBloodTest(FindBase):
-    tested_at: Optional[datetime] = None
-    test_type_id: Optional[UUID] = None
-    donation_id: Optional[UUID] = None
+    tested_at__gt: Optional[datetime] = None
+    tested_at__lt: Optional[datetime] = None
+    test_type_id__eq: Optional[UUID] = None
+    donation_id__eq: Optional[UUID] = None
 
 
 class FindBloodTestResult(BaseModel):
