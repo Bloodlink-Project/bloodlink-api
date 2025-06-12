@@ -35,6 +35,17 @@ def get_transfusions(
     return service.get_list(find_query)
 
 
+@router.get("/donors/{id}", response_model=FindTransfusionResult)
+@inject
+def get_donor_transfusions(
+    id: UUID,
+    service: TransfusionService = Depends(Provide[Container.transfusion_service]),
+    current_user: User = Depends(get_current_user),
+):
+    """Get list of transfusions for donors donations"""
+    return service.get_transfusions_by_donor_id(id)
+
+
 @router.get("/{id}", response_model=TransfusionRead)
 @inject
 def get_transfusion(

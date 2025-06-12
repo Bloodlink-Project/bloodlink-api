@@ -47,6 +47,8 @@ def dict_to_sqlalchemy_filter_options(model_class, search_option_dict):
             bool_command = "__eq__" if option_from_dict else "__ne__"
             sql_alchemy_filter_options.append(getattr(attr, bool_command)(None))
         elif command == "like":
-            sql_alchemy_filter_options.append(cast(attr, String).ilike(f"%{option_from_dict}%"))
+            sql_alchemy_filter_options.append(
+                cast(attr, String).ilike(f"%{option_from_dict}%")
+            )
 
     return or_(*sql_alchemy_filter_options)

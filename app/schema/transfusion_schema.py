@@ -4,10 +4,20 @@ import uuid
 from pydantic import BaseModel, ConfigDict
 
 from app.model.enums import BloodGroup
-from app.model.patient import Patient
 from app.schema.base_schema import ModelBaseInfo, SearchOptions
-from app.schema.blood_unit_schema import BloodUnit
-from app.schema.hospital_schema import Hospital
+from app.schema.blood_unit_schema import BloodUnitBase
+from app.schema.hospital_schema import HospitalBase
+
+
+class Patient(BaseModel):
+    id: uuid.UUID
+    first_name: Optional[str]
+    last_name: Optional[str]
+    date_of_birth: Optional[datetime]
+    gender: Optional[str]
+    phone_number: Optional[str] = None
+    emr_id: Optional[str]
+    hospital_id: Optional[uuid.UUID]
 
 
 class MedicalStaff(BaseModel):
@@ -23,7 +33,6 @@ class MedicalStaff(BaseModel):
 
 class TransfusionBase(BaseModel):
     blood_group: BloodGroup
-    patient: Patient
     usage_date: datetime
     notes: Optional[str]
 
@@ -35,7 +44,7 @@ class TransfusionBase(BaseModel):
 
 
 class TransfusionCreate(TransfusionBase):
-    pass
+    units: Optional[list[uuid.UUID]] = None
 
 
 class TransfusionUpdate(BaseModel):
@@ -51,9 +60,10 @@ class TransfusionUpdate(BaseModel):
 
 
 class TransfusionRead(ModelBaseInfo, TransfusionBase):
-    hospital: Optional[Hospital] = None
+    patient: Patient
+    hospital: Optional[HospitalBase] = None
     medical_staff: Optional[MedicalStaff] = None
-    units: Optional[list[BloodUnit]] = None
+    units: Optional[list[BloodUnitBase]] = None
 
 
 class FindTransfusion(BaseModel):
