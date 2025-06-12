@@ -166,10 +166,10 @@ class Container(containers.DeclarativeContainer):
     blood_demand_prediction_repository = providers.Factory(
         BloodDemandPredictionRepository, session_factory=db.provided.session
     )
-    blood_demand_prediction_item_repository = providers.Factory(
-        BloodDemandPredictionItemRepository,
-        session_factory=db.provided.session,
-    )
+    # blood_demand_prediction_item_repository = providers.Factory(
+    #     BloodDemandPredictionItemRepository,
+    #     session_factory=db.provided.session,
+    # )
 
     # ================================== Services ====================================
 
@@ -260,7 +260,7 @@ class Container(containers.DeclarativeContainer):
         BloodDemandPredictionService,
         blood_demand_prediction_repository=blood_demand_prediction_repository,
     )
-    blood_demand_prediction_item_service = providers.Factory(
-        BloodDemandPredictionItemService,
-        blood_demand_prediction_item_repository=blood_demand_prediction_item_repository,
-    )
+    # blood_demand_prediction_item_service = providers.Factory(
+    #     BloodDemandPredictionItemService,
+    #     blood_demand_prediction_item_repository=blood_demand_prediction_item_repository,
+    # )
