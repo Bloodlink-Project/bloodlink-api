@@ -5,6 +5,7 @@ from typing import Optional, TYPE_CHECKING
 from sqlalchemy import Column, Enum as SQLAlchemyEnum
 from sqlmodel import Field, Relationship
 from app.model.base_model import BaseModel
+from app.model.blood_demand_predction import BloodDemandPredictionItem
 from app.model.blood_request import BloodRequest
 from app.model.enums import HospitalAccountStatus
 from app.model.transfusion import Transfusion
@@ -38,6 +39,9 @@ class Hospital(BaseModel, table=True):
 
     units: list["BloodUnit"] = Relationship(back_populates="current_hospital")
     blood_requests: list["BloodRequest"] = Relationship(back_populates="hospital")
+    blood_demand_prediction_items: list["BloodDemandPredictionItem"] = Relationship(
+        back_populates="hospital",
+    )
     transfusions: list["Transfusion"] = Relationship(back_populates="hospital")
     staff: list["HospitalUser"] = Relationship(back_populates="hospital")
     roles: list["HospitalRole"] = Relationship(back_populates="hospital")
