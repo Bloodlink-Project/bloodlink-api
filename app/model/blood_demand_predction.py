@@ -14,20 +14,19 @@ if TYPE_CHECKING:
 
 class BloodDemandPrediction(BaseModel, table=True):
     __tablename__ = "blood_demand_predictions"
-    
-    prediction_date: datetime = Field(default_factory=datetime.utcnow) 
+
+    prediction_date: datetime = Field(default_factory=datetime.utcnow)
     items: list["BloodDemandPredictionItem"] = Relationship(
         back_populates="prediction",
         sa_relationship_kwargs={"cascade": "all, delete-orphan"},
     )
 
-    # Add eagers for eager loading
     eagers = ["items"]
 
 
 class BloodDemandPredictionItem(BaseModel, table=True):
     __tablename__ = "blood_demand_prediction_items"
-    
+
     prediction_id: uuid.UUID = Field(..., foreign_key="blood_demand_predictions.id")
     hospital_id: uuid.UUID = Field(..., foreign_key="hospitals.id")
     blood_group: BloodGroup = Field(
@@ -41,6 +40,6 @@ class BloodDemandPredictionItem(BaseModel, table=True):
     )
     dates: list[datetime] = Field(..., sa_column=Column(JSON))
     predicted_units: list[float] = Field(..., sa_column=Column(JSON))
-    
+
     prediction: "BloodDemandPrediction" = Relationship(back_populates="items")
     hospital: "Hospital" = Relationship(back_populates="blood_demand_prediction_items")
