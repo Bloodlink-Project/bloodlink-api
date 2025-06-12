@@ -58,6 +58,14 @@ from app.services.transfusion_service import TransfusionService
 from app.services.transfusion_service import TransfusionService
 from app.services.form_service import FormAnswerService, FormQuestionService
 from app.services.user_service import UserService
+from app.repository.blood_demand_prediction_repository import (
+    BloodDemandPredictionItemRepository,
+    BloodDemandPredictionRepository,
+)
+from app.services.blood_demand_prediction_service import (
+    BloodDemandPredictionItemService,
+    BloodDemandPredictionService,
+)
 
 
 class Container(containers.DeclarativeContainer):
@@ -70,6 +78,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.hospital_staff",
             "app.api.v1.endpoints.role",
             "app.api.v1.endpoints.blood_request",
+            "app.api.v1.endpoints.blood_demand_prediction",
             "app.api.v1.endpoints.blood_test",
             "app.api.v1.endpoints.blood_unit",
             "app.api.v1.endpoints.collection_center",
@@ -154,6 +163,13 @@ class Container(containers.DeclarativeContainer):
     appointment_repository = providers.Factory(
         AppointmentRepository, session_factory=db.provided.session
     )
+    blood_demand_prediction_repository = providers.Factory(
+        BloodDemandPredictionRepository, session_factory=db.provided.session
+    )
+    # blood_demand_prediction_item_repository = providers.Factory(
+    #     BloodDemandPredictionItemRepository,
+    #     session_factory=db.provided.session,
+    # )
 
     # ================================== Services ====================================
 
@@ -240,3 +256,11 @@ class Container(containers.DeclarativeContainer):
         AppointmentService,
         appointment_repository=appointment_repository,
     )
+    blood_demand_prediction_service = providers.Factory(
+        BloodDemandPredictionService,
+        blood_demand_prediction_repository=blood_demand_prediction_repository,
+    )
+    # blood_demand_prediction_item_service = providers.Factory(
+    #     BloodDemandPredictionItemService,
+    #     blood_demand_prediction_item_repository=blood_demand_prediction_item_repository,
+    # )
