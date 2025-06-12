@@ -44,7 +44,7 @@ class TransfusionRepository(BaseRepository):
             result = query.all()
 
             total_count = len(result)
-            print(result, "<<<<")
+
             return {
                 "items": result,
                 "search_options": {
