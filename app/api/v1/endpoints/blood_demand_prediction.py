@@ -49,3 +49,5 @@ def get_blood_demand_prediction(
     if not prediction:
         raise HTTPException(status_code=404, detail="Prediction not found")
     return prediction
+
+
