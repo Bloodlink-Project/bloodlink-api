@@ -21,6 +21,9 @@ class BloodDemandPrediction(BaseModel, table=True):
         sa_relationship_kwargs={"cascade": "all, delete-orphan"},
     )
 
+    # Add eagers for eager loading
+    eagers = ["items"]
+
 
 class BloodDemandPredictionItem(BaseModel, table=True):
     __tablename__ = "blood_demand_prediction_items"

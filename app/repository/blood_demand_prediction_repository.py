@@ -22,15 +22,23 @@ class BloodDemandPredictionRepository(BaseRepository):
     def create(self, schema):
         with self.session_factory() as session:
             blood_demand_prediction_dict = schema.dict()
-            blood_demand_prediction_items = blood_demand_prediction_dict.pop("items", [])
+            blood_demand_prediction_items = blood_demand_prediction_dict.pop(
+                "items", []
+            )
 
             query = self.model(**blood_demand_prediction_dict)
             query.prediction_date = datetime.utcnow()
             for item in blood_demand_prediction_items:
+                # Convert all datetime objects in 'dates' to ISO strings
+                if "dates" in item:
+                    item["dates"] = [
+                        d.isoformat() if hasattr(d, "isoformat") else d
+                        for d in item["dates"]
+                    ]
                 query.items.append(BloodDemandPredictionItem(**item))
 
             try:
-                session.add(query) 
+                session.add(query)
                 session.commit()
 
                 stmt = select(self.model).where(self.model.id == query.id)
@@ -52,10 +60,7 @@ class BloodDemandPredictionRepository(BaseRepository):
                 raise DuplicatedError(detail=str(e.orig))
 
 
-    
 class BloodDemandPredictionItemRepository(BaseRepository):
     def __init__(self, session_factory: Callable[..., AbstractContextManager[Session]]):
         self.session_factory = session_factory
         super().__init__(session_factory, BloodDemandPredictionItem)
-
-   
