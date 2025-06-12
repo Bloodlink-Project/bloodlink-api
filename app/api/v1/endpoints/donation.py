@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends
 from dependency_injector.wiring import Provide
 from app.core.container import Container
 from app.core.middleware import inject
-from app.core.dependencies import get_current_super_user, get_current_user
+from app.core.dependencies import get_current_user
 from app.schema.donation import (
     DonationCreate,
     DonationUpdate,

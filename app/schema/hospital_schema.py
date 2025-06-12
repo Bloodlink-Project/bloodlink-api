@@ -7,6 +7,7 @@ from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
 
 
 class HospitalBase(BaseModel):
+    id: UUID
     name: str | None = Field(default=None, max_length=255)
     license_document: str | None = Field(default=None, max_length=500)
     location: str | None = Field(default=None, max_length=255)

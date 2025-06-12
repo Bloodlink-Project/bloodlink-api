@@ -2,15 +2,7 @@ from datetime import datetime
 from typing import Optional
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
-
-from app.schema.collection_center import CollectionCenterRead
 from app.schema.user_schema import DonorPlain
-
-from datetime import datetime
-from typing import Optional
-from uuid import UUID
-from pydantic import BaseModel, Field
-
 from app.schema.collection_center import CollectionCenterBase as CollectionCenter
 
 
@@ -48,7 +40,7 @@ class AppointmentUpdate(BaseModel):
 
 
 class AppointmentFilter(BaseModel):
-    donor_id: Optional[UUID] = None
-    collection_center_id: Optional[UUID] = None
-    scheduled_time_from: Optional[datetime] = None
-    scheduled_time_to: Optional[datetime] = None
+    donor_id__eq: Optional[UUID] = None
+    collection_center_id__eq: Optional[UUID] = None
+    scheduled_time_from__gt: Optional[datetime] = None
+    scheduled_time_to__lt: Optional[datetime] = None

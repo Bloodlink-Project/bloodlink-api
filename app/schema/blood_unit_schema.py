@@ -12,6 +12,7 @@ from app.schema.region_schema import RegionBase
 
 
 class BloodUnitBase(BaseModel):
+    id: UUID
     component_type: ComponentType = Field(...)
     quantity: int = Field(..., gt=0)
     status: BloodUnitStatus = Field(...)
