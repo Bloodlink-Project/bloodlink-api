@@ -23,21 +23,21 @@ def create_blood_demand_prediction(
     return service.add(schema)
 
 
-@router.get("/", response_model=FindBloodDemandPredictionResult)
-def list_blood_demand_predictions(
-    find: FindBloodDemandPrediction = Depends(),
-    service: BloodDemandPredictionService = Depends(),
-):
-    return service.find(find)
+# @router.get("/", response_model=FindBloodDemandPredictionResult)
+# def list_blood_demand_predictions(
+#     find: FindBloodDemandPrediction = Depends(),
+#     service: BloodDemandPredictionService = Depends(),
+# ):
+#     return service.find(find)
 
 
-@router.get("/{prediction_id}", response_model=BloodDemandPrediction)
-def get_blood_demand_prediction(
-    prediction_id: UUID,
-    service: BloodDemandPredictionService = Depends(),
-):
-    prediction = service.get(prediction_id)
-    if not prediction:
-        raise HTTPException(status_code=404, detail="Prediction not found")
-    return prediction
+# @router.get("/{prediction_id}", response_model=BloodDemandPrediction)
+# def get_blood_demand_prediction(
+#     prediction_id: UUID,
+#     service: BloodDemandPredictionService = Depends(),
+# ):
+#     prediction = service.get(prediction_id)
+#     if not prediction:
+#         raise HTTPException(status_code=404, detail="Prediction not found")
+#     return prediction
 

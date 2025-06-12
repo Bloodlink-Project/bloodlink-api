@@ -23,6 +23,9 @@ from app.api.v1.endpoints.appointment import router as appointment_router
 from app.api.v1.endpoints.blood_unit_movement import (
     router as blood_unit_movement_router,
 )
+from app.api.v1.endpoints.blood_demand_prediction import (
+    router as blood_demand_prediction_router,
+)
 
 routers = APIRouter()
 router_list = [
@@ -47,6 +50,7 @@ router_list = [
     form_router,
     appointment_router,
     blood_unit_movement_router,
+    blood_demand_prediction_router,
 ]
 
 for router in router_list:

@@ -16,6 +16,9 @@ from app.model.blood_test import BloodTest, BloodTestType
 from app.model.blood_unit import BloodUnit
 from app.model.hospital import Hospital
 from app.model.blood_request import BloodRequest, BloodRequestItem, BloodResponse
+from app.model.blood_demand_predction import (
+    BloodDemandPrediction,
+    BloodDemandPredictionItem,)
 from app.model.transfusion import Transfusion
 from app.model.notification import Notification
 from app.model.blood_demand_predction import (
