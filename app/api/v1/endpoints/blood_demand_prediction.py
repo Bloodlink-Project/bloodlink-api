@@ -30,14 +30,25 @@ def create_blood_demand_prediction(
 @inject
 def list_blood_demand_predictions(
     find: FindBloodDemandPrediction = Depends(),
-     service: BloodDemandPredictionService = Depends(
+    service: BloodDemandPredictionService = Depends(
         Provide[Container.blood_demand_prediction_service]
     ),
 ):
     return service.get_list(find)
 
 
-@router.get("/{prediction_id}", response_model=BloodDemandPrediction)
+@router.get("/hospital/{hospital_id}", response_model=FindBloodDemandPredictionResult)
+@inject
+def get_blood_demand_predictions_by_hospital(
+    hospital_id: UUID,
+    service: BloodDemandPredictionService = Depends(
+        Provide[Container.blood_demand_prediction_service]
+    ),
+):
+    return service.get_by_hospital_id(hospital_id)
+
+
+@router.get("/prediction/{prediction_id}", response_model=BloodDemandPrediction)
 @inject
 def get_blood_demand_prediction(
     prediction_id: UUID,
@@ -49,5 +60,3 @@ def get_blood_demand_prediction(
     if not prediction:
         raise HTTPException(status_code=404, detail="Prediction not found")
     return prediction
-
-

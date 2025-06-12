@@ -4,6 +4,7 @@ from typing import Callable
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 from sqlmodel import select
+from uuid import UUID
 
 from app.core.exceptions import DuplicatedError
 from app.model.blood_demand_predction import (
@@ -18,6 +19,29 @@ class BloodDemandPredictionRepository(BaseRepository):
     def __init__(self, session_factory: Callable[..., AbstractContextManager[Session]]):
         self.session_factory = session_factory
         super().__init__(session_factory, BloodDemandPrediction)
+
+    def get_by_hospital_id(self, hospital_id: UUID):
+        with self.session_factory() as session:
+            stmt = (
+                select(self.model)
+                .join(BloodDemandPredictionItem)
+                .where(BloodDemandPredictionItem.hospital_id == hospital_id)
+            )
+
+            if hasattr(self.model, "eagers"):
+                for relationship in self.model.eagers:
+                    stmt = stmt.options(joinedload(getattr(self.model, relationship)))
+
+            results = session.execute(stmt).unique().scalars().all()
+            return {
+                "items": results,
+                "search_options": {
+                    "page": 1,
+                    "page_size": len(results),
+                    "ordering": "-prediction_date",
+                    "total_count": len(results),
+                },
+            }
 
     def create(self, schema):
         with self.session_factory() as session:
