@@ -1,0 +1,43 @@
+from fastapi import APIRouter, Depends, HTTPException, status
+from dependency_injector.wiring import Provide
+from uuid import UUID
+from app.core.container import Container
+from app.schema.blood_demand_prediction_schema import (
+    BloodDemandPrediction,
+    BloodDemandPredictionCreate,
+    FindBloodDemandPrediction,
+    FindBloodDemandPredictionResult,
+)
+from app.services.blood_demand_prediction_service import BloodDemandPredictionService
+
+router = APIRouter(prefix="/blood-demand-prediction", tags=["Blood Demand Prediction"])
+
+
+@router.post(
+    "/", response_model=BloodDemandPrediction, status_code=status.HTTP_201_CREATED
+)
+def create_blood_demand_prediction(
+    schema: BloodDemandPredictionCreate,
+    service: BloodDemandPredictionService = Depends(Provide[Container.blood_demand_prediction_service]),
+):
+    return service.add(schema)
+
+
+@router.get("/", response_model=FindBloodDemandPredictionResult)
+def list_blood_demand_predictions(
+    find: FindBloodDemandPrediction = Depends(),
+    service: BloodDemandPredictionService = Depends(),
+):
+    return service.find(find)
+
+
+@router.get("/{prediction_id}", response_model=BloodDemandPrediction)
+def get_blood_demand_prediction(
+    prediction_id: UUID,
+    service: BloodDemandPredictionService = Depends(),
+):
+    prediction = service.get(prediction_id)
+    if not prediction:
+        raise HTTPException(status_code=404, detail="Prediction not found")
+    return prediction
+
