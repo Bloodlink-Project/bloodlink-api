@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 from sqlalchemy import JSON, Column
 from sqlalchemy import Enum as SQLAlchemyEnum
 from app.model.enums import BloodGroup
@@ -21,7 +21,7 @@ class BloodDemandPrediction(BaseModel, table=True):
         sa_relationship_kwargs={"cascade": "all, delete-orphan"},
     )
 
-    eagers = ["items"]
+    eagers: ClassVar[list] = ["items"]
 
 
 class BloodDemandPredictionItem(BaseModel, table=True):
