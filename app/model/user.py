@@ -190,5 +190,7 @@ class DonorUser(BaseUser, table=True):
         sa_relationship_kwargs={"uselist": False},
     )
     donations: list["Donation"] = Relationship(back_populates="donor")
+    streak: int = Field(default=0)
+    max_streak: int = Field(default=0)
 
     eagers: ClassVar[list] = ["donations", "patient"]

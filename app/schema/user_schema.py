@@ -102,6 +102,7 @@ class DonorPlain(ModelBaseInfo):
     date_of_birth: Optional[datetime]
 
 
+
 class Donor(ModelBaseInfo):
     email: str
     first_name: Optional[str]
@@ -114,6 +115,8 @@ class Donor(ModelBaseInfo):
     gender: Optional[str]
     date_of_birth: Optional[datetime]
     patient: Optional[Patient]
+    streak: Optional[int] = 0
+    max_streak: Optional[int] = 0
 
     model_config = ConfigDict(from_attributes=True)
 
