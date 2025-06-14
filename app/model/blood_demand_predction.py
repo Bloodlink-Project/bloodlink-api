@@ -16,6 +16,8 @@ class BloodDemandPrediction(BaseModel, table=True):
     __tablename__ = "blood_demand_predictions"
 
     prediction_date: datetime = Field(default_factory=datetime.utcnow)
+    temprature: float = Field(..., ge=-50, le=50)
+    events: int = Field(default=0)
     items: list["BloodDemandPredictionItem"] = Relationship(
         back_populates="prediction",
         sa_relationship_kwargs={"cascade": "all, delete-orphan"},
@@ -29,6 +31,7 @@ class BloodDemandPredictionItem(BaseModel, table=True):
 
     prediction_id: uuid.UUID = Field(..., foreign_key="blood_demand_predictions.id")
     hospital_id: uuid.UUID = Field(..., foreign_key="hospitals.id")
+    hospital_name: str = Field(default=None)
     blood_group: BloodGroup = Field(
         ...,
         sa_column=Column(
