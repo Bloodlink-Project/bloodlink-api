@@ -44,6 +44,7 @@ class FindHospital(FindBase):
     name__eq: Optional[str] = None
     name__like: Optional[str] = None
     location__like: Optional[str] = None
+    status__eq: Optional[HospitalAccountStatus] = None
 
 
 class FindHospitalStaff(FindBase):
