@@ -228,7 +228,7 @@ class Container(containers.DeclarativeContainer):
         BloodUnitService, blood_unit_repository=blood_unit_repository
     )
     donation_service = providers.Factory(
-        DonationService, donation_repository=donation_repository
+        DonationService, donation_repository=donation_repository, donor_user_repository=donor_user_repository
     )
     patient_service = providers.Factory(
         PatientService, patient_repository=patient_repository
