@@ -16,6 +16,9 @@ class BloodDemandPrediction(BaseModel, table=True):
     __tablename__ = "blood_demand_predictions"
 
     prediction_date: datetime = Field(default_factory=datetime.utcnow)
+    temperature: float = Field(..., ge=-50, le=50)
+    events: int = Field(default=0)
+
     items: list["BloodDemandPredictionItem"] = Relationship(
         back_populates="prediction",
         sa_relationship_kwargs={"cascade": "all, delete-orphan"},

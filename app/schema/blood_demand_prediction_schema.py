@@ -22,6 +22,9 @@ class BloodDemandPredictionItem(ModelBaseInfo, BloodDemandPredictionItemBase):
 
 class BloodDemandPredictionBase(BaseModel):
     prediction_date: datetime = Field(default_factory=datetime.utcnow)
+    temperature: float = Field(..., ge=-50, le=50)
+    events: int = Field(default=0)
+
     items: List[BloodDemandPredictionItemBase]
 
     model_config = ConfigDict(from_attributes=True)
