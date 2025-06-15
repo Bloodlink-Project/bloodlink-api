@@ -63,6 +63,7 @@ class BloodRequest(ModelBaseInfo, BloodRequestBase):
 class FindBloodRequest(FindBase):
     hospital_id__eq: UUID | None = None
     status__eq: BloodRequestStatus | None = None
+    status__like: str | None = None
     created_at__gt: datetime | None = None
     created_at__lt: datetime | None = None
     ordering: str = "-created_at"
