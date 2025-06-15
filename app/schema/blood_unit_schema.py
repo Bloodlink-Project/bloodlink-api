@@ -83,6 +83,8 @@ class FindBloodUnit(FindBase):
     component_type__like: Optional[str] = None
     current_location_type__eq: Optional[EntityType] = None
     current_location_type__like: Optional[str] = None
+    current_hospital_id__eq: Optional[UUID] = None
+    current_bloodbank_id__eq: Optional[UUID] = None
 
 
 class FindBloodUnitResult(BaseModel):
