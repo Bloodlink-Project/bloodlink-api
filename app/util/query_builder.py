@@ -1,4 +1,4 @@
-from sqlalchemy.sql.expression import or_
+from sqlalchemy.sql.expression import or_, and_
 from sqlalchemy import cast, String
 
 
@@ -13,6 +13,8 @@ SQLALCHEMY_QUERY_MAPPER = {
 
 
 def dict_to_sqlalchemy_filter_options(model_class, search_option_dict):
+    join_by_and = False
+
     sql_alchemy_filter_options = []
     copied_dict = search_option_dict.copy()
     for key in search_option_dict:
@@ -28,6 +30,10 @@ def dict_to_sqlalchemy_filter_options(model_class, search_option_dict):
             sql_alchemy_filter_options.append(attr.is_(option_from_dict))
 
     for custom_option in copied_dict:
+        if "join_by_and" == custom_option:
+            join_by_and = True
+            continue
+
         if "__" not in custom_option:
             continue
         key, command = custom_option.split("__")
@@ -50,5 +56,8 @@ def dict_to_sqlalchemy_filter_options(model_class, search_option_dict):
             sql_alchemy_filter_options.append(
                 cast(attr, String).ilike(f"%{option_from_dict}%")
             )
+
+    if join_by_and:
+        return and_(*sql_alchemy_filter_options)
 
     return or_(*sql_alchemy_filter_options)

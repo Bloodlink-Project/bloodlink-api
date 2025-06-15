@@ -24,6 +24,7 @@ class FindBase(BaseModel):
     ordering: Optional[str] = None
     page: Optional[int] = None
     page_size: Optional[Union[int, str]] = None
+    join_by_and: Optional[bool] = None
 
 
 class SearchOptions(FindBase):
