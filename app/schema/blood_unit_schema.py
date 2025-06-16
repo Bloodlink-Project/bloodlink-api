@@ -36,7 +36,7 @@ class BloodUnit(ModelBaseInfo, BloodUnitBase):
     current_hospital: Optional[HospitalBase]
     transfusion: Optional[Transfusion]
     movements: List[BloodUnitMovement] = Field(default_factory=list)
-    response: Optional[BloodResponseBase]
+    response: Optional[BloodResponseBase] = None
 
 
 class BloodUnitCreate(BaseModel):

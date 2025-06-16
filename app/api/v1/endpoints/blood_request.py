@@ -18,7 +18,7 @@ from app.schema.blood_request_schema import (
     BloodRequestUpdate,
 )
 from app.schema.user_schema import User
-from app.services.blood_request_service import BloodRequestService
+from app.services.blood_request_service import BloodRequestService, BloodResponseService
 from app.model.enums import BloodRequestStatus
 
 router = APIRouter(
@@ -54,7 +54,7 @@ def approve_blood_request(
     request_service: BloodRequestService = Depends(
         Provide[Container.blood_request_service]
     ),
-    response_service: BloodRequestService = Depends(
+    response_service: BloodResponseService = Depends(
         Provide[Container.blood_response_service]
     ),
     current_user: User = Depends(get_current_active_user),
