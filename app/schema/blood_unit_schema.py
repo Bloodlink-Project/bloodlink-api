@@ -6,6 +6,7 @@ from app.model.enums import BloodGroup, BloodUnitStatus, ComponentType, EntityTy
 from app.model.movement import BloodUnitMovement
 from app.model.transfusion import Transfusion
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
+from app.schema.blood_request_schema import BloodResponseBase
 from app.schema.donation import DonationBase
 from app.schema.hospital_schema import HospitalBase
 from app.schema.region_schema import RegionBase
@@ -35,6 +36,7 @@ class BloodUnit(ModelBaseInfo, BloodUnitBase):
     current_hospital: Optional[HospitalBase]
     transfusion: Optional[Transfusion]
     movements: List[BloodUnitMovement] = Field(default_factory=list)
+    response: Optional[BloodResponseBase]
 
 
 class BloodUnitCreate(BaseModel):
@@ -70,6 +72,7 @@ class BloodUnitUpdate(BaseModel):
 
 
 class FindBloodUnit(FindBase):
+    id__in: Optional[str] = None
     component_type__eq: Optional[ComponentType] = None
     blood_group__eq: Optional[BloodGroup] = None
     quantity__gt: Optional[int] = None
