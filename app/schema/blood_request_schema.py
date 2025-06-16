@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
 from app.model.enums import (
@@ -9,6 +9,7 @@ from app.model.enums import (
     ComponentType,
 )
 from app.schema.base_schema import FindBase, ModelBaseInfo, SearchOptions
+from app.schema.hospital_schema import HospitalBase
 
 
 class BloodRequestItemBase(BaseModel):
@@ -47,6 +48,7 @@ class BloodRequestUpdate(BaseModel):
     notes: str | None = None
     status: BloodRequestStatus = BloodRequestStatus.PENDING
     due_date: datetime = Field(default_factory=datetime.utcnow)
+    items: List[BloodRequestItemBase]
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -55,9 +57,26 @@ class BloodRequestItemUpdate(BloodRequestItemBase):
     pass
 
 
+class BloodResponseBase(BaseModel):
+    request_id: UUID
+    tracking_id: UUID
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class BloodRequest(ModelBaseInfo, BloodRequestBase):
     id: UUID
     items: List[BloodRequestItem]
+    hospital: HospitalBase
+    response: List[BloodResponseBase] = Field(default_factory=list)
+
+
+class ApproveBloodRequest(BaseModel):
+    request_id: UUID
+    tracking_id: UUID
+    units: List[UUID]
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class FindBloodRequest(FindBase):

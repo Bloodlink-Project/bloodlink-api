@@ -102,6 +102,8 @@ class BloodResponse(BaseModel, table=True):
 
     request_id: uuid.UUID = Field(..., foreign_key="blood_requests.id")
 
+    tracking_id: uuid.UUID = Field(...)
+
     request: BloodRequest = Relationship(back_populates="response")
     units: list["BloodUnit"] = Relationship(back_populates="response")
 

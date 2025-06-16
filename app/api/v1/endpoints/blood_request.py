@@ -8,6 +8,7 @@ from app.core.middleware import inject
 from app.core.security import JWTBearer
 from app.schema.hospital_schema import Hospital
 from app.schema.blood_request_schema import (
+    ApproveBloodRequest,
     BloodRequest,
     BloodRequestItem,
     BloodRequestItemUpdate,
@@ -17,7 +18,7 @@ from app.schema.blood_request_schema import (
     BloodRequestUpdate,
 )
 from app.schema.user_schema import User
-from app.services.blood_request_service import BloodRequestService
+from app.services.blood_request_service import BloodRequestService, BloodResponseService
 from app.model.enums import BloodRequestStatus
 
 router = APIRouter(
@@ -43,6 +44,26 @@ def create_blood_request(
         )
 
     return service.add(request)
+
+
+@router.post("/{id}/approve", response_model=BloodRequest)
+@inject
+def approve_blood_request(
+    id: UUID,
+    response: ApproveBloodRequest,
+    request_service: BloodRequestService = Depends(
+        Provide[Container.blood_request_service]
+    ),
+    response_service: BloodResponseService = Depends(
+        Provide[Container.blood_response_service]
+    ),
+    current_user: User = Depends(get_current_active_user),
+):
+    """Approve request"""
+
+    req = request_service.approve_request(id)
+    response_service.add(response)
+    return req
 
 
 @router.get("", response_model=FindBloodRequestResult)
@@ -105,7 +126,7 @@ def cancel_blood_request(
     return service.patch_attr(id, "status", BloodRequestStatus.CANCELLED)
 
 
-@router.patch("/{id}", response_model=BloodRequest)
+@router.patch("/{request_id}", response_model=BloodRequest)
 @inject
 def update_blood_request(
     request_id: UUID,
@@ -123,11 +144,10 @@ def update_blood_request(
     #         detail=f"not found id : {request_id}",
     #     )
     #     update_data.status = request.status
-
     return service.patch(request_id, update_data)
 
 
-@router.delete("/{id}", status_code=204)
+@router.delete("/{request_id}", status_code=204)
 @inject
 def delete_blood_request(
     request_id: UUID,

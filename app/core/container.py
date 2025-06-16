@@ -16,6 +16,7 @@ from app.core.database import Database
 from app.repository.blood_request_repository import (
     BloodRequestItemRepository,
     BloodRequestRepository,
+    BloodResponseRepository,
 )
 from app.repository.blood_test_repository import (
     BloodTestRepository,
@@ -42,6 +43,7 @@ from app.services.auth_service import (
 from app.services.blood_request_service import (
     BloodRequestItemService,
     BloodRequestService,
+    BloodResponseService,
 )
 from app.services.blood_test_service import BloodTestService, BloodTestTypeService
 from app.services.blood_unit_service import BloodUnitService
@@ -120,6 +122,9 @@ class Container(containers.DeclarativeContainer):
     )
     blood_request_item_repository = providers.Factory(
         BloodRequestItemRepository, session_factory=db.provided.session
+    )
+    blood_response_repository = providers.Factory(
+        BloodResponseRepository, session_factory=db.provided.session
     )
     bloodbank_role_repository = providers.Factory(
         BloodbankRoleRepository, session_factory=db.provided.session
@@ -214,6 +219,9 @@ class Container(containers.DeclarativeContainer):
         BloodRequestItemService,
         blood_request_item_repository=blood_request_item_repository,
     )
+    blood_response_service = providers.Factory(
+        BloodResponseService, blood_response_repository=blood_response_repository
+    )
     blood_test_type_service = providers.Factory(
         BloodTestTypeService, blood_test_type_repository=blood_test_type_repository
     )
@@ -228,7 +236,9 @@ class Container(containers.DeclarativeContainer):
         BloodUnitService, blood_unit_repository=blood_unit_repository
     )
     donation_service = providers.Factory(
-        DonationService, donation_repository=donation_repository, donor_user_repository=donor_user_repository
+        DonationService,
+        donation_repository=donation_repository,
+        donor_user_repository=donor_user_repository,
     )
     patient_service = providers.Factory(
         PatientService, patient_repository=patient_repository
