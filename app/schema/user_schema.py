@@ -100,7 +100,8 @@ class DonorPlain(ModelBaseInfo):
     is_eligible: Optional[bool]
     gender: Optional[str]
     date_of_birth: Optional[datetime]
-
+    streak: Optional[int] = 0
+    max_streak: Optional[int] = 0
 
 
 class Donor(ModelBaseInfo):
@@ -146,6 +147,9 @@ class CombinedUser(BaseModel):
     administered_transfusions: Optional[List[Transfusion]] = None
     hospital: Optional[Hospital] = None
     patient: Optional[Patient] = None
+
+    streak: Optional[int] = 0
+    max_streak: Optional[int] = 0
 
     model_config = ConfigDict(from_attributes=True)
 
