@@ -34,7 +34,7 @@ def get_appointment(
     return service.get_by_id(id)
 
 
-@router.get("/", response_model=AppointmentList)
+@router.get("", response_model=AppointmentList)
 @inject
 def get_all_appointments(
     find_query: AppointmentFilter = Depends(),
@@ -45,7 +45,7 @@ def get_all_appointments(
     return service.get_list(find_query)
 
 
-@router.post("/", response_model=AppointmentRead)
+@router.post("", response_model=AppointmentRead)
 @inject
 def create_appointment(
     data: AppointmentCreate,
@@ -53,6 +53,9 @@ def create_appointment(
     current_user: User = Depends(get_current_user),
 ):
     """Create a new appointment"""
+    print("................")
+    print(data.dict())
+    print("................")
     return service.add(data)
 
 
