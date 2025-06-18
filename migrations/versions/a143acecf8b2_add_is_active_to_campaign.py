@@ -1,8 +1,8 @@
 """add is_active to campaign
 
-Revision ID: 33e28632095e
-Revises: 332069bd1c83
-Create Date: 2025-06-17 21:58:17.958900
+Revision ID: a143acecf8b2
+Revises: 374e3c45c916
+Create Date: 2025-06-18 04:38:07.762988
 
 """
 from typing import Sequence, Union
@@ -12,8 +12,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '33e28632095e'
-down_revision: Union[str, None] = '332069bd1c83'
+revision: str = 'a143acecf8b2'
+down_revision: Union[str, None] = '374e3c45c916'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
@@ -24,6 +24,7 @@ def upgrade() -> None:
     
     # Optional: then remove the default if you don’t want future inserts to assume `true`
     op.alter_column('campaigns', 'is_active', server_default=None)
+
 
 
 def downgrade() -> None:
