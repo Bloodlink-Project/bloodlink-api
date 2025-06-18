@@ -1,4 +1,5 @@
 from app.repository.appointment_repository import AppointmentRepository
+from app.repository.campaign_repository import CampaignRepository
 from app.repository.donation_repository import DonationRepository
 from app.repository.movement_repository import (
     BloodUnitMovementRepository,
@@ -8,6 +9,7 @@ from app.repository.form_repository import FormAnswerRepository, FormQuestionRep
 from app.repository.patient_repository import PatientRepository
 from app.repository.transfusion_repository import TransfusionRepository
 from app.services.appointment_service import AppointmentService
+from app.services.campaign_service import CampaignService
 from app.services.donation_service import DonationService
 from dependency_injector import containers, providers
 
@@ -92,6 +94,7 @@ class Container(containers.DeclarativeContainer):
             "app.api.v1.endpoints.fhir",
             "app.api.v1.endpoints.form",
             "app.api.v1.endpoints.appointment",
+            "app.api.v1.endpoints.campaign",
             "app.core.dependencies",
         ]
     )
@@ -167,6 +170,9 @@ class Container(containers.DeclarativeContainer):
     )
     appointment_repository = providers.Factory(
         AppointmentRepository, session_factory=db.provided.session
+    )
+    campaign_repository = providers.Factory(
+        CampaignRepository, session_factory=db.provided.session
     )
     blood_demand_prediction_repository = providers.Factory(
         BloodDemandPredictionRepository, session_factory=db.provided.session
@@ -265,6 +271,10 @@ class Container(containers.DeclarativeContainer):
     appointment_service = providers.Factory(
         AppointmentService,
         appointment_repository=appointment_repository,
+    )
+    campaign_service = providers.Factory(
+        CampaignService,
+        campaign_repository=campaign_repository,
     )
     blood_demand_prediction_service = providers.Factory(
         BloodDemandPredictionService,
