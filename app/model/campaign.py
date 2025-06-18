@@ -26,6 +26,8 @@ class Campaign(BaseModel, table=True):
     collection_center_id: uuid.UUID = Field(
         ..., foreign_key="collection_centers.id", nullable=True
     )
+    is_active: bool = Field(default=True)
+    
     collection_center: "CollectionCenter" = Relationship(back_populates="campaigns")
 
     eagers: ClassVar[list] = ["collection_center"]
